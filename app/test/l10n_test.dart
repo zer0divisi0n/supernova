@@ -23,12 +23,9 @@ Iterable<String> _catalogKeys() sync* {
   }
 }
 
-Set<String> _arbKeys(String language) =>
-    (jsonDecode(File('lib/l10n/app_$language.arb').readAsStringSync())
-            as Map<String, Object?>)
-        .keys
-        .where((key) => !key.startsWith('@'))
-        .toSet();
+Set<String> _arbKeys(String language) => (jsonDecode(
+  File('lib/l10n/app_$language.arb').readAsStringSync(),
+) as Map<String, Object?>).keys.where((key) => !key.startsWith('@')).toSet();
 
 void main() {
   for (final language in ['en', 'de']) {

@@ -111,7 +111,7 @@ const catalog = <Command>[
     priority: Priority.normal,
     level: Level.basic,
     risk: Risk.read,
-    steps: [ReadStep(_ledController, deviceIdRegister, length: 2)],
+    steps: [ReadStep(_ledController, familyIdRegister, length: 2)],
   ),
   // shortcut: saveReceivingCards (flash) waits for the complete sequence.
   AppCommand(

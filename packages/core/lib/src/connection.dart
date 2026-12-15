@@ -6,37 +6,40 @@ import 'package:supernova_protocol/supernova_protocol.dart';
 import 'catalog.dart';
 import 'connection_state.dart';
 import 'demo.dart';
+import 'model.dart';
+import 'screen_layout.dart';
 
 part 'connection.g.dart';
 
 /// How often a connected LED Controller is asked for its device ID.
 const heartbeatInterval = Duration(seconds: 5);
 
-/// The register connection to one LED Controller, closed on dispose. Tests
-/// override it with a Capture replay (#30).
-///
-/// shortcut: only the demo LED Controller (#56), in the current isolate since
-/// it is in-memory; real ones run in a ConnectionIsolate and are built from
-/// their endpoint with discovery (#6).
+/// The register connection to one LED Controller, built from its Endpoint
+/// and closed on dispose. TCP runs in its own isolate; the in-memory demo
+/// stays in the current one. Tests override it with a Capture replay (#30).
 @Riverpod(keepAlive: true)
 RegisterConnection registerConnection(Ref ref, String ledControllerId) {
-  if (ledControllerId != demoLedController.id) {
-    throw UnimplementedError('Endpoints follow with #6');
-  }
-  final connection = LocalConnection(demoTransport());
+  final ledController = ref
+      .read(ledControllersProvider)
+      .firstWhere((c) => c.id == ledControllerId);
+  final RegisterConnection connection = switch (ledController.endpoint) {
+    DemoEndpoint() => LocalConnection(demoTransport()),
+    TcpEndpoint(:final host, :final port) => IsolateConnection(
+      () => TcpTransport(host: host, port: port),
+    ),
+  };
   ref.onDispose(connection.close);
   return connection;
 }
 
 /// Riverpod must not retry connection providers: reconnecting is the state
 /// machine's job, and writes are never retried.
-Duration? _noRetry(int retryCount, Object error) => null;
+Duration? noRetry(int retryCount, Object error) => null;
 
 /// Connection state of one LED Controller, driven by [transition]. Kept
 /// alive so monitoring runs whether or not a view watches it.
-@Riverpod(keepAlive: true, retry: _noRetry)
+@Riverpod(keepAlive: true, retry: noRetry)
 class LedControllerConnection extends _$LedControllerConnection {
-  late RegisterConnection _link;
   Timer? _retry;
   Timer? _heartbeat;
   var _beating = false;
@@ -46,13 +49,15 @@ class LedControllerConnection extends _$LedControllerConnection {
 
   @override
   ConnectionState build(String ledControllerId) {
-    _link = ref.watch(registerConnectionProvider(ledControllerId));
     ref.onDispose(() {
       _retry?.cancel();
       _heartbeat?.cancel();
     });
     return const Disconnected();
   }
+
+  RegisterConnection get _link =>
+      ref.read(registerConnectionProvider(ledControllerId));
 
   /// Connects if disconnected; otherwise the state machine is already on it.
   Future<void> connect() async {

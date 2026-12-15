@@ -159,7 +159,10 @@ void main() {
       const SizedBox(width: 600, child: LedControllerList()),
     );
     expect(find.text('Demo'), findsOneWidget);
-    expect(find.text('VX1000 Pro'), findsOneWidget);
+    expect(
+      find.text('Model known after connecting · in-memory demo'),
+      findsOneWidget,
+    );
     expect(
       find.descendant(
         of: find.byType(FBadge),
@@ -176,6 +179,10 @@ void main() {
         of: find.byType(FBadge),
         matching: find.text('Connected'),
       ),
+      findsOneWidget,
+    );
+    expect(
+      find.text('VX1000 Pro, 10 Outputs · in-memory demo'),
       findsOneWidget,
     );
   });

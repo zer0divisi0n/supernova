@@ -284,4 +284,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorUnknown => 'Something went wrong.';
+
+  @override
+  String get addLedController => 'Add LED Controller';
+
+  @override
+  String get fieldName => 'Name';
+
+  @override
+  String get fieldHost => 'IP address or host name';
+
+  @override
+  String get fieldPort => 'TCP port';
+
+  @override
+  String get fieldPortHint => '5200 (NovaMac) or 15200 (official docs)';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String get errorHost => 'Enter an IP address or host name.';
+
+  @override
+  String get errorPort => 'Enter a port from 1 to 65535.';
+
+  @override
+  String get modelUnknown => 'Model known after connecting';
+
+  @override
+  String modelOutputs(String model, int outputs) {
+    String _temp0 = intl.Intl.pluralLogic(
+      outputs,
+      locale: localeName,
+      other: '$outputs Outputs',
+      one: '1 Output',
+    );
+    return '$model, $_temp0';
+  }
+
+  @override
+  String get endpointDemo => 'in-memory demo';
 }

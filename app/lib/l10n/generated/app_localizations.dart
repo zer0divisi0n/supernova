@@ -592,6 +592,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong.'**
   String get errorUnknown;
+
+  /// No description provided for @addLedController.
+  ///
+  /// In en, this message translates to:
+  /// **'Add LED Controller'**
+  String get addLedController;
+
+  /// No description provided for @fieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get fieldName;
+
+  /// No description provided for @fieldHost.
+  ///
+  /// In en, this message translates to:
+  /// **'IP address or host name'**
+  String get fieldHost;
+
+  /// No description provided for @fieldPort.
+  ///
+  /// In en, this message translates to:
+  /// **'TCP port'**
+  String get fieldPort;
+
+  /// No description provided for @fieldPortHint.
+  ///
+  /// In en, this message translates to:
+  /// **'5200 (NovaMac) or 15200 (official docs)'**
+  String get fieldPortHint;
+
+  /// No description provided for @add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
+
+  /// No description provided for @remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get remove;
+
+  /// No description provided for @errorHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an IP address or host name.'**
+  String get errorHost;
+
+  /// No description provided for @errorPort.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a port from 1 to 65535.'**
+  String get errorPort;
+
+  /// No description provided for @modelUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Model known after connecting'**
+  String get modelUnknown;
+
+  /// No description provided for @modelOutputs.
+  ///
+  /// In en, this message translates to:
+  /// **'{model}, {outputs, plural, =1{1 Output} other{{outputs} Outputs}}'**
+  String modelOutputs(String model, int outputs);
+
+  /// No description provided for @endpointDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'in-memory demo'**
+  String get endpointDemo;
 }
 
 class _AppLocalizationsDelegate

@@ -141,5 +141,27 @@
   },
   "errorInvalidResponse": "The LED Controller sent an invalid response.",
   "errorSuperseded": "Replaced by a newer value.",
-  "errorUnknown": "Something went wrong."
+  "errorUnknown": "Something went wrong.",
+  "addLedController": "Add LED Controller",
+  "fieldName": "Name",
+  "fieldHost": "IP address or host name",
+  "fieldPort": "TCP port",
+  "fieldPortHint": "5200 (NovaMac) or 15200 (official docs)",
+  "add": "Add",
+  "remove": "Remove",
+  "errorHost": "Enter an IP address or host name.",
+  "errorPort": "Enter a port from 1 to 65535.",
+  "modelUnknown": "Model known after connecting",
+  "modelOutputs": "{model}, {outputs, plural, =1{1 Output} other{{outputs} Outputs}}",
+  "@modelOutputs": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      },
+      "outputs": {
+        "type": "int"
+      }
+    }
+  },
+  "endpointDemo": "in-memory demo"
 }

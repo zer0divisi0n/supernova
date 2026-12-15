@@ -10,26 +10,19 @@ part of 'screen_layout.dart';
 // ignore_for_file: type=lint, type=warning
 /// The LED Controllers of the Project.
 ///
-/// shortcut: only the demo LED Controller until discovery (#6).
+/// shortcut: not saved yet; the Project store follows with #52.
 
-@ProviderFor(ledControllers)
+@ProviderFor(LedControllers)
 final ledControllersProvider = LedControllersProvider._();
 
 /// The LED Controllers of the Project.
 ///
-/// shortcut: only the demo LED Controller until discovery (#6).
-
+/// shortcut: not saved yet; the Project store follows with #52.
 final class LedControllersProvider
-    extends
-        $FunctionalProvider<
-          List<LedController>,
-          List<LedController>,
-          List<LedController>
-        >
-    with $Provider<List<LedController>> {
+    extends $NotifierProvider<LedControllers, List<LedController>> {
   /// The LED Controllers of the Project.
   ///
-  /// shortcut: only the demo LED Controller until discovery (#6).
+  /// shortcut: not saved yet; the Project store follows with #52.
   LedControllersProvider._()
     : super(
         from: null,
@@ -46,14 +39,7 @@ final class LedControllersProvider
 
   @$internal
   @override
-  $ProviderElement<List<LedController>> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
-
-  @override
-  List<LedController> create(Ref ref) {
-    return ledControllers(ref);
-  }
+  LedControllers create() => LedControllers();
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(List<LedController> value) {
@@ -64,7 +50,29 @@ final class LedControllersProvider
   }
 }
 
-String _$ledControllersHash() => r'fe699857d73159fca5a45f80c99628bf3f026a0b';
+String _$ledControllersHash() => r'1eb75a4fc238a86bdde77330bacba74b49574388';
+
+/// The LED Controllers of the Project.
+///
+/// shortcut: not saved yet; the Project store follows with #52.
+
+abstract class _$LedControllers extends $Notifier<List<LedController>> {
+  List<LedController> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<List<LedController>, List<LedController>>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<List<LedController>, List<LedController>>,
+              List<LedController>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
 
 /// The last known Screen Layout of an LED Controller; the LED Controller
 /// stays authoritative.

@@ -33,7 +33,7 @@ Future<void> main(List<String> args) async {
   // Made-up values; the real ones come from the hardware check.
   final memory = DemoTransport(
     registers: {
-      0x00000002: [0x01, 0x27], // device ID
+      0x00000002: [0x2B, 0x62], // family ID: VX1000 Pro (after NovaMac)
       0x02000001: [0xFF], // brightness 100 %
     },
   );

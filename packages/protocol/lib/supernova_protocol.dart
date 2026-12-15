@@ -22,3 +22,4 @@ export 'src/connection_isolate.dart';
 export 'src/register_connection.dart';
 export 'src/tcp_transport.dart';
 export 'src/demo_transport.dart';
+export 'src/isolate_connection.dart';

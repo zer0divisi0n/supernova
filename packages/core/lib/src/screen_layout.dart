@@ -1,5 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import 'connection.dart';
 import 'demo.dart';
 import 'model.dart';
 
@@ -7,9 +8,33 @@ part 'screen_layout.g.dart';
 
 /// The LED Controllers of the Project.
 ///
-/// shortcut: only the demo LED Controller until discovery (#6).
+/// shortcut: not saved yet; the Project store follows with #52.
 @Riverpod(keepAlive: true)
-List<LedController> ledControllers(Ref ref) => const [demoLedController];
+class LedControllers extends _$LedControllers {
+  @override
+  List<LedController> build() => const [demoLedController];
+
+  /// Adds an LED Controller and returns its id; an endpoint already in the
+  /// list is not added again.
+  String add({required String name, required TcpEndpoint endpoint}) {
+    final id = 'tcp-${endpoint.host}-${endpoint.port}';
+    if (!state.any((c) => c.id == id)) {
+      state = [...state, (id: id, name: name, endpoint: endpoint)];
+    }
+    return id;
+  }
+
+  /// Removes an LED Controller and closes its connection.
+  void remove(String id) {
+    state = [
+      for (final c in state)
+        if (c.id != id) c,
+    ];
+    ref
+      ..invalidate(ledControllerConnectionProvider(id))
+      ..invalidate(registerConnectionProvider(id));
+  }
+}
 
 /// The last known Screen Layout of an LED Controller; the LED Controller
 /// stays authoritative.

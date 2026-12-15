@@ -4,8 +4,11 @@
 
 Supernova is modelled on [NovaMac](https://github.com/maneak07/NovaMac). The
 protocol knowledge taken from it (the black screen, test pattern and freeze
-registers, and the sequence that ends a test pattern) is marked "NovaMac" in
-`packages/core/lib/src/registers.dart` and `packages/core/lib/src/catalog.dart`.
+registers, the sequence that ends a test pattern, the hardware ID register,
+and the tables that map family and hardware IDs to models and Outputs) is
+marked "NovaMac" in `packages/core/lib/src/registers.dart`,
+`packages/core/lib/src/catalog.dart` and
+`packages/core/lib/src/controller_model.dart`.
 
 ```
 MIT License

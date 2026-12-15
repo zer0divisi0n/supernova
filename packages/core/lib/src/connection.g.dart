@@ -8,22 +8,16 @@ part of 'connection.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The register connection to one LED Controller, closed on dispose. Tests
-/// override it with a Capture replay (#30).
-///
-/// shortcut: only the demo LED Controller (#56), in the current isolate since
-/// it is in-memory; real ones run in a ConnectionIsolate and are built from
-/// their endpoint with discovery (#6).
+/// The register connection to one LED Controller, built from its Endpoint
+/// and closed on dispose. TCP runs in its own isolate; the in-memory demo
+/// stays in the current one. Tests override it with a Capture replay (#30).
 
 @ProviderFor(registerConnection)
 final registerConnectionProvider = RegisterConnectionFamily._();
 
-/// The register connection to one LED Controller, closed on dispose. Tests
-/// override it with a Capture replay (#30).
-///
-/// shortcut: only the demo LED Controller (#56), in the current isolate since
-/// it is in-memory; real ones run in a ConnectionIsolate and are built from
-/// their endpoint with discovery (#6).
+/// The register connection to one LED Controller, built from its Endpoint
+/// and closed on dispose. TCP runs in its own isolate; the in-memory demo
+/// stays in the current one. Tests override it with a Capture replay (#30).
 
 final class RegisterConnectionProvider
     extends
@@ -33,12 +27,9 @@ final class RegisterConnectionProvider
           RegisterConnection
         >
     with $Provider<RegisterConnection> {
-  /// The register connection to one LED Controller, closed on dispose. Tests
-  /// override it with a Capture replay (#30).
-  ///
-  /// shortcut: only the demo LED Controller (#56), in the current isolate since
-  /// it is in-memory; real ones run in a ConnectionIsolate and are built from
-  /// their endpoint with discovery (#6).
+  /// The register connection to one LED Controller, built from its Endpoint
+  /// and closed on dispose. TCP runs in its own isolate; the in-memory demo
+  /// stays in the current one. Tests override it with a Capture replay (#30).
   RegisterConnectionProvider._({
     required RegisterConnectionFamily super.from,
     required String super.argument,
@@ -92,14 +83,11 @@ final class RegisterConnectionProvider
 }
 
 String _$registerConnectionHash() =>
-    r'cd9baf23113c06aed92cb471755409b85160a4ef';
+    r'5887258be633ff63df3ef8da3478960ec4448041';
 
-/// The register connection to one LED Controller, closed on dispose. Tests
-/// override it with a Capture replay (#30).
-///
-/// shortcut: only the demo LED Controller (#56), in the current isolate since
-/// it is in-memory; real ones run in a ConnectionIsolate and are built from
-/// their endpoint with discovery (#6).
+/// The register connection to one LED Controller, built from its Endpoint
+/// and closed on dispose. TCP runs in its own isolate; the in-memory demo
+/// stays in the current one. Tests override it with a Capture replay (#30).
 
 final class RegisterConnectionFamily extends $Family
     with $FunctionalFamilyOverride<RegisterConnection, String> {
@@ -112,12 +100,9 @@ final class RegisterConnectionFamily extends $Family
         isAutoDispose: false,
       );
 
-  /// The register connection to one LED Controller, closed on dispose. Tests
-  /// override it with a Capture replay (#30).
-  ///
-  /// shortcut: only the demo LED Controller (#56), in the current isolate since
-  /// it is in-memory; real ones run in a ConnectionIsolate and are built from
-  /// their endpoint with discovery (#6).
+  /// The register connection to one LED Controller, built from its Endpoint
+  /// and closed on dispose. TCP runs in its own isolate; the in-memory demo
+  /// stays in the current one. Tests override it with a Capture replay (#30).
 
   RegisterConnectionProvider call(String ledControllerId) =>
       RegisterConnectionProvider._(argument: ledControllerId, from: this);
@@ -142,7 +127,7 @@ final class LedControllerConnectionProvider
     required LedControllerConnectionFamily super.from,
     required String super.argument,
   }) : super(
-         retry: _noRetry,
+         retry: noRetry,
          name: r'ledControllerConnectionProvider',
          isAutoDispose: false,
          dependencies: null,
@@ -184,7 +169,7 @@ final class LedControllerConnectionProvider
 }
 
 String _$ledControllerConnectionHash() =>
-    r'e28ff719282f35cb357d39047fac0c3d066abfe9';
+    r'93818141351b9585be33004bdbc96b9c56c99910';
 
 /// Connection state of one LED Controller, driven by [transition]. Kept
 /// alive so monitoring runs whether or not a view watches it.
@@ -200,7 +185,7 @@ final class LedControllerConnectionFamily extends $Family
         > {
   LedControllerConnectionFamily._()
     : super(
-        retry: _noRetry,
+        retry: noRetry,
         name: r'ledControllerConnectionProvider',
         dependencies: null,
         $allTransitiveDependencies: null,

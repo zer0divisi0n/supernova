@@ -8,7 +8,7 @@ import 'registers.dart';
 const LedController demoLedController = (
   id: 'demo',
   name: 'Demo',
-  model: 'VX1000 Pro',
+  endpoint: DemoEndpoint(),
 );
 
 /// One Screen of 2 × 2 Cabinets, chained on Output 1.
@@ -32,10 +32,10 @@ final List<Screen> demoScreenLayout = [
   ),
 ];
 
-/// The demo's register memory: the device ID, full brightness.
+/// The demo's register memory: a VX1000 Pro at full brightness.
 DemoTransport demoTransport() => DemoTransport(
   registers: {
-    deviceIdRegister: [0x01, 0x27],
+    familyIdRegister: [0x2B, 0x62],
     brightnessRegister: [0xFF],
   },
 );

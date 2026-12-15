@@ -82,5 +82,17 @@
   "errorInvalidInput": "Ungültiger Wert für {parameter}.",
   "errorInvalidResponse": "Der LED-Controller hat eine ungültige Antwort gesendet.",
   "errorSuperseded": "Durch einen neueren Wert ersetzt.",
-  "errorUnknown": "Ein Fehler ist aufgetreten."
+  "errorUnknown": "Ein Fehler ist aufgetreten.",
+  "addLedController": "LED-Controller hinzufügen",
+  "fieldName": "Name",
+  "fieldHost": "IP-Adresse oder Hostname",
+  "fieldPort": "TCP-Port",
+  "fieldPortHint": "5200 (NovaMac) oder 15200 (offizielle Doku)",
+  "add": "Hinzufügen",
+  "remove": "Entfernen",
+  "errorHost": "IP-Adresse oder Hostnamen eingeben.",
+  "errorPort": "Port von 1 bis 65535 eingeben.",
+  "modelUnknown": "Modell nach dem Verbinden bekannt",
+  "modelOutputs": "{model}, {outputs, plural, =1{1 Ausgang} other{{outputs} Ausgänge}}",
+  "endpointDemo": "Demo im Speicher"
 }
