@@ -13,7 +13,7 @@ const _lints = {'lints', 'test'};
 /// Pure Dart packages may only use what is listed here. A new dependency is a
 /// deliberate decision: add it here in the same change.
 const _allowed = {
-  'supernova_protocol': {..._lints},
+  'supernova_protocol': {..._lints, 'fake_async'},
   'supernova_core': {
     ..._lints,
     'supernova_protocol',

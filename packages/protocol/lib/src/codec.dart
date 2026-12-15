@@ -67,7 +67,7 @@ int checksum(List<int> frame, int end) {
   return sum & 0xFFFF;
 }
 
-enum FrameError { badHeader, badLength, badChecksum }
+enum FrameError { badHeader, badLength, badChecksum, serialMismatch }
 
 final class FrameException implements Exception {
   const FrameException(this.reason);

@@ -14,3 +14,5 @@ export 'src/codec.dart'
 export 'src/register.dart';
 export 'src/transport.dart';
 export 'src/capture.dart';
+export 'src/queue.dart';
+export 'src/connection_isolate.dart';
