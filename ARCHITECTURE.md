@@ -8,7 +8,7 @@ behind the shape below are in [docs/adr](docs/adr).
 ## Layers and packages
 
 Three layers; dependencies only point down. Each layer is its own package in
-a pub workspace, so a forbidden dependency fails the build
+a pub workspace, and a forbidden dependency fails analysis and CI
 ([ADR 0004](docs/adr/0004-layers-as-packages.md)).
 
 ```
@@ -25,7 +25,7 @@ packages/protocol    pure Dart, no Flutter, no Riverpod    communication
 | --- | --- | --- |
 | `packages/protocol` (`supernova_protocol`) | Codec (the only code that knows bytes, serial numbers and checksums), transports (TCP, Capture replay, in-memory demo), request queue, connection isolate, Capture | nothing of ours |
 | `packages/core` (`supernova_core`) | Command catalog, connection state machine, Riverpod providers for LED Controllers, Screen Layout, Level, Live Mode, Project file, log, frames, integrity and secrets | `supernova_protocol` |
-| `app` (`supernova`) | Shell, sections, base widgets, ARB texts, platform glue (file store, keychain, crash reports) | `supernova_core` only |
+| `app` (`supernova`) | Shell, sections, base widgets, ARB texts, platform glue (app support paths, keychain, crash reports) | `supernova_core` only |
 
 The boundary is enforced twice:
 
@@ -64,8 +64,9 @@ Transport (protocol)            TCP · Capture replay · in-memory demo
   hardware check (#2).
 - **Codec** (`protocol/lib/src/codec.dart`): request frame `55 AA`, response
   `AA 55`; checksum = sum of bytes from byte 2 through the data + `0x5555`,
-  16 bit little endian. Responses are checked for header, length, checksum,
-  serial number and ack; a non-zero ack fails as `RequestRejected`.
+  16 bit little endian. The codec checks a response's header, length and
+  checksum; the queue checks its serial number and ack, and a non-zero ack
+  fails as `RequestRejected`.
 - **Queue** (`protocol/lib/src/queue.dart`): exactly one open request per
   connection; real-time before operation before monitoring; a waiting
   real-time value of the same Command is replaced; at most one real-time send
@@ -73,7 +74,8 @@ Transport (protocol)            TCP · Capture replay · in-memory demo
   never retried ([ADR 0006](docs/adr/0006-confirm-snapshot-never-retry.md)).
 - **Isolate** (`connection_isolate.dart`, `isolate_connection.dart`):
   transport and queue of a TCP connection run in their own isolate, spawned
-  on connect and replaced if it dies
+  on connect; a crashed isolate fails its open calls and is replaced on the
+  next connect
   ([ADR 0005](docs/adr/0005-isolate-and-queue-per-connection.md)).
 - **Transports**: `TcpTransport` (port still open: 5200 or 15200, #2),
   `ReplayTransport` for Captures, `DemoTransport` (in-memory register memory).
@@ -86,7 +88,7 @@ pure state machine (`connection_state.dart`):
 
 ```
 Disconnected ─connect→ Connecting ─ok→ Connected ⇄ Degraded (timeouts)
-                           │fail          │dropped     │3 timeouts
+                           │fail          │dropped     │dropped or 3 timeouts
                            ▼              ▼            ▼
                          Lost ──after back-off (1 s … 30 s)──→ Connecting
 any state ─disconnect→ Disconnected
@@ -105,8 +107,8 @@ Riverpod 3 carries the whole app state
 
 - Logic providers live in `core` (generated with `riverpod_generator`);
   `app` adds only UI state.
-- Monitoring and connection providers are keep-alive, so they run whether or
-  not a view is visible.
+- Connection, log and frame providers are keep-alive, so they run whether
+  or not a view is visible; later monitoring providers follow the same rule.
 - Writes are never part of a provider build; Riverpod's own retry is off for
   connection providers.
 - Tests override providers with Capture replay, the in-memory demo or memory

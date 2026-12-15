@@ -14,7 +14,7 @@ demo LED Controller; no LED Controller has been tested yet.
 
 ## Development
 
-Requires Flutter 3.47 or later. Platform build prerequisites:
+Requires Flutter 3.50 or later (forui 0.28). Platform build prerequisites:
 
 - Windows: Developer Mode (plugin symlinks) and the Visual Studio component
   "C++ ATL for latest build tools" (keychain plugin)

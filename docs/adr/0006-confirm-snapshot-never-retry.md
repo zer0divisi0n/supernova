@@ -7,8 +7,9 @@ the user confirmed it and after a Snapshot of the affected values was taken.
 Writes are never retried automatically: a failed write is reported and the
 user decides. Only the connection itself reconnects with back-off.
 
-Confirmation by risk: real-time writes to RAM are confirmed once when arming
-Live Mode; other RAM writes on each action (from Level Advanced); flash
+Confirmation by risk (enforced with #11 and #33; today only the dialog and
+the never-retry rule exist): real-time writes to RAM are confirmed once when
+[arming](../../CONTEXT.md) Live Mode; other RAM writes on each action (from Level Advanced); flash
 writes on each action with a plan and a typed confirmation word, at Level
 Expert only.
 

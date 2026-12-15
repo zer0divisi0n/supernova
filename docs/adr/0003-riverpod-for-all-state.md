@@ -6,6 +6,11 @@ uses the pure Dart `riverpod` package so it can be tested with
 adds only UI state. Providers are generated with `riverpod_generator`; models
 are Dart 3 sealed classes and records, not `freezed`.
 
+## Considered Options
+
+- Bloc or plain `ChangeNotifier`: no single way to test logic without
+  Flutter and to override a connection with a Capture replay in tests.
+
 ## Consequences
 
 - Riverpod 3 retries failed providers by default, so writes are never part of
