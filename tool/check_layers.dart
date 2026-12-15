@@ -22,6 +22,7 @@ const _allowed = {
     'riverpod_annotation',
     'riverpod_generator',
     'build_runner',
+    'crypto',
   },
 };
 

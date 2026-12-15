@@ -14,6 +14,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   flutter_riverpod: ^3.5.0
+  flutter_secure_storage: ^11.2.0
   forui: 0.28.1 # pre-1.0: upgrade deliberately
   go_router: ^18.2.1
   intl: any

@@ -7,6 +7,7 @@ environment:
   sdk: ^3.14.3
 
 dependencies:
+  crypto: ^3.0.8
   riverpod: ^3.5.0
   riverpod_annotation: ^4.0.8
   supernova_protocol: any

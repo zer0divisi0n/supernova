@@ -2,11 +2,13 @@ import 'dart:io';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:supernova_core/supernova_core.dart';
 
 import 'app.dart';
 import 'crash_reporter.dart';
+import 'keychain.dart';
 import 'licenses.dart';
 
 Future<void> main() async {
@@ -45,6 +47,9 @@ Future<void> main() async {
       projectStoreProvider.overrideWithValue(store),
       logSinkProvider.overrideWithValue(logSink),
       crashReporterProvider.overrideWith((ref) => reporter),
+      secretStoreProvider.overrideWithValue(
+        KeychainSecretStore(const FlutterSecureStorage()),
+      ),
     ],
   );
   reporter = CrashReporter(crashes, container.read(logProvider.notifier))
