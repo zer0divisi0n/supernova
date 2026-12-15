@@ -77,4 +77,33 @@ void main() {
     expect(check.snapshot, isNull);
     expect(check.capture.entries.where((e) => e.request[10] == 0x01), isEmpty);
   });
+
+  for (final (name, data) in [
+    ('empty', <int>[]),
+    ('two bytes', [1, 2]),
+  ]) {
+    test('never writes when the Snapshot is $name', () async {
+      final server = await serveLedController(
+        (request) async => encodeResponse(decodeRequest(request), data: data),
+      );
+      addTearDown(server.close);
+
+      final check = await checkBrightness(_host, server.port, percent: 50);
+
+      expect(check.error, isA<UnexpectedSnapshot>());
+      expect(
+        check.capture.entries.where((e) => e.request[10] == 0x01),
+        isEmpty,
+      );
+    });
+  }
+
+  test('reads the Snapshot from the first Receiving Card', () async {
+    final port = await _demoLedController();
+
+    final check = await checkBrightness(_host, port, percent: 50);
+
+    final snapshotRead = check.capture.entries.first.request;
+    expect(snapshotRead.sublist(5, 10), [0xFF, 0x01, 0x00, 0x00, 0x00]);
+  });
 }
