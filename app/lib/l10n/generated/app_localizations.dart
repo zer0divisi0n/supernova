@@ -694,6 +694,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not saved'**
   String get projectNotSaved;
+
+  /// No description provided for @diagnostics.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostics'**
+  String get diagnostics;
+
+  /// No description provided for @crashLocalOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Crash reports stay on this device; nothing is sent.'**
+  String get crashLocalOnly;
+
+  /// No description provided for @log.
+  ///
+  /// In en, this message translates to:
+  /// **'Log'**
+  String get log;
+
+  /// No description provided for @exportLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Export log'**
+  String get exportLog;
+
+  /// No description provided for @noLogEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'No log entries yet.'**
+  String get noLogEntries;
+
+  /// No description provided for @capture.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture'**
+  String get capture;
+
+  /// No description provided for @exportCapture.
+  ///
+  /// In en, this message translates to:
+  /// **'Export Capture'**
+  String get exportCapture;
+
+  /// No description provided for @noFrames.
+  ///
+  /// In en, this message translates to:
+  /// **'No frames yet; they are recorded while this view is open.'**
+  String get noFrames;
+
+  /// No description provided for @noResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'no response'**
+  String get noResponse;
 }
 
 class _AppLocalizationsDelegate

@@ -178,5 +178,14 @@
     }
   },
   "projectReadOnly": "Changes to this Project are not saved: it was saved by a newer version of Supernova, or its file could not be opened.",
-  "projectNotSaved": "Not saved"
+  "projectNotSaved": "Not saved",
+  "diagnostics": "Diagnostics",
+  "crashLocalOnly": "Crash reports stay on this device; nothing is sent.",
+  "log": "Log",
+  "exportLog": "Export log",
+  "noLogEntries": "No log entries yet.",
+  "capture": "Capture",
+  "exportCapture": "Export Capture",
+  "noFrames": "No frames yet; they are recorded while this view is open.",
+  "noResponse": "no response"
 }

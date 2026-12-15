@@ -347,4 +347,33 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectNotSaved => 'Nicht gespeichert';
+
+  @override
+  String get diagnostics => 'Diagnose';
+
+  @override
+  String get crashLocalOnly =>
+      'Absturzberichte bleiben auf diesem Gerät; es wird nichts gesendet.';
+
+  @override
+  String get log => 'Protokoll';
+
+  @override
+  String get exportLog => 'Protokoll exportieren';
+
+  @override
+  String get noLogEntries => 'Noch keine Protokolleinträge.';
+
+  @override
+  String get capture => 'Mitschnitt';
+
+  @override
+  String get exportCapture => 'Mitschnitt exportieren';
+
+  @override
+  String get noFrames =>
+      'Noch keine Frames; sie werden aufgezeichnet, solange diese Ansicht offen ist.';
+
+  @override
+  String get noResponse => 'keine Antwort';
 }

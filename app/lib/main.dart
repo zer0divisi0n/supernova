@@ -6,25 +6,50 @@ import 'package:path_provider/path_provider.dart';
 import 'package:supernova_core/supernova_core.dart';
 
 import 'app.dart';
+import 'crash_reporter.dart';
 import 'licenses.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   registerLicenses();
+  final separator = Platform.pathSeparator;
+  Directory? folder;
   ProjectStore store;
   try {
-    final folder = await getApplicationSupportDirectory();
+    folder = await getApplicationSupportDirectory();
     await folder.create(recursive: true);
     store = await FileProjectStore.open(
-      File('${folder.path}${Platform.pathSeparator}project.json'),
+      File('${folder.path}${separator}project.json'),
     );
   } on Object {
     // The app still starts; the Project is read only and the user is warned.
     store = const UnavailableProjectStore();
   }
+  LogSink? logSink;
+  if (folder != null) {
+    try {
+      await Directory('${folder.path}${separator}logs').create();
+      logSink = FileLogSink(
+        File('${folder.path}${separator}logs${separator}supernova.log'),
+      );
+    } on Object {
+      logSink = null;
+    }
+  }
+  final container = ProviderContainer(
+    overrides: [
+      projectStoreProvider.overrideWithValue(store),
+      logSinkProvider.overrideWithValue(logSink),
+    ],
+  );
+  final crashes = Directory(
+    '${(folder ?? Directory.systemTemp).path}${separator}crashes',
+  );
+  CrashReporter(crashes, container.read(logProvider.notifier)).install();
+  container.read(logProvider.notifier).info('app', 'Started');
   runApp(
-    ProviderScope(
-      overrides: [projectStoreProvider.overrideWithValue(store)],
+    UncontrolledProviderScope(
+      container: container,
       child: const SupernovaApp(),
     ),
   );

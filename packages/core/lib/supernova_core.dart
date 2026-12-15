@@ -2,9 +2,11 @@
 /// Flutter, no forui and no `flutter_riverpod` (#47).
 library;
 
-// Errors the UI shows; the app imports only core (#47).
+// Errors and Captures the UI shows; the app imports only core (#47).
 export 'package:supernova_protocol/supernova_protocol.dart'
     show
+        Capture,
+        CaptureEntry,
         FrameError,
         FrameException,
         RequestRejected,

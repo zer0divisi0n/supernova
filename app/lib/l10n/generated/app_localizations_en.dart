@@ -346,4 +346,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectNotSaved => 'Not saved';
+
+  @override
+  String get diagnostics => 'Diagnostics';
+
+  @override
+  String get crashLocalOnly =>
+      'Crash reports stay on this device; nothing is sent.';
+
+  @override
+  String get log => 'Log';
+
+  @override
+  String get exportLog => 'Export log';
+
+  @override
+  String get noLogEntries => 'No log entries yet.';
+
+  @override
+  String get capture => 'Capture';
+
+  @override
+  String get exportCapture => 'Export Capture';
+
+  @override
+  String get noFrames =>
+      'No frames yet; they are recorded while this view is open.';
+
+  @override
+  String get noResponse => 'no response';
 }

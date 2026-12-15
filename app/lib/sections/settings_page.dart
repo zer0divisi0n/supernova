@@ -8,8 +8,11 @@ import 'package:supernova_core/supernova_core.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../settings.dart';
 import '../shell/choice_buttons.dart';
+import '../widgets/diagnostics.dart';
+import '../widgets/level_gate.dart';
 
-/// Language, theme and About (independence notice, licenses).
+/// Language, theme, About (independence notice, licenses) and, at Expert,
+/// diagnostics.
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
 
@@ -67,6 +70,13 @@ class SettingsPage extends ConsumerWidget {
               applicationLegalese: l10n.copyright,
             ),
             child: Text(l10n.licenses),
+          ),
+        ),
+        const LevelGate(
+          minimum: Level.expert,
+          child: Padding(
+            padding: EdgeInsets.only(top: 24),
+            child: DiagnosticsPanel(),
           ),
         ),
       ],
