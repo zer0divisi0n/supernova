@@ -17,3 +17,4 @@ export 'src/capture.dart';
 export 'src/queue.dart';
 export 'src/connection_isolate.dart';
 export 'src/register_connection.dart';
+export 'src/tcp_transport.dart';
