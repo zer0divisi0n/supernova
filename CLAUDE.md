@@ -6,7 +6,7 @@ Plattformen: macOS, Windows, Linux, iPad, Android. Testgerät: VX1000 Pro.
 ## Planung
 
 - Fachbegriffe stehen in `CONTEXT.md`; verwende sie in Code, Issues und Texten.
-
+- Bezeichner in Code, Daten, Dateinamen und Labels schreiben Umlaute aus (ae, oe, ue, ss), z. B. `geraet`; Fließtext behält Umlaute.
 - Aufgaben, Checklisten und Meilensteine stehen in den GitHub-Issues; lies das Issue vollständig, bevor du daran arbeitest. Board: https://github.com/users/zer0divisi0n/projects/3
 - Analyse, Datenmodell und alle Entscheidungen: https://claude.ai/artifact/29mBDG4JQkg4vgZyVmTVK1 (Analyse-Doc)
 - Reihenfolge: M0 Grundlagen → M1 Service lesen → M2 Service RAM → M3 Service Flash → M4 Live-Modus → M5 Release; später M6 Erweiterungen (USB, MCTRL, nachladbare Sprachpakete) und M7 NCP-Kabinettdateien.
