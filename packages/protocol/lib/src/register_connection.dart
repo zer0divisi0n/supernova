@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'codec.dart';
 import 'queue.dart';
 import 'register.dart';
@@ -53,5 +55,5 @@ final class LocalConnection implements RegisterConnection {
   void resumeMonitoring() => _queue.resumeMonitoring();
 
   @override
-  void close() => _transport.disconnect();
+  void close() => unawaited(_transport.disconnect().catchError((_) {}));
 }

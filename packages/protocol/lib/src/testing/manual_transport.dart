@@ -26,21 +26,22 @@ final class ManualTransport implements Transport {
     return completer.future;
   }
 
-  /// Answers the oldest open request with an OK response mirroring it.
-  void respond() {
+  /// Answers the oldest open request with a response mirroring it.
+  void respond({int ack = 0x00}) {
     final request = sent[sent.length - open];
-    _pending.removeAt(0).complete(okResponse(request));
+    _pending.removeAt(0).complete(okResponse(request, ack: ack));
   }
 
   void fail(Object error) => _pending.removeAt(0).completeError(error);
 }
 
-/// An OK response (`AA 55`, ack 00) to [request], with no data.
-Uint8List okResponse(Uint8List request) {
+/// A response (`AA 55`, ack 00 unless given) to [request], with no data.
+Uint8List okResponse(Uint8List request, {int ack = 0x00}) {
   final frame = Uint8List(20)
     ..setRange(0, 18, request)
     ..[0] = 0xAA
     ..[1] = 0x55
+    ..[2] = ack
     ..[4] = request[5]
     ..[5] = request[4]
     ..[16] = 0

@@ -195,4 +195,18 @@ void main() {
       );
     });
   });
+
+  test('a response with a non-zero ack fails as rejected', () {
+    fakeAsync((async) {
+      Object? error;
+      queue
+          .send(_cards, _write(1))
+          .then<void>((_) {}, onError: (Object e) => error = e);
+      async.flushMicrotasks();
+      transport.respond(ack: 0x01);
+      async.flushMicrotasks();
+
+      expect(error, isA<RequestRejected>().having((e) => e.ack, 'ack', 0x01));
+    });
+  });
 }

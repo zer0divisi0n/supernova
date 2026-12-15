@@ -134,6 +134,9 @@ final class ResponseReader {
       final start = _findHeader();
       _buffer.removeRange(0, start);
       if (_buffer.length < _headerLength) return frames;
+      // shortcut: a corrupt length makes the reader wait for bytes that never
+      // come; requests then time out until the connection is lost and
+      // rebuilt. A maximum frame size follows once known from Captures (#2).
       final length = _buffer[16] | _buffer[17] << 8;
       final size = _headerLength + length + _checksumLength;
       if (_buffer.length < size) return frames;

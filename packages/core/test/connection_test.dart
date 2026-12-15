@@ -126,12 +126,12 @@ void main() {
 
   test('a write that timed out is never sent again', () {
     fakeAsync((async) {
-      final recorder = RecordingTransport(
+      final capturing = CapturingTransport(
         ReplayTransport(
           Capture([_entry(_brightnessFrame(0), answered: false)]),
         ),
       );
-      final container = _container(recorder);
+      final container = _container(capturing);
       final connection = container.read(
         ledControllerConnectionProvider(_id).notifier,
       );
@@ -150,7 +150,7 @@ void main() {
       );
 
       async.elapse(heartbeatInterval - const Duration(milliseconds: 1));
-      expect(recorder.capture.entries, hasLength(1));
+      expect(capturing.capture.entries, hasLength(1));
     });
   });
 
@@ -208,4 +208,60 @@ void main() {
       expect(transport.connects, 1);
     });
   });
+
+  test('disconnect during a connect closes the connection it opened', () {
+    fakeAsync((async) {
+      final transport = _SlowTransport();
+      final container = _container(transport);
+      final connection = container.read(
+        ledControllerConnectionProvider(_id).notifier,
+      );
+
+      connection.connect();
+      connection.disconnect();
+      async.elapse(const Duration(seconds: 1));
+
+      expect(
+        container.read(ledControllerConnectionProvider(_id)),
+        const Disconnected(),
+      );
+      expect(transport.open, isFalse);
+    });
+  });
+
+  test('connect while connected does not reconnect', () {
+    fakeAsync((async) {
+      final transport = _FlakyTransport(
+        ReplayTransport(Capture(const [])),
+        failures: 0,
+      );
+      final connection = _container(transport)
+          .read(ledControllerConnectionProvider(_id).notifier);
+
+      connection.connect();
+      async.flushMicrotasks();
+      connection.connect();
+      async.flushMicrotasks();
+
+      expect(transport.connects, 1);
+    });
+  });
+}
+
+/// Connects after 100 ms; tracks whether it is open.
+final class _SlowTransport implements Transport {
+  var open = false;
+
+  @override
+  Future<void> connect() async {
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    open = true;
+  }
+
+  @override
+  Future<void> disconnect() async => open = false;
+
+  @override
+  Future<Uint8List> request(Uint8List frame, {required Duration timeout}) =>
+      throw UnimplementedError();
 }

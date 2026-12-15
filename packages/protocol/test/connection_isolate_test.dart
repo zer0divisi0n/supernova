@@ -39,4 +39,11 @@ void main() {
       throwsA(isA<CaptureMismatch>()),
     );
   });
+
+  test('fails instead of hanging when the transport cannot be created', () {
+    expect(
+      ConnectionIsolate.spawn(() => throw StateError('no transport')),
+      throwsA(isA<TransportClosed>()),
+    );
+  });
 }

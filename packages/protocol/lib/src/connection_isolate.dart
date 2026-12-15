@@ -10,7 +10,12 @@ import 'transport.dart';
 /// One connection running in its own isolate: transport and [RequestQueue]
 /// live there, the logic talks to it through messages.
 final class ConnectionIsolate implements RegisterConnection {
-  ConnectionIsolate._(this._isolate, this._commands, this._replies) {
+  ConnectionIsolate._(
+    this._isolate,
+    this._commands,
+    this._replies,
+    this._exits,
+  ) {
     _replies.listen((message) {
       final (id, ok, value) = message as (int, bool, Object?);
       final completer = _open.remove(id)!;
@@ -18,27 +23,53 @@ final class ConnectionIsolate implements RegisterConnection {
     });
   }
 
-  /// Starts the isolate; [createTransport] runs inside it.
+  /// Starts the isolate; [createTransport] runs inside it. Fails with
+  /// [TransportClosed] if the isolate dies before it is ready.
   static Future<ConnectionIsolate> spawn(
     Transport Function() createTransport,
   ) async {
     final replies = ReceivePort();
+    final exits = ReceivePort();
     final ready = Completer<SendPort>();
     final setup = ReceivePort()
       ..listen((port) => ready.complete(port as SendPort));
-    final isolate = await Isolate.spawn(_main, (
-      setup.sendPort,
-      replies.sendPort,
-      createTransport,
-    ), debugName: 'connection');
-    final commands = await ready.future;
-    setup.close();
-    return ConnectionIsolate._(isolate, commands, replies);
+    ConnectionIsolate? connection;
+    exits.listen((error) {
+      final closed = TransportClosed(error ?? 'isolate exited');
+      // Before ready: spawn fails. After: every open call fails instead of
+      // waiting forever.
+      if (!ready.isCompleted) ready.completeError(closed);
+      connection?._failOpen(closed);
+    });
+    final isolate = await Isolate.spawn(
+      _main,
+      (setup.sendPort, replies.sendPort, createTransport),
+      debugName: 'connection',
+      onExit: exits.sendPort,
+      onError: exits.sendPort,
+      errorsAreFatal: true,
+    );
+    try {
+      final commands = await ready.future;
+      return connection = ConnectionIsolate._(
+        isolate,
+        commands,
+        replies,
+        exits,
+      );
+    } catch (_) {
+      replies.close();
+      exits.close();
+      rethrow;
+    } finally {
+      setup.close();
+    }
   }
 
   final Isolate _isolate;
   final SendPort _commands;
   final ReceivePort _replies;
+  final ReceivePort _exits;
   final _open = <int, Completer<Object?>>{};
   var _nextId = 0;
 
@@ -69,8 +100,13 @@ final class ConnectionIsolate implements RegisterConnection {
   void close() {
     _isolate.kill();
     _replies.close();
+    _exits.close();
+    _failOpen(const TransportClosed('isolate closed'));
+  }
+
+  void _failOpen(TransportClosed error) {
     for (final completer in _open.values) {
-      completer.completeError(const TransportClosed('isolate closed'));
+      completer.completeError(error);
     }
     _open.clear();
   }
@@ -146,8 +182,14 @@ void _main((SendPort, SendPort, Transport Function()) args) {
           queue.resumeMonitoring();
       }
       if (id >= 0) replies.send((id, true, result));
-    } catch (error) {
-      if (id >= 0) replies.send((id, false, error));
+    } catch (error, stackTrace) {
+      if (id < 0) return;
+      try {
+        replies.send((id, false, error));
+      } on ArgumentError {
+        // The error cannot cross isolates; send its description instead.
+        replies.send((id, false, RemoteError('$error', '$stackTrace')));
+      }
     }
   });
 }

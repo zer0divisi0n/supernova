@@ -92,13 +92,15 @@ void main() {
     });
   });
 
-  test('a recorded Capture survives JSON and replays the same', () async {
-    final recorder = RecordingTransport(ReplayTransport(_capture()));
-    await recorder.connect();
-    await recorder.request(_brightness, timeout: _timeout);
-    await recorder.request(_deviceId, timeout: _timeout);
+  test('a captured conversation survives JSON and replays the same', () async {
+    final capturing = CapturingTransport(ReplayTransport(_capture()));
+    await capturing.connect();
+    await capturing.request(_brightness, timeout: _timeout);
+    await capturing.request(_deviceId, timeout: _timeout);
 
-    final replay = ReplayTransport(Capture.fromJson(recorder.capture.toJson()));
+    final replay = ReplayTransport(
+      Capture.fromJson(capturing.capture.toJson()),
+    );
     await replay.connect();
 
     expect(await replay.request(_brightness, timeout: _timeout), _brightnessOk);

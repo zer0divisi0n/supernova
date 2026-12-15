@@ -111,9 +111,9 @@ final class ReplayTransport implements Transport {
   }
 }
 
-/// Wraps a transport and records every request and response as a Capture.
-final class RecordingTransport implements Transport {
-  RecordingTransport(this._inner, {DateTime Function()? clock})
+/// Wraps a transport and captures every request and response.
+final class CapturingTransport implements Transport {
+  CapturingTransport(this._inner, {DateTime Function()? clock})
     : _clock = clock ?? DateTime.now;
 
   final Transport _inner;

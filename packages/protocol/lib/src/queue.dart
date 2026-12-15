@@ -16,6 +16,17 @@ final class Superseded implements Exception {
   String toString() => 'Superseded by a newer value';
 }
 
+/// The LED Controller answered, but with a non-zero ack.
+final class RequestRejected implements Exception {
+  const RequestRejected(this.ack);
+
+  final int ack;
+
+  @override
+  String toString() =>
+      'RequestRejected: ack 0x${ack.toRadixString(16).padLeft(2, '0')}';
+}
+
 /// The queue of one connection: exactly one request open at a time,
 /// real-time before operation before monitoring. Failed requests are never
 /// retried.
@@ -112,6 +123,7 @@ final class RequestQueue {
       if (response.serial != serial) {
         throw const FrameException(FrameError.serialMismatch);
       }
+      if (!response.ok) throw RequestRejected(response.ack);
       request.completer.complete(response);
     } catch (error, stackTrace) {
       request.completer.completeError(error, stackTrace);

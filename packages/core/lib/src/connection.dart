@@ -11,10 +11,10 @@ part 'connection.g.dart';
 /// How often a connected LED Controller is asked for its device ID.
 const heartbeatInterval = Duration(seconds: 5);
 
-/// The register connection to one LED Controller; owns its lifecycle (close
-/// on dispose). Tests override it with a
-/// Capture replay (#30), the demo LED Controller with its own (#56); the real
-/// one is built from the LED Controller's endpoint (#3, #6).
+/// The register connection to one LED Controller. Whoever builds it closes
+/// it on dispose. Tests override it with a Capture replay (#30), the demo LED
+/// Controller with its own (#56); the real one is built from the LED
+/// Controller's endpoint (#6).
 @Riverpod(keepAlive: true)
 RegisterConnection registerConnection(Ref ref, String ledControllerId) =>
     throw UnimplementedError('Endpoints follow with #3 and #6');
@@ -30,6 +30,10 @@ class LedControllerConnection extends _$LedControllerConnection {
   late RegisterConnection _link;
   Timer? _retry;
   Timer? _heartbeat;
+  var _beating = false;
+
+  /// Counts disconnects, so a connect that finishes after one is undone.
+  var _session = 0;
 
   @override
   ConnectionState build(String ledControllerId) {
@@ -41,18 +45,24 @@ class LedControllerConnection extends _$LedControllerConnection {
     return const Disconnected();
   }
 
+  /// Connects if disconnected; otherwise the state machine is already on it.
   Future<void> connect() async {
+    if (state is! Disconnected) return;
     _apply(ConnectionEvent.connectRequested);
     await _tryConnect();
   }
 
   Future<void> disconnect() async {
+    _session++;
     _apply(ConnectionEvent.disconnectRequested);
     await _link.disconnect();
   }
 
   /// Sends one register access, exactly once: a failed request is reported,
   /// never retried.
+  ///
+  /// shortcut: writes are not gated yet; confirmation and Snapshot come
+  /// with #11 and #33, and only those call this for writes.
   Future<RegisterResponse> send(
     RegisterTarget target,
     RegisterAccess access, {
@@ -69,6 +79,9 @@ class LedControllerConnection extends _$LedControllerConnection {
       );
       _apply(ConnectionEvent.requestAnswered);
       return response;
+    } on RequestRejected {
+      _apply(ConnectionEvent.requestAnswered);
+      rethrow;
     } on TransportTimeout {
       _apply(ConnectionEvent.requestTimedOut);
       rethrow;
@@ -79,15 +92,26 @@ class LedControllerConnection extends _$LedControllerConnection {
   }
 
   Future<void> _tryConnect() async {
+    final session = _session;
+    ConnectionEvent result;
     try {
       await _link.connect();
-      _apply(ConnectionEvent.connectSucceeded);
+      result = ConnectionEvent.connectSucceeded;
     } on Object {
-      _apply(ConnectionEvent.connectFailed);
+      result = ConnectionEvent.connectFailed;
     }
+    if (session != _session || !ref.mounted) {
+      // Disconnected (or disposed) while connecting: undo the connect.
+      if (result == ConnectionEvent.connectSucceeded) {
+        await _link.disconnect();
+      }
+      return;
+    }
+    _apply(result);
   }
 
   void _apply(ConnectionEvent event) {
+    if (!ref.mounted) return;
     final next = transition(state, event);
     if (next == state) return;
     state = next;
@@ -112,12 +136,18 @@ class LedControllerConnection extends _$LedControllerConnection {
     _heartbeat = null;
   }
 
+  /// One heartbeat at a time: while monitoring is paused they do not pile
+  /// up.
   Future<void> _beat() async {
+    if (_beating) return;
+    _beating = true;
     final step = deviceCommand('readDeviceId').resolve(const {}).single;
     try {
       await send(step.target, step.access, priority: QueuePriority.monitoring);
     } on Object {
       // The state machine has seen the failure; nothing else to do.
+    } finally {
+      _beating = false;
     }
   }
 }

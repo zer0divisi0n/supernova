@@ -42,6 +42,10 @@ final class TcpTransport implements Transport {
       onDone: () => _closed(socket, null),
       cancelOnError: true,
     );
+    // Write errors (e.g. after a reset by the peer) surface here.
+    unawaited(
+      socket.done.then((_) {}, onError: (Object e) => _closed(socket, e)),
+    );
   }
 
   @override
