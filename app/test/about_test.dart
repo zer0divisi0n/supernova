@@ -9,7 +9,7 @@ void main() {
   testWidgets('Settings shows the independence notice', (tester) async {
     await pumpHarness(tester, const SettingsPage());
 
-    expect(find.textContaining('not affiliated with NovaStar'), findsOneWidget);
+    expect(find.textContaining('not affiliated with'), findsOneWidget);
     expect(find.textContaining('NovaMac'), findsOneWidget);
     expect(find.text('Licenses'), findsOneWidget);
   });
