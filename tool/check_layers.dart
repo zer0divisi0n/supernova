@@ -52,7 +52,8 @@ bool _mayDepend(String package, Object? dependency) =>
 List<String> checkSources(String package, Map<String, String> files) => [
   if (_allowed.containsKey(package))
     for (final MapEntry(key: path, value: source) in files.entries)
-      if (_dartUiImport.hasMatch(source)) '$package: $path must not import dart:ui',
+      if (_dartUiImport.hasMatch(source))
+        '$package: $path must not import dart:ui',
 ];
 
 void main() {
@@ -64,13 +65,15 @@ void main() {
         loadYaml(File('$dir/pubspec.yaml').readAsStringSync()) as YamlMap;
     final package = pubspec['name'] as String;
     pubspecs[package] = pubspec;
-    violations.addAll(checkSources(package, {
-      for (final sub in ['lib', 'test', 'bin'])
-        if (Directory('$dir/$sub').existsSync())
-          for (final file in Directory('$dir/$sub').listSync(recursive: true))
-            if (file is File && file.path.endsWith('.dart'))
-              file.path: file.readAsStringSync(),
-    }));
+    violations.addAll(
+      checkSources(package, {
+        for (final sub in ['lib', 'test', 'bin'])
+          if (Directory('$dir/$sub').existsSync())
+            for (final file in Directory('$dir/$sub').listSync(recursive: true))
+              if (file is File && file.path.endsWith('.dart'))
+                file.path: file.readAsStringSync(),
+      }),
+    );
   }
   violations.addAll(checkDependencies(pubspecs));
   violations.forEach(stderr.writeln);

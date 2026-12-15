@@ -7,7 +7,9 @@ void main() {
     test('allowed dependencies pass', () {
       expect(
         checkDependencies({
-          'supernova_protocol': {'dev_dependencies': {'test': '^1.0.0'}},
+          'supernova_protocol': {
+            'dev_dependencies': {'test': '^1.0.0'},
+          },
           'supernova_core': {
             'dependencies': {'riverpod': '^3.0.0', 'supernova_protocol': 'any'},
           },
@@ -23,7 +25,9 @@ void main() {
       expect(
         checkDependencies({
           'supernova_core': {
-            'dependencies': {'flutter': {'sdk': 'flutter'}},
+            'dependencies': {
+              'flutter': {'sdk': 'flutter'},
+            },
           },
         }),
         ['supernova_core must not depend on flutter'],
@@ -41,21 +45,23 @@ void main() {
       );
     });
 
-    test('Riverpod or core in protocol is a violation, also as dev dependency',
-        () {
-      expect(
-        checkDependencies({
-          'supernova_protocol': {
-            'dependencies': {'supernova_core': 'any'},
-            'dev_dependencies': {'riverpod': '^3.0.0'},
-          },
-        }),
-        [
-          'supernova_protocol must not depend on supernova_core',
-          'supernova_protocol must not depend on riverpod',
-        ],
-      );
-    });
+    test(
+      'Riverpod or core in protocol is a violation, also as dev dependency',
+      () {
+        expect(
+          checkDependencies({
+            'supernova_protocol': {
+              'dependencies': {'supernova_core': 'any'},
+              'dev_dependencies': {'riverpod': '^3.0.0'},
+            },
+          }),
+          [
+            'supernova_protocol must not depend on supernova_core',
+            'supernova_protocol must not depend on riverpod',
+          ],
+        );
+      },
+    );
 
     test('the app skipping core to reach protocol is a violation', () {
       expect(

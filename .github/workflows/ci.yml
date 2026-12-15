@@ -27,4 +27,5 @@ jobs:
       - name: Tests
         run: |
           dart test test
+          (cd packages/protocol && dart test)
           (cd packages/core && dart test)
