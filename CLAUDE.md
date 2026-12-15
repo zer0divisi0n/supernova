@@ -16,7 +16,9 @@ Platforms: macOS, Windows, Linux, iPad, Android. Test hardware: VX1000 Pro.
 
 - Flutter 3.47 or later. App ID `com.thedino.supernova`, display name Supernova.
 - Routing with `go_router`. Until the protocol exists, the app runs on an in-memory demo LED Controller behind the same Riverpod providers the real one will use (#56).
-- UI with [forui](https://forui.dev), version pinned (pre-1.0; upgrade deliberately).
+- UI with [forui](https://forui.dev), version pinned (pre-1.0; upgrade deliberately). Dark theme by default, light optional.
+- Code generation with `riverpod_generator` + `build_runner`; models as Dart 3 sealed classes and records, no `freezed`.
+- Lints: `flutter_lints` plus an import rule that enforces the layer boundaries (#47).
 - State management with Riverpod 3 (#45). Riverpod represents the whole app state: the logic (`core`) uses the pure Dart package `riverpod`, the app uses `flutter_riverpod`. Codec and transports (`protocol`) stay free of Riverpod because they run in their own isolate; their messages feed providers in the logic. `core` and `protocol` are free of Flutter and forui.
 - Writes run only through explicit method calls after confirmation and Snapshot, never retried automatically. Riverpod 3 retries failed providers by default, so a write is never part of a provider build.
 - Monitoring and alarm providers in `core` stay alive regardless of whether a view is visible (Riverpod 3 pauses listeners of invisible widgets).
@@ -29,7 +31,7 @@ Three layers, dependencies only point down: **UI → logic → communication**. 
 - **Codec** is the only place that knows bytes, serial number and checksum.
 - **Transports** (TCP, USB serial, Web API, Capture replay) send finished frames behind one shared interface. Each platform offers only the transports it supports (iPad: no USB serial).
 - Communication runs in its own isolate. Exactly one open request per connection. Priority: real-time → operation → monitoring. A pending real-time value of the same Command is replaced; at most ~10 sends/s.
-- UI texts come from translation keys in ARB files (`de`, `en`); English is the fallback. The `label` in the command catalog is a key too.
+- UI texts come from translation keys in ARB files (`en`, `de`); English is the default language and the fallback, German is selectable in settings. The `label` in the command catalog is a key too.
 
 ## Protocol (register frame, identical over TCP and serial)
 
