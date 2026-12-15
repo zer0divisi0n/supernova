@@ -15,7 +15,8 @@ const heartbeatInterval = Duration(seconds: 5);
 /// The register connection to one LED Controller, closed on dispose. Tests
 /// override it with a Capture replay (#30).
 ///
-/// shortcut: only the demo LED Controller (#56); real ones are built from
+/// shortcut: only the demo LED Controller (#56), in the current isolate since
+/// it is in-memory; real ones run in a ConnectionIsolate and are built from
 /// their endpoint with discovery (#6).
 @Riverpod(keepAlive: true)
 RegisterConnection registerConnection(Ref ref, String ledControllerId) {

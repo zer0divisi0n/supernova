@@ -8,6 +8,8 @@ import 'package:supernova_core/supernova_core.dart';
 
 const _desktop = Size(1280, 800);
 const _phone = Size(390, 844);
+const _phoneLandscape = Size(844, 390);
+const _iPadMini = Size(744, 1133);
 
 const _sections = [
   'LED Controllers',
@@ -62,6 +64,28 @@ void main() {
         findsOneWidget,
       );
     }
+  });
+
+  testWidgets('an iPad mini in portrait shows the sidebar', (tester) async {
+    await _pumpApp(tester, _iPadMini);
+
+    expect(find.byType(FSidebar), findsOneWidget);
+  });
+
+  testWidgets('a phone in landscape keeps the bottom bar', (tester) async {
+    await _pumpApp(tester, _phoneLandscape);
+
+    expect(find.byType(FBottomNavigationBar), findsOneWidget);
+    expect(find.byType(FSidebar), findsNothing);
+  });
+
+  testWidgets('German fits on a phone', (tester) async {
+    final container = await _pumpApp(tester, _phone);
+
+    container.read(appLanguageProvider.notifier).change(const Locale('de'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Einstellungen'), findsOneWidget);
   });
 
   testWidgets('navigates to a section', (tester) async {

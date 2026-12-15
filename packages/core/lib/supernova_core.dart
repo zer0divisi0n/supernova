@@ -9,4 +9,6 @@ export 'src/connection_state.dart';
 export 'src/connection.dart';
 export 'src/demo.dart';
 export 'src/live.dart';
+export 'src/model.dart';
+export 'src/registers.dart';
 export 'src/screen_layout.dart';

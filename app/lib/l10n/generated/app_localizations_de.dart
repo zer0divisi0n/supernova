@@ -19,7 +19,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sectionScreens => 'Screens';
 
   @override
-  String get sectionGroups => 'Gruppen';
+  String get sectionGroups => 'Groups';
 
   @override
   String get sectionCabinetLibrary => 'Cabinet-Bibliothek';
@@ -72,7 +72,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String connectionConnecting(int attempt) {
-    return 'Verbinde (Versuch $attempt)';
+    return 'Verbindungsaufbau (Versuch $attempt)';
   }
 
   @override
@@ -80,16 +80,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String connectionDegraded(int missed) {
-    return 'Instabil: $missed verpasst';
+    return 'Instabil: $missed Antworten verpasst';
   }
 
   @override
   String connectionLost(int seconds) {
-    return 'Verloren: neuer Versuch in $seconds s';
+    return 'Verbindung verloren: neuer Versuch in $seconds s';
   }
 
   @override
   String get noLedControllers => 'Keine LED-Controller';
+
+  @override
+  String connectionStatus(String ledController, String state) {
+    return '$ledController: $state';
+  }
 
   @override
   String screenCabinets(int count) {

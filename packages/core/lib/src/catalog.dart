@@ -5,16 +5,10 @@ import 'package:supernova_protocol/supernova_protocol.dart';
 
 import 'command.dart';
 import 'level.dart';
+import 'registers.dart';
 
 const _receivingCards = RegisterTarget.allReceivingCards;
 const _ledController = RegisterTarget.ledController;
-
-const _brightness = 0x02000001; // official docs
-const _preset = 0x13510100; // official docs
-const _deviceId = 0x00000002; // official docs
-const _blackScreen = 0x02000100; // NovaMac
-const _testPattern = 0x02000101; // NovaMac
-const _freeze = 0x02000102; // NovaMac
 
 const catalog = <Command>[
   DeviceCommand(
@@ -26,7 +20,7 @@ const catalog = <Command>[
     steps: [
       WriteStep(
         _receivingCards,
-        _brightness,
+        brightnessRegister,
         InputData('percent', Conversion.percentToByte),
       ),
     ],
@@ -40,7 +34,7 @@ const catalog = <Command>[
     steps: [
       WriteStep(
         _ledController,
-        _preset,
+        presetRegister,
         InputData('number', Conversion.presetIndex),
       ),
     ],
@@ -54,7 +48,7 @@ const catalog = <Command>[
     steps: [
       WriteStep(
         _receivingCards,
-        _blackScreen,
+        blackScreenRegister,
         InputData('on', Conversion.onOff),
       ),
     ],
@@ -66,7 +60,11 @@ const catalog = <Command>[
     risk: Risk.ram,
     parameters: [BoolParameter('on')],
     steps: [
-      WriteStep(_receivingCards, _freeze, InputData('on', Conversion.onOff)),
+      WriteStep(
+        _receivingCards,
+        freezeRegister,
+        InputData('on', Conversion.onOff),
+      ),
     ],
   ),
   DeviceCommand(
@@ -90,7 +88,7 @@ const catalog = <Command>[
     steps: [
       WriteStep(
         _receivingCards,
-        _testPattern,
+        testPatternRegister,
         InputData('pattern', Conversion.byte),
       ),
     ],
@@ -102,10 +100,10 @@ const catalog = <Command>[
     level: Level.advanced,
     risk: Risk.ram,
     steps: [
-      WriteStep(_receivingCards, _freeze, FixedData([0x00])),
-      WriteStep(_receivingCards, _testPattern, FixedData([0x01])),
-      WriteStep(_receivingCards, _testPattern, FixedData([0x00])),
-      WriteStep(_receivingCards, _blackScreen, FixedData([0x00])),
+      WriteStep(_receivingCards, freezeRegister, FixedData([0x00])),
+      WriteStep(_receivingCards, testPatternRegister, FixedData([0x01])),
+      WriteStep(_receivingCards, testPatternRegister, FixedData([0x00])),
+      WriteStep(_receivingCards, blackScreenRegister, FixedData([0x00])),
     ],
   ),
   DeviceCommand(
@@ -113,7 +111,7 @@ const catalog = <Command>[
     priority: Priority.normal,
     level: Level.basic,
     risk: Risk.read,
-    steps: [ReadStep(_ledController, _deviceId, length: 2)],
+    steps: [ReadStep(_ledController, deviceIdRegister, length: 2)],
   ),
   // shortcut: saveReceivingCards (flash) waits for the complete sequence.
   AppCommand(

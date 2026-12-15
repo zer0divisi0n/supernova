@@ -3,7 +3,7 @@ import 'package:forui/forui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../l10n/generated/app_localizations.dart';
-import '../router.dart';
+import '../section.dart';
 import 'header.dart';
 import 'status_bar.dart';
 
@@ -16,14 +16,18 @@ class Shell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final wide =
-        MediaQuery.sizeOf(context).width >= context.theme.breakpoints.md;
+    final size = MediaQuery.sizeOf(context);
+    // Phones get the bottom bar in portrait and landscape; tablets (from the
+    // iPad mini) and desktop windows get the sidebar.
+    final wide = size.width >= 600 && size.height >= 480;
+    // Level switch and Arm text fit next to the title from lg on.
+    final compactHeader = size.width < context.theme.breakpoints.lg;
     final l10n = AppLocalizations.of(context);
     final current = Section.values[navigation.currentIndex];
 
     if (wide) {
       return FScaffold(
-        header: const AppHeader(compact: false),
+        header: AppHeader(compact: compactHeader),
         sidebar: FSidebar(
           children: [
             FSidebarGroup(
@@ -66,24 +70,4 @@ class Shell extends StatelessWidget {
       child: navigation,
     );
   }
-}
-
-extension on Section {
-  IconData get icon => switch (this) {
-    Section.ledControllers => FLucideIcons.radioTower,
-    Section.screens => FLucideIcons.monitor,
-    Section.groups => FLucideIcons.layoutGrid,
-    Section.cabinetLibrary => FLucideIcons.library,
-    Section.journal => FLucideIcons.history,
-    Section.settings => FLucideIcons.settings,
-  };
-
-  String label(AppLocalizations l10n) => switch (this) {
-    Section.ledControllers => l10n.sectionLedControllers,
-    Section.screens => l10n.sectionScreens,
-    Section.groups => l10n.sectionGroups,
-    Section.cabinetLibrary => l10n.sectionCabinetLibrary,
-    Section.journal => l10n.sectionJournal,
-    Section.settings => l10n.sectionSettings,
-  };
 }

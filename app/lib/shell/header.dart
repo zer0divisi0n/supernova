@@ -19,14 +19,18 @@ class AppHeader extends StatelessWidget {
     if (!compact) {
       return FHeader(
         title: title,
-        suffixes: const [LevelSwitch(), SizedBox(width: 16), ArmButton()],
+        suffixes: const [
+          LevelSwitch(),
+          SizedBox(width: 16),
+          ArmButton(compact: false),
+        ],
       );
     }
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        FHeader(title: title, suffixes: const [ArmButton()]),
+        FHeader(title: title, suffixes: const [ArmButton(compact: true)]),
         const Padding(
           padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
           child: LevelSwitch(),
@@ -57,9 +61,12 @@ class LevelSwitch extends ConsumerWidget {
   }
 }
 
-/// Arms Live Mode after confirmation; ends it without.
+/// Arms Live Mode after confirmation; ends it without. [compact] shows
+/// icons only, with the text as semantics label.
 class ArmButton extends ConsumerWidget {
-  const ArmButton({super.key});
+  const ArmButton({required this.compact, super.key});
+
+  final bool compact;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -70,14 +77,38 @@ class ArmButton extends ConsumerWidget {
         children: [
           FBadge(variant: .destructive, child: Text(l10n.liveArmed)),
           const SizedBox(width: 8),
-          FButton(
-            size: .sm,
-            mainAxisSize: .min,
-            variant: .outline,
-            onPress: ref.read(liveModeProvider.notifier).end,
-            child: Text(l10n.endLiveMode),
-          ),
+          if (compact)
+            FButton.icon(
+              size: .sm,
+              semanticsLabel: l10n.endLiveMode,
+              onPress: ref.read(liveModeProvider.notifier).end,
+              child: const Icon(FLucideIcons.square),
+            )
+          else
+            FButton(
+              size: .sm,
+              mainAxisSize: .min,
+              variant: .outline,
+              onPress: ref.read(liveModeProvider.notifier).end,
+              child: Text(l10n.endLiveMode),
+            ),
         ],
+      );
+    }
+    // The notifier outlives this widget, which is rebuilt when the layout
+    // switches while the dialog is open.
+    final liveMode = ref.read(liveModeProvider.notifier);
+    Future<void> arm() async {
+      if (await _confirmArm(context)) liveMode.arm();
+    }
+
+    if (compact) {
+      return FButton.icon(
+        size: .sm,
+        variant: .destructive,
+        semanticsLabel: l10n.armLiveMode,
+        onPress: arm,
+        child: const Icon(FLucideIcons.zap),
       );
     }
     return FButton(
@@ -85,11 +116,7 @@ class ArmButton extends ConsumerWidget {
       mainAxisSize: .min,
       variant: .destructive,
       prefix: const Icon(FLucideIcons.zap),
-      onPress: () async {
-        if (await _confirmArm(context)) {
-          ref.read(liveModeProvider.notifier).arm();
-        }
-      },
+      onPress: arm,
       child: Text(l10n.armLiveMode),
     );
   }

@@ -230,7 +230,7 @@ abstract class AppLocalizations {
   /// No description provided for @connectionDegraded.
   ///
   /// In en, this message translates to:
-  /// **'Unstable: {missed} missed'**
+  /// **'Unstable: {missed} responses missed'**
   String connectionDegraded(int missed);
 
   /// No description provided for @connectionLost.
@@ -244,6 +244,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No LED Controllers'**
   String get noLedControllers;
+
+  /// No description provided for @connectionStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'{ledController}: {state}'**
+  String connectionStatus(String ledController, String state);
 
   /// No description provided for @screenCabinets.
   ///

@@ -4,7 +4,7 @@ import 'package:forui/forui.dart';
 import 'package:supernova_core/supernova_core.dart';
 
 import '../l10n/generated/app_localizations.dart';
-import '../shell/status_bar.dart';
+import '../l10n/connection_text.dart';
 
 /// The LED Controllers of the Project with their connection state.
 class LedControllersPage extends ConsumerWidget {

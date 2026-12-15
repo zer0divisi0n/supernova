@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:supernova_core/supernova_core.dart';
 
+import '../l10n/connection_text.dart';
 import '../l10n/generated/app_localizations.dart';
 
 /// Connection state of every LED Controller, with connect and disconnect.
@@ -60,7 +61,10 @@ class _ConnectionStatus extends ConsumerWidget {
         const SizedBox(width: 6),
         Flexible(
           child: Text(
-            '${ledController.name}: ${connectionText(l10n, state)}',
+            l10n.connectionStatus(
+              ledController.name,
+              connectionText(l10n, state),
+            ),
             style: theme.typography.body.sm,
             overflow: TextOverflow.ellipsis,
           ),
@@ -79,13 +83,3 @@ class _ConnectionStatus extends ConsumerWidget {
     );
   }
 }
-
-/// The connection state as shown to the user.
-String connectionText(AppLocalizations l10n, ConnectionState state) =>
-    switch (state) {
-      Disconnected() => l10n.connectionDisconnected,
-      Connecting(:final attempt) => l10n.connectionConnecting(attempt),
-      Connected() => l10n.connectionConnected,
-      Degraded(:final missed) => l10n.connectionDegraded(missed),
-      Lost(:final retryIn) => l10n.connectionLost(retryIn.inSeconds),
-    };

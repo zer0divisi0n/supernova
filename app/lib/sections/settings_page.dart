@@ -21,8 +21,8 @@ class SettingsPage extends ConsumerWidget {
         const SizedBox(height: 8),
         ChoiceButtons(
           choices: [
-            (supportedLanguages[0], l10n.languageEnglish),
-            (supportedLanguages[1], l10n.languageGerman),
+            for (final locale in supportedLanguages)
+              (locale, _languageName(l10n, locale)),
           ],
           selected: ref.watch(appLanguageProvider),
           onChange: ref.read(appLanguageProvider.notifier).change,
@@ -40,3 +40,9 @@ class SettingsPage extends ConsumerWidget {
     );
   }
 }
+
+String _languageName(AppLocalizations l10n, Locale locale) =>
+    switch (locale.languageCode) {
+      'de' => l10n.languageGerman,
+      _ => l10n.languageEnglish,
+    };

@@ -2,12 +2,13 @@ import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
 
 import '../l10n/generated/app_localizations.dart';
+import '../section.dart';
 
 /// A section that follows in a later milestone.
 class ComingSoon extends StatelessWidget {
-  const ComingSoon({required this.icon, super.key});
+  const ComingSoon({required this.section, super.key});
 
-  final IconData icon;
+  final Section section;
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +17,7 @@ class ComingSoon extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 32, color: theme.colors.mutedForeground),
+          Icon(section.icon, size: 32, color: theme.colors.mutedForeground),
           const SizedBox(height: 8),
           Text(
             AppLocalizations.of(context).comingSoon,

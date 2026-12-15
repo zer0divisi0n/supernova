@@ -2,7 +2,8 @@
 // connections exist, behind the same providers.
 import 'package:supernova_protocol/supernova_protocol.dart';
 
-import 'screen_layout.dart';
+import 'model.dart';
+import 'registers.dart';
 
 const LedController demoLedController = (
   id: 'demo',
@@ -34,7 +35,7 @@ final List<Screen> demoScreenLayout = [
 /// The demo's register memory: the device ID, full brightness.
 DemoTransport demoTransport() => DemoTransport(
   registers: {
-    0x00000002: [0x01, 0x27],
-    0x02000001: [0xFF],
+    deviceIdRegister: [0x01, 0x27],
+    brightnessRegister: [0xFF],
   },
 );

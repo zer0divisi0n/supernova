@@ -11,7 +11,8 @@ part of 'connection.dart';
 /// The register connection to one LED Controller, closed on dispose. Tests
 /// override it with a Capture replay (#30).
 ///
-/// shortcut: only the demo LED Controller (#56); real ones are built from
+/// shortcut: only the demo LED Controller (#56), in the current isolate since
+/// it is in-memory; real ones run in a ConnectionIsolate and are built from
 /// their endpoint with discovery (#6).
 
 @ProviderFor(registerConnection)
@@ -20,7 +21,8 @@ final registerConnectionProvider = RegisterConnectionFamily._();
 /// The register connection to one LED Controller, closed on dispose. Tests
 /// override it with a Capture replay (#30).
 ///
-/// shortcut: only the demo LED Controller (#56); real ones are built from
+/// shortcut: only the demo LED Controller (#56), in the current isolate since
+/// it is in-memory; real ones run in a ConnectionIsolate and are built from
 /// their endpoint with discovery (#6).
 
 final class RegisterConnectionProvider
@@ -34,7 +36,8 @@ final class RegisterConnectionProvider
   /// The register connection to one LED Controller, closed on dispose. Tests
   /// override it with a Capture replay (#30).
   ///
-  /// shortcut: only the demo LED Controller (#56); real ones are built from
+  /// shortcut: only the demo LED Controller (#56), in the current isolate since
+  /// it is in-memory; real ones run in a ConnectionIsolate and are built from
   /// their endpoint with discovery (#6).
   RegisterConnectionProvider._({
     required RegisterConnectionFamily super.from,
@@ -94,7 +97,8 @@ String _$registerConnectionHash() =>
 /// The register connection to one LED Controller, closed on dispose. Tests
 /// override it with a Capture replay (#30).
 ///
-/// shortcut: only the demo LED Controller (#56); real ones are built from
+/// shortcut: only the demo LED Controller (#56), in the current isolate since
+/// it is in-memory; real ones run in a ConnectionIsolate and are built from
 /// their endpoint with discovery (#6).
 
 final class RegisterConnectionFamily extends $Family
@@ -111,7 +115,8 @@ final class RegisterConnectionFamily extends $Family
   /// The register connection to one LED Controller, closed on dispose. Tests
   /// override it with a Capture replay (#30).
   ///
-  /// shortcut: only the demo LED Controller (#56); real ones are built from
+  /// shortcut: only the demo LED Controller (#56), in the current isolate since
+  /// it is in-memory; real ones run in a ConnectionIsolate and are built from
   /// their endpoint with discovery (#6).
 
   RegisterConnectionProvider call(String ledControllerId) =>

@@ -80,7 +80,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String connectionDegraded(int missed) {
-    return 'Unstable: $missed missed';
+    return 'Unstable: $missed responses missed';
   }
 
   @override
@@ -90,6 +90,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noLedControllers => 'No LED Controllers';
+
+  @override
+  String connectionStatus(String ledController, String state) {
+    return '$ledController: $state';
+  }
 
   @override
   String screenCabinets(int count) {

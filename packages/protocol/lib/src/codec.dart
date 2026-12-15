@@ -174,6 +174,7 @@ DecodedRequest decodeRequest(Uint8List frame) {
   final view = ByteData.sublistView(frame);
   final register = view.getUint32(12, Endian.little);
   final length = view.getUint16(16, Endian.little);
+  if (frame[10] > 0x01) throw const FrameException(FrameError.badHeader);
   final write = frame[10] == 0x01;
   final dataLength = write ? length : 0;
   if (frame.length != _headerLength + dataLength + _checksumLength) {
