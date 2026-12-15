@@ -7,12 +7,20 @@ Plattformen: macOS, Windows, Linux, iPad, Android. Testgerät: VX1000 Pro.
 
 - Aufgaben, Checklisten und Meilensteine stehen in den GitHub-Issues; lies das Issue vollständig, bevor du daran arbeitest. Board: https://github.com/users/zer0divisi0n/projects/3
 - Analyse, Datenmodell und alle Entscheidungen: https://claude.ai/artifact/29mBDG4JQkg4vgZyVmTVK1 (Analyse-Doc)
-- Reihenfolge: M0 Grundlagen → M1 Service lesen → M2 Service RAM → M3 Service Flash → M4 Live-Modus → M5 Release; M6 Erweiterungen (USB, MCTRL, nachladbare Sprachpakete) später.
+- Reihenfolge: M0 Grundlagen → M1 Service lesen → M2 Service RAM → M3 Service Flash → M4 Live-Modus → M5 Release; später M6 Erweiterungen (USB, MCTRL, nachladbare Sprachpakete) und M7 NCP-Kabinettdateien.
 - Git-Ablauf: `dev` → `main` → `release`. Branch je Issue von `dev`, Pull Request zurück nach `dev`. Getesteter Stand geht per Pull Request von `dev` nach `main`, veröffentlichte Versionen von `main` nach `release`.
+
+## Technische Basis
+
+- Flutter ab 3.47.
+- UI mit [forui](https://forui.dev), Version fest gepinnt (noch vor 1.0; Updates bewusst einspielen).
+- State-Management mit Riverpod 3 (#45). Riverpod verbindet Logik und UI; Logik und Kommunikation sind reines Dart ohne Flutter, forui oder Riverpod.
+- Schreibbefehle laufen nur über ausdrückliche Methodenaufrufe nach Bestätigung und Backup, ohne automatische Wiederholung. Riverpod 3 wiederholt fehlgeschlagene Provider standardmäßig, daher ist Schreiben nie Teil eines Provider-Aufbaus.
+- Monitoring und Alarme laufen in der Logikschicht, unabhängig davon, ob eine Ansicht sichtbar ist (Riverpod 3 pausiert Listener nicht sichtbarer Widgets).
 
 ## Architektur
 
-Drei Schichten, Abhängigkeiten nur nach unten: **UI → Logik → Kommunikation**.
+Drei Schichten, Abhängigkeiten nur nach unten: **UI → Logik → Kommunikation**. Die State-Schicht (Riverpod) liegt zwischen UI und Logik.
 
 - **Logik** hält den Kommandokatalog. Jedes Kommando ist genau einmal beschrieben, als Daten ohne Bytes und ohne Verbindung. Zwei Bereiche: **Device** (Befehle ans Gerät) und **Software** (suchen, verbinden, Transport wählen, Panels aktualisieren, Stufe wechseln, Live aktivieren).
 - **Codec** ist die einzige Stelle, die Bytes, Seriennummer und Prüfsumme kennt.
