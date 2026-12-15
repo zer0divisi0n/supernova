@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:supernova_core/supernova_core.dart';
 
+import '../crash_reporter.dart';
 import '../l10n/generated/app_localizations.dart';
 
 /// Log and frame Captures for the debug view (Expert, #53).
@@ -27,6 +28,11 @@ class DiagnosticsPanel extends ConsumerWidget {
         Text(l10n.diagnostics, style: theme.typography.body.md),
         const SizedBox(height: 8),
         Text(l10n.crashLocalOnly, style: theme.typography.body.sm),
+        if (ref.watch(crashReporterProvider) case final reporter?)
+          Text(
+            l10n.crashCount(reporter.count),
+            style: theme.typography.body.sm,
+          ),
         const SizedBox(height: 16),
         _Heading(
           title: l10n.log,
@@ -73,7 +79,9 @@ class _Frames extends ConsumerWidget {
           action: l10n.exportCapture,
           onExport: () => _export(
             ref,
-            'supernova-${ledController.id}-capture.json',
+            // Ids may contain ':' (IPv6), which Windows forbids in names.
+            'supernova-${ledController.id.replaceAll(RegExp('[^A-Za-z0-9.-]'), '_')}'
+            '-capture.json',
             Capture(ref.read(framesProvider(ledController.id))).toJson(),
           ),
         ),

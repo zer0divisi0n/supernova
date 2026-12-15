@@ -89,7 +89,7 @@ final class LogProvider extends $NotifierProvider<Log, List<LogEntry>> {
   }
 }
 
-String _$logHash() => r'ee905933f1d885eff2611ca02f0ca4e7ea2139d5';
+String _$logHash() => r'7cf3f47c56cadf1660c79c8aa26de27f867dc50f';
 
 /// The newest [logLimit] entries.
 

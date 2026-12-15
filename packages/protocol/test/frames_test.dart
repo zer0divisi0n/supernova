@@ -86,4 +86,27 @@ void main() {
     expect(frames, hasLength(1));
     expect(frames.single.response!.sublist(18, 20), [0x2B, 0x62]);
   });
+
+  test('frames before anyone listens are kept', () async {
+    final connection = LocalConnection(DemoTransport());
+    addTearDown(connection.close);
+    await connection.connect();
+
+    await connection.send(RegisterTarget.ledController, _read);
+
+    expect(connection.recentFrames, hasLength(1));
+  });
+
+  test('closing during a request does not fail the request', () async {
+    final transport = ManualTransport();
+    final connection = LocalConnection(transport);
+    await connection.connect();
+
+    final response = connection.send(RegisterTarget.ledController, _read);
+    await pumpEventQueue();
+    connection.close();
+    transport.respond();
+
+    expect((await response).ok, isTrue);
+  });
 }

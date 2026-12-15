@@ -376,4 +376,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get noResponse => 'keine Antwort';
+
+  @override
+  String crashCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Absturzberichte',
+      one: '1 Absturzbericht',
+      zero: 'Keine Absturzberichte',
+    );
+    return '$_temp0';
+  }
 }

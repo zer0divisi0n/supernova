@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -135,17 +136,50 @@ final class TappedTransport implements Transport {
     final timestamp = _clock();
     try {
       final response = await _inner.request(frame, timeout: timeout);
-      _onFrame(
+      _report(
         CaptureEntry(timestamp: timestamp, request: frame, response: response),
       );
       return response;
-    } on TransportTimeout {
-      _onFrame(
+    } on Object {
+      // Timeout or any other failure: the request went out, no response.
+      _report(
         CaptureEntry(timestamp: timestamp, request: frame, response: null),
       );
       rethrow;
     }
   }
+
+  /// Recording a frame must never change the result of a request.
+  void _report(CaptureEntry entry) {
+    try {
+      _onFrame(entry);
+    } on Object {
+      // Ignored on purpose.
+    }
+  }
+}
+
+/// The newest frames of a connection, kept even while nobody listens.
+const recentFrameLimit = 500;
+
+/// Keeps the newest [recentFrameLimit] frames and passes each one on to a
+/// broadcast stream; adding after [close] is ignored.
+final class FrameBuffer {
+  final _recent = <CaptureEntry>[];
+  final _stream = StreamController<CaptureEntry>.broadcast();
+
+  List<CaptureEntry> get recent => List.unmodifiable(_recent);
+
+  Stream<CaptureEntry> get stream => _stream.stream;
+
+  void add(CaptureEntry frame) {
+    if (_stream.isClosed) return;
+    if (_recent.length >= recentFrameLimit) _recent.removeAt(0);
+    _recent.add(frame);
+    _stream.add(frame);
+  }
+
+  void close() => unawaited(_stream.close());
 }
 
 /// Wraps a transport and captures every request and response.

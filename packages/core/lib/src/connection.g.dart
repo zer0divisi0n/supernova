@@ -169,7 +169,7 @@ final class LedControllerConnectionProvider
 }
 
 String _$ledControllerConnectionHash() =>
-    r'086a55248b0086bb46a77cd0b957aa8b12cd40a3';
+    r'3fdf1dd1f6ac704a658bf7fc4107f37194a2b91d';
 
 /// Connection state of one LED Controller, driven by [transition]. Kept
 /// alive so monitoring runs whether or not a view watches it.

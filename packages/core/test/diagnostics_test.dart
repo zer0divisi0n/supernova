@@ -66,7 +66,6 @@ void main() {
       container.read(logProvider.notifier)
         ..info('a', 'one')
         ..warning('b', 'two');
-      await sink.close();
 
       final lines = File('${dir.path}/supernova.log').readAsLinesSync();
       expect(lines, hasLength(2));
@@ -126,5 +125,40 @@ void main() {
       timeout: const Duration(seconds: 1),
     );
     expect(decodeResponse(replayed).data, live.data);
+  });
+
+  test('frames from before the debug view are kept', () async {
+    final container = ProviderContainer.test();
+    final id = demoLedController.id;
+    final connection = container.read(
+      ledControllerConnectionProvider(id).notifier,
+    );
+    await connection.connect();
+    await connection.send(
+      RegisterTarget.ledController,
+      const RegisterRead(0x00000002, 2),
+    );
+
+    expect(container.read(framesProvider(id)), hasLength(1));
+  });
+
+  test('the log file rotates while writing', () {
+    final dir = Directory.systemTemp.createTempSync('log');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final sink = FileLogSink(File('${dir.path}/supernova.log'), maxBytes: 300);
+    final entry = (
+      time: DateTime.utc(2026),
+      level: LogLevel.info,
+      source: 'test',
+      message: 'x' * 100,
+      error: null,
+    );
+
+    for (var i = 0; i < 10; i++) {
+      sink.write(entry);
+    }
+
+    expect(File('${dir.path}/supernova.log').lengthSync(), lessThan(600));
+    expect(File('${dir.path}/supernova.log.old').existsSync(), isTrue);
   });
 }

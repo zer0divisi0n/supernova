@@ -76,10 +76,13 @@ final class ConnectionIsolate implements RegisterConnection {
   final ReceivePort _replies;
   final ReceivePort _exits;
   final _open = <int, Completer<Object?>>{};
-  final _frames = StreamController<CaptureEntry>.broadcast();
+  final _frames = FrameBuffer();
 
   @override
   Stream<CaptureEntry> get frames => _frames.stream;
+
+  @override
+  List<CaptureEntry> get recentFrames => _frames.recent;
   var _dead = false;
 
   /// Whether the isolate has exited or was closed; calls then fail at once.
@@ -123,7 +126,8 @@ final class ConnectionIsolate implements RegisterConnection {
 
   void _died(TransportClosed error) {
     _dead = true;
-    unawaited(_frames.close());
+    _replies.close();
+    _frames.close();
     for (final completer in _open.values) {
       completer.completeError(error);
     }

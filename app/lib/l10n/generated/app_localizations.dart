@@ -748,6 +748,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'no response'**
   String get noResponse;
+
+  /// No description provided for @crashCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No crash reports} =1{1 crash report} other{{count} crash reports}}'**
+  String crashCount(int count);
 }
 
 class _AppLocalizationsDelegate

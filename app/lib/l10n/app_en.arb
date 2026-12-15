@@ -187,5 +187,13 @@
   "capture": "Capture",
   "exportCapture": "Export Capture",
   "noFrames": "No frames yet; they are recorded while this view is open.",
-  "noResponse": "no response"
+  "noResponse": "no response",
+  "crashCount": "{count, plural, =0{No crash reports} =1{1 crash report} other{{count} crash reports}}",
+  "@crashCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -58,7 +58,7 @@ final class FramesProvider
   }
 }
 
-String _$framesHash() => r'1bf18e4b0c82b1dc0888aba81069e915b32e1592';
+String _$framesHash() => r'8d235c39b8bc0245661f3d4a91460ad61638fa9d';
 
 final class FramesFamily extends $Family
     with

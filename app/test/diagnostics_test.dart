@@ -51,4 +51,26 @@ void main() {
       isA<LogEntry>().having((e) => e.level, 'level', LogLevel.error),
     );
   });
+
+  test('repeated crashes are written once, and old reports are dropped', () {
+    final dir = Directory.systemTemp.createTempSync('crashes');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final container = ProviderContainer.test();
+    final reporter = CrashReporter(
+      dir,
+      container.read(logProvider.notifier),
+      maxFiles: 3,
+    );
+
+    for (var i = 0; i < 5; i++) {
+      reporter.report(StateError('same'), null);
+    }
+    expect(dir.listSync(), hasLength(1));
+
+    for (var i = 0; i < 5; i++) {
+      reporter.report(StateError('error $i'), null);
+    }
+    expect(dir.listSync(), hasLength(3));
+    expect(reporter.count, 3);
+  });
 }

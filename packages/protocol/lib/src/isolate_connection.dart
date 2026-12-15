@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'capture.dart';
 import 'codec.dart';
 import 'connection_isolate.dart';
@@ -21,10 +19,13 @@ final class IsolateConnection implements RegisterConnection {
   Future<ConnectionIsolate>? _spawning;
   ConnectionIsolate? _isolate;
   var _closed = false;
-  final _frames = StreamController<CaptureEntry>.broadcast();
+  final _frames = FrameBuffer();
 
   @override
   Stream<CaptureEntry> get frames => _frames.stream;
+
+  @override
+  List<CaptureEntry> get recentFrames => _frames.recent;
 
   ConnectionIsolate? get _live {
     final isolate = _isolate;
@@ -51,9 +52,7 @@ final class IsolateConnection implements RegisterConnection {
     }
     if (!identical(_isolate, isolate)) {
       _isolate = isolate;
-      isolate.frames.listen((frame) {
-        if (!_frames.isClosed) _frames.add(frame);
-      });
+      isolate.frames.listen(_frames.add);
     }
     await isolate.connect();
   }
@@ -90,7 +89,7 @@ final class IsolateConnection implements RegisterConnection {
   @override
   void close() {
     _closed = true;
-    unawaited(_frames.close());
+    _frames.close();
     _isolate?.close();
     _spawning?.then((isolate) => isolate.close(), onError: (Object _) {});
   }

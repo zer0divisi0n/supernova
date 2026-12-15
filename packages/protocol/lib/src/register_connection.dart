@@ -24,9 +24,12 @@ abstract interface class RegisterConnection {
 
   void resumeMonitoring();
 
-  /// Every request frame with its response (null on a timeout), for the
+  /// Every request frame with its response (null if none came), for the
   /// debug view and Captures (#53).
   Stream<CaptureEntry> get frames;
+
+  /// The newest frames, also from before anyone listened to [frames].
+  List<CaptureEntry> get recentFrames;
 
   /// Releases the connection for good.
   void close();
@@ -40,10 +43,13 @@ final class LocalConnection implements RegisterConnection {
 
   final Transport _transport;
   late final RequestQueue _queue;
-  final _frames = StreamController<CaptureEntry>.broadcast();
+  final _frames = FrameBuffer();
 
   @override
   Stream<CaptureEntry> get frames => _frames.stream;
+
+  @override
+  List<CaptureEntry> get recentFrames => _frames.recent;
 
   @override
   Future<void> connect() => _transport.connect();
@@ -68,6 +74,6 @@ final class LocalConnection implements RegisterConnection {
   @override
   void close() {
     unawaited(_transport.disconnect().catchError((_) {}));
-    unawaited(_frames.close());
+    _frames.close();
   }
 }

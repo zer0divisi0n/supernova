@@ -36,16 +36,19 @@ Future<void> main() async {
       logSink = null;
     }
   }
+  final crashes = Directory(
+    '${(folder ?? Directory.systemTemp).path}${separator}crashes',
+  );
+  late final CrashReporter reporter;
   final container = ProviderContainer(
     overrides: [
       projectStoreProvider.overrideWithValue(store),
       logSinkProvider.overrideWithValue(logSink),
+      crashReporterProvider.overrideWith((ref) => reporter),
     ],
   );
-  final crashes = Directory(
-    '${(folder ?? Directory.systemTemp).path}${separator}crashes',
-  );
-  CrashReporter(crashes, container.read(logProvider.notifier)).install();
+  reporter = CrashReporter(crashes, container.read(logProvider.notifier))
+    ..install();
   container.read(logProvider.notifier).info('app', 'Started');
   runApp(
     UncontrolledProviderScope(

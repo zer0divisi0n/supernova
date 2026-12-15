@@ -38,24 +38,25 @@ abstract interface class LogSink {
   void write(LogEntry entry);
 }
 
-/// Appends JSON Lines to a file. A file over [maxBytes] at start moves to
-/// `.old`, replacing the previous one.
+/// Appends JSON Lines to a file, one write per entry so nothing is lost
+/// in a crash. Over [maxBytes] the file moves to `.old`, replacing the
+/// previous one.
 final class FileLogSink implements LogSink {
-  FileLogSink(File file, {int maxBytes = 5 * 1024 * 1024}) {
-    if (file.existsSync() && file.lengthSync() > maxBytes) {
-      file.renameSync('${file.path}.old');
-    }
-    _sink = file.openWrite(mode: FileMode.append);
-  }
+  FileLogSink(this._file, {this.maxBytes = 5 * 1024 * 1024});
 
-  late final IOSink _sink;
+  final File _file;
+  final int maxBytes;
 
   @override
-  void write(LogEntry entry) => _sink.writeln(jsonEncode(_json(entry)));
-
-  Future<void> flush() => _sink.flush();
-
-  Future<void> close() => _sink.close();
+  void write(LogEntry entry) {
+    if (_file.existsSync() && _file.lengthSync() > maxBytes) {
+      _file.renameSync('${_file.path}.old');
+    }
+    _file.writeAsStringSync(
+      '${jsonEncode(_json(entry))}\n',
+      mode: FileMode.append,
+    );
+  }
 }
 
 /// The app overrides this with its [FileLogSink].
@@ -88,7 +89,11 @@ class Log extends _$Log {
       message: message,
       error: error?.toString(),
     );
-    ref.read(logSinkProvider)?.write(entry);
+    try {
+      ref.read(logSinkProvider)?.write(entry);
+    } on Object {
+      // Logging must never break the code that logs.
+    }
     // Deferred, so any provider may log, even while it is being built.
     scheduleMicrotask(() {
       if (!ref.mounted) return;
