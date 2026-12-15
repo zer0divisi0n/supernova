@@ -21,11 +21,12 @@ jobs:
         run: flutter analyze
       - name: Generated code is up to date
         run: |
-          cd packages/core
-          dart run build_runner build
+          (cd packages/core && dart run build_runner build)
+          (cd app && dart run build_runner build && flutter gen-l10n)
           test -z "$(git status --porcelain)" || { git status --porcelain; exit 1; }
       - name: Tests
         run: |
           dart test test
           (cd packages/protocol && dart test)
           (cd packages/core && dart test)
+          (cd app && flutter test)

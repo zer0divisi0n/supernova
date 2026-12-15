@@ -1,0 +1,125 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for German (`de`).
+class AppLocalizationsDe extends AppLocalizations {
+  AppLocalizationsDe([String locale = 'de']) : super(locale);
+
+  @override
+  String get appTitle => 'Supernova';
+
+  @override
+  String get sectionLedControllers => 'LED-Controller';
+
+  @override
+  String get sectionScreens => 'Screens';
+
+  @override
+  String get sectionGroups => 'Gruppen';
+
+  @override
+  String get sectionCabinetLibrary => 'Cabinet-Bibliothek';
+
+  @override
+  String get sectionJournal => 'Journal';
+
+  @override
+  String get sectionSettings => 'Einstellungen';
+
+  @override
+  String get levelBasic => 'Basis';
+
+  @override
+  String get levelAdvanced => 'Erweitert';
+
+  @override
+  String get levelExpert => 'Experte';
+
+  @override
+  String get armLiveMode => 'Live-Modus scharf schalten';
+
+  @override
+  String get endLiveMode => 'Live-Modus beenden';
+
+  @override
+  String get liveArmed => 'Live';
+
+  @override
+  String get armConfirmTitle => 'Live-Modus scharf schalten?';
+
+  @override
+  String get armConfirmBody =>
+      'Live-Funktionen schreiben sofort auf die LED-Wand. Service-Schreibzugriffe sind gesperrt, solange der Live-Modus läuft.';
+
+  @override
+  String get cancel => 'Abbrechen';
+
+  @override
+  String get arm => 'Scharf schalten';
+
+  @override
+  String get connect => 'Verbinden';
+
+  @override
+  String get disconnect => 'Trennen';
+
+  @override
+  String get connectionDisconnected => 'Getrennt';
+
+  @override
+  String connectionConnecting(int attempt) {
+    return 'Verbinde (Versuch $attempt)';
+  }
+
+  @override
+  String get connectionConnected => 'Verbunden';
+
+  @override
+  String connectionDegraded(int missed) {
+    return 'Instabil: $missed verpasst';
+  }
+
+  @override
+  String connectionLost(int seconds) {
+    return 'Verloren: neuer Versuch in $seconds s';
+  }
+
+  @override
+  String get noLedControllers => 'Keine LED-Controller';
+
+  @override
+  String screenCabinets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Cabinets',
+      one: '1 Cabinet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comingSoon => 'Folgt bald';
+
+  @override
+  String get settingsLanguage => 'Sprache';
+
+  @override
+  String get languageEnglish => 'Englisch';
+
+  @override
+  String get languageGerman => 'Deutsch';
+
+  @override
+  String get settingsTheme => 'Darstellung';
+
+  @override
+  String get themeDark => 'Dunkel';
+
+  @override
+  String get themeLight => 'Hell';
+}

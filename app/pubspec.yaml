@@ -10,14 +10,23 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   flutter_riverpod: ^3.5.0
+  forui: 0.28.1 # pre-1.0: upgrade deliberately
+  go_router: ^18.2.1
+  intl: any
   material_ui: ^1.1.0
+  riverpod_annotation: ^4.0.8
   supernova_core: any
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  riverpod_generator: ^4.0.10
+  build_runner: ^2.17.1
 
 flutter:
+  generate: true
   uses-material-design: true
