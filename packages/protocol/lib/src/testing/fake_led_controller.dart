@@ -1,12 +1,18 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-/// Serves a fake LED Controller on a loopback TCP port: every request frame
-/// is answered by [respond]. Close the returned server when done.
+/// Serves a fake LED Controller over TCP (loopback and a free port unless
+/// given): every request frame is answered by [respond]. Close the returned
+/// server when done.
 Future<ServerSocket> serveLedController(
-  Future<Uint8List> Function(Uint8List request) respond,
-) async {
-  final server = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+  Future<Uint8List> Function(Uint8List request) respond, {
+  InternetAddress? address,
+  int port = 0,
+}) async {
+  final server = await ServerSocket.bind(
+    address ?? InternetAddress.loopbackIPv4,
+    port,
+  );
   server.listen((client) {
     final buffer = <int>[];
     client.listen((bytes) async {
