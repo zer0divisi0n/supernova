@@ -37,7 +37,7 @@ final class IntegerParameter extends Parameter {
     required this.min,
     required this.max,
     this.unit,
-  });
+  }) : assert(min < max, 'An integer parameter needs a range');
 
   final int min;
   final int max;

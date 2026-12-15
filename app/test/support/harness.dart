@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supernova/l10n/generated/app_localizations.dart';
-import 'package:supernova/theme.dart';
+import 'package:supernova/theme/theme.dart';
 
 /// Pumps [child] with theme, English texts and a provider scope; returns the
 /// provider container.

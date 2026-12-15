@@ -16,4 +16,10 @@ void main() {
 
     expect(container.read(currentLevelProvider), Level.expert);
   });
+
+  test('each Level includes the ones below', () {
+    expect(Level.expert.includes(Level.advanced), isTrue);
+    expect(Level.advanced.includes(Level.advanced), isTrue);
+    expect(Level.basic.includes(Level.advanced), isFalse);
+  });
 }

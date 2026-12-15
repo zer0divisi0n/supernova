@@ -12,7 +12,7 @@ class LevelGate extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) =>
-      ref.watch(currentLevelProvider).index >= minimum.index
+      ref.watch(currentLevelProvider).includes(minimum)
       ? child
       : const SizedBox.shrink();
 }

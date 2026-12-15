@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'router.dart';
 import 'settings.dart';
-import 'theme.dart';
+import 'theme/theme.dart';
 
 class SupernovaApp extends ConsumerStatefulWidget {
   const SupernovaApp({super.key});

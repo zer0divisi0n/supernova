@@ -13,14 +13,10 @@ class LedControllerList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final ledControllers = ref.watch(ledControllersProvider);
-    if (ledControllers.isEmpty) {
-      return Center(child: Text(l10n.noLedControllers));
-    }
     return FTileGroup(
       label: Text(l10n.sectionLedControllers),
       children: [
-        for (final ledController in ledControllers)
+        for (final ledController in ref.watch(ledControllersProvider))
           _tile(l10n, ref, ledController),
       ],
     );
@@ -34,6 +30,7 @@ class LedControllerList extends ConsumerWidget {
     final provider = ledControllerConnectionProvider(ledController.id);
     final state = ref.watch(provider);
     final connection = ref.read(provider.notifier);
+    final disconnected = state is Disconnected;
     return FTile(
       prefix: const Icon(FLucideIcons.radioTower),
       title: Text(ledController.name),
@@ -43,10 +40,8 @@ class LedControllerList extends ConsumerWidget {
         size: .sm,
         mainAxisSize: .min,
         variant: .outline,
-        onPress: state is Disconnected
-            ? connection.connect
-            : connection.disconnect,
-        child: Text(state is Disconnected ? l10n.connect : l10n.disconnect),
+        onPress: disconnected ? connection.connect : connection.disconnect,
+        child: Text(disconnected ? l10n.connect : l10n.disconnect),
       ),
     );
   }

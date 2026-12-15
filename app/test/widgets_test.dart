@@ -27,7 +27,7 @@ class _OpenerState extends State<_Opener> {
   Widget build(BuildContext context) => FButton(
     mainAxisSize: .min,
     onPress: () async {
-      final confirmed = await confirm(
+      final confirmed = await confirmWrite(
         context,
         title: 'Save to flash?',
         body: 'Writes the Receiving Cards permanently.',
@@ -178,5 +178,27 @@ void main() {
       ),
       findsOneWidget,
     );
+  });
+
+  testWidgets('real-time slider copes with a value outside its range', (
+    tester,
+  ) async {
+    final percent =
+        deviceCommand('setBrightness').parameters.single as IntegerParameter;
+    await pumpHarness(
+      tester,
+      SizedBox(
+        width: 400,
+        child: RealtimeSlider(
+          label: 'Brightness',
+          parameter: percent,
+          value: 150,
+          onChanged: (_) {},
+        ),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('100 %'), findsOneWidget);
   });
 }

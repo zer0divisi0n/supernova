@@ -23,6 +23,8 @@ class RealtimeSlider extends StatelessWidget {
   Widget build(BuildContext context) {
     final IntegerParameter(:min, :max, :unit) = parameter;
     final range = max - min;
+    // A stale or unconfirmed reading may lie outside the range.
+    final fraction = (value.clamp(min, max) - min) / range;
     final typography = context.theme.typography;
     // Tooltip and screen readers show the value, not the track percentage.
     String format(double fraction) {
@@ -37,14 +39,14 @@ class RealtimeSlider extends StatelessWidget {
         Row(
           children: [
             Expanded(child: Text(label, style: typography.body.sm)),
-            Text(format((value - min) / range), style: typography.body.sm),
+            Text(format(fraction), style: typography.body.sm),
           ],
         ),
         FSlider(
           tooltipBuilder: (_, fraction) => Text(format(fraction)),
           semanticValueFormatterCallback: format,
           control: .liftedContinuous(
-            value: FSliderValue(max: (value - min) / range),
+            value: FSliderValue(max: fraction),
             onChange: (slider) {
               final next = (min + slider.max * range).round();
               if (next != value) onChanged(next);

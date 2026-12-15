@@ -100,7 +100,7 @@ class ArmButton extends ConsumerWidget {
     // switches while the dialog is open.
     final liveMode = ref.read(liveModeProvider.notifier);
     Future<void> arm() async {
-      final confirmed = await confirm(
+      final confirmed = await confirmWrite(
         context,
         title: l10n.armConfirmTitle,
         body: l10n.armConfirmBody,

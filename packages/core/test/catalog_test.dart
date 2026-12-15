@@ -131,4 +131,11 @@ void main() {
       for (final command in catalog.whereType<AppCommand>()) command.action,
     ], unorderedEquals(AppAction.values));
   });
+
+  test('an integer parameter needs a range', () {
+    expect(
+      () => IntegerParameter('x', min: 5, max: 5),
+      throwsA(isA<AssertionError>()),
+    );
+  });
 }

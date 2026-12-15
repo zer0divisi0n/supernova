@@ -64,7 +64,12 @@ class LedControllerConnection extends _$LedControllerConnection {
   Future<void> disconnect() async {
     _session++;
     _apply(ConnectionEvent.disconnectRequested);
-    await _link.disconnect();
+    try {
+      await _link.disconnect();
+    } on Object {
+      // Disconnected either way; the connection is rebuilt on the next
+      // connect.
+    }
   }
 
   /// Sends one register access, exactly once: a failed request is reported,

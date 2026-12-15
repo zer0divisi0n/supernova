@@ -7,7 +7,7 @@ import '../l10n/generated/app_localizations.dart';
 ///
 /// [plan] lists what will happen. With a [typedWord] (flash, Expert only)
 /// Confirm stays disabled until exactly that word is typed.
-Future<bool> confirm(
+Future<bool> confirmWrite(
   BuildContext context, {
   required String title,
   required String body,
