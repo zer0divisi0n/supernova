@@ -8,7 +8,7 @@ Plattformen: macOS, Windows, Linux, iPad, Android. Testgerät: VX1000 Pro.
 - Aufgaben, Checklisten und Meilensteine stehen in den GitHub-Issues; lies das Issue vollständig, bevor du daran arbeitest. Board: https://github.com/users/zer0divisi0n/projects/3
 - Analyse, Datenmodell und alle Entscheidungen: https://claude.ai/artifact/29mBDG4JQkg4vgZyVmTVK1 (Analyse-Doc)
 - Reihenfolge: M0 Grundlagen → M1 Service lesen → M2 Service RAM → M3 Service Flash → M4 Live-Modus → M5 Release; M6 Erweiterungen (USB, MCTRL, nachladbare Sprachpakete) später.
-- Git: Arbeitszweig ist `dev`; Branch je Issue von `dev`, Pull Request zurück nach `dev`.
+- Git-Ablauf: `dev` → `main` → `release`. Branch je Issue von `dev`, Pull Request zurück nach `dev`. Getesteter Stand geht per Pull Request von `dev` nach `main`, veröffentlichte Versionen von `main` nach `release`.
 
 ## Architektur
 
