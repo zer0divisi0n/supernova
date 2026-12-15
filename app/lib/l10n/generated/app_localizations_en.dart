@@ -134,11 +134,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeLight => 'Light';
 
   @override
-  String get settingsAbout => 'About';
+  String get settingsAbout => 'About Supernova';
 
   @override
   String get independenceNotice =>
-      'Supernova is an independent project and not affiliated with NovaStar. NovaStar and its product names are trademarks of their respective owners.';
+      'Supernova is an independent project. It is not affiliated with, endorsed by or sponsored by NovaStar. NovaStar is a trademark of its owner.';
 
   @override
   String get attributionNovaMac =>
@@ -148,5 +148,5 @@ class AppLocalizationsEn extends AppLocalizations {
   String get licenses => 'Licenses';
 
   @override
-  String get copyright => 'Copyright (c) 2026 Valentin Burkhardt. MIT License.';
+  String get copyright => '© 2026 Valentin Burkhardt. MIT License.';
 }

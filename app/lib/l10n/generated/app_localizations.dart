@@ -308,13 +308,13 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAbout.
   ///
   /// In en, this message translates to:
-  /// **'About'**
+  /// **'About Supernova'**
   String get settingsAbout;
 
   /// No description provided for @independenceNotice.
   ///
   /// In en, this message translates to:
-  /// **'Supernova is an independent project and not affiliated with NovaStar. NovaStar and its product names are trademarks of their respective owners.'**
+  /// **'Supernova is an independent project. It is not affiliated with, endorsed by or sponsored by NovaStar. NovaStar is a trademark of its owner.'**
   String get independenceNotice;
 
   /// No description provided for @attributionNovaMac.
@@ -332,7 +332,7 @@ abstract class AppLocalizations {
   /// No description provided for @copyright.
   ///
   /// In en, this message translates to:
-  /// **'Copyright (c) 2026 Valentin Burkhardt. MIT License.'**
+  /// **'© 2026 Valentin Burkhardt. MIT License.'**
   String get copyright;
 }
 

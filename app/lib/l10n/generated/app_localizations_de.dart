@@ -134,19 +134,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get themeLight => 'Hell';
 
   @override
-  String get settingsAbout => 'Über';
+  String get settingsAbout => 'Über Supernova';
 
   @override
   String get independenceNotice =>
-      'Supernova ist ein unabhängiges Projekt und nicht mit NovaStar verbunden. NovaStar und seine Produktnamen sind Marken ihrer jeweiligen Inhaber.';
+      'Supernova ist ein unabhängiges Projekt. Es steht in keiner Verbindung zu NovaStar und wird von NovaStar weder unterstützt noch gesponsert. NovaStar ist eine Marke ihres Inhabers.';
 
   @override
   String get attributionNovaMac =>
-      'Nach dem Vorbild von NovaMac von Mikhail Nosachev (MIT).';
+      'Nach dem Vorbild von NovaMac (Mikhail Nosachev, MIT-Lizenz).';
 
   @override
   String get licenses => 'Lizenzen';
 
   @override
-  String get copyright => 'Copyright (c) 2026 Valentin Burkhardt. MIT-Lizenz.';
+  String get copyright => '© 2026 Valentin Burkhardt. MIT-Lizenz.';
 }

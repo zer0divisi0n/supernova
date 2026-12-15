@@ -17,23 +17,62 @@
   "armConfirmBody": "Live functions write to the LED wall immediately. Service writes are blocked while Live Mode runs.",
   "cancel": "Cancel",
   "typeToConfirm": "Type {word} to confirm",
-  "@typeToConfirm": {"placeholders": {"word": {"type": "String"}}},
+  "@typeToConfirm": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
   "arm": "Arm",
   "connect": "Connect",
   "disconnect": "Disconnect",
   "connectionDisconnected": "Disconnected",
   "connectionConnecting": "Connecting (attempt {attempt})",
-  "@connectionConnecting": {"placeholders": {"attempt": {"type": "int"}}},
+  "@connectionConnecting": {
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      }
+    }
+  },
   "connectionConnected": "Connected",
   "connectionDegraded": "Unstable: {missed} responses missed",
-  "@connectionDegraded": {"placeholders": {"missed": {"type": "int"}}},
+  "@connectionDegraded": {
+    "placeholders": {
+      "missed": {
+        "type": "int"
+      }
+    }
+  },
   "connectionLost": "Lost: retrying in {seconds} s",
-  "@connectionLost": {"placeholders": {"seconds": {"type": "int"}}},
+  "@connectionLost": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "noLedControllers": "No LED Controllers",
   "connectionStatus": "{ledController}: {state}",
-  "@connectionStatus": {"placeholders": {"ledController": {"type": "String"}, "state": {"type": "String"}}},
+  "@connectionStatus": {
+    "placeholders": {
+      "ledController": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
   "screenCabinets": "{count, plural, =1{1 Cabinet} other{{count} Cabinets}}",
-  "@screenCabinets": {"placeholders": {"count": {"type": "int"}}},
+  "@screenCabinets": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "comingSoon": "Coming soon",
   "settingsLanguage": "Language",
   "languageEnglish": "English",
@@ -41,9 +80,9 @@
   "settingsTheme": "Theme",
   "themeDark": "Dark",
   "themeLight": "Light",
-  "settingsAbout": "About",
-  "independenceNotice": "Supernova is an independent project and not affiliated with NovaStar. NovaStar and its product names are trademarks of their respective owners.",
+  "settingsAbout": "About Supernova",
+  "independenceNotice": "Supernova is an independent project. It is not affiliated with, endorsed by or sponsored by NovaStar. NovaStar is a trademark of its owner.",
   "attributionNovaMac": "Modelled on NovaMac by Mikhail Nosachev (MIT).",
   "licenses": "Licenses",
-  "copyright": "Copyright (c) 2026 Valentin Burkhardt. MIT License."
+  "copyright": "© 2026 Valentin Burkhardt. MIT License."
 }

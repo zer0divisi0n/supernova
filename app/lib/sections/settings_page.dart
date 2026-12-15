@@ -7,7 +7,7 @@ import '../l10n/generated/app_localizations.dart';
 import '../settings.dart';
 import '../shell/choice_buttons.dart';
 
-/// Language and theme.
+/// Language, theme and About (independence notice, licenses).
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
 

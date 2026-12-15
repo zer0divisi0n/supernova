@@ -1,8 +1,12 @@
 import 'package:flutter/foundation.dart';
 
+var _registered = false;
+
 /// Adds licenses of code and knowledge not shipped as a package, so they
-/// show on the licenses page.
+/// show on the licenses page. Safe to call more than once.
 void registerLicenses() {
+  if (_registered) return;
+  _registered = true;
   LicenseRegistry.addLicense(() async* {
     yield const LicenseEntryWithLineBreaks(['NovaMac'], _novaMac);
   });
