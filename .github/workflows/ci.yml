@@ -23,7 +23,7 @@ jobs:
         run: |
           cd packages/core
           dart run build_runner build
-          git diff --exit-code
+          test -z "$(git status --porcelain)" || { git status --porcelain; exit 1; }
       - name: Tests
         run: |
           dart test test

@@ -5,6 +5,7 @@ analyzer:
     # Layer boundaries (#47): a package may only import what its own
     # pubspec declares; tool/check_layers.dart decides what it may declare.
     depend_on_referenced_packages: error
+    avoid_relative_lib_imports: error
   exclude:
     - "**/*.g.dart"
 

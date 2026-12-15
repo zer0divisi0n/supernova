@@ -8,22 +8,25 @@ part of 'level.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The Level the app currently shows. PIN prompts follow in #32.
+/// The Level the app currently shows. PIN prompts follow in #32. Kept alive:
+/// the Level must not reset when no view watches it.
 
 @ProviderFor(CurrentLevel)
 final currentLevelProvider = CurrentLevelProvider._();
 
-/// The Level the app currently shows. PIN prompts follow in #32.
+/// The Level the app currently shows. PIN prompts follow in #32. Kept alive:
+/// the Level must not reset when no view watches it.
 final class CurrentLevelProvider
     extends $NotifierProvider<CurrentLevel, Level> {
-  /// The Level the app currently shows. PIN prompts follow in #32.
+  /// The Level the app currently shows. PIN prompts follow in #32. Kept alive:
+  /// the Level must not reset when no view watches it.
   CurrentLevelProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
         name: r'currentLevelProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -44,9 +47,10 @@ final class CurrentLevelProvider
   }
 }
 
-String _$currentLevelHash() => r'525b8198afa51938207dc616cfac1235a35609ba';
+String _$currentLevelHash() => r'b9a13461f4b2421c2a18d28bfd43cf11e13fde11';
 
-/// The Level the app currently shows. PIN prompts follow in #32.
+/// The Level the app currently shows. PIN prompts follow in #32. Kept alive:
+/// the Level must not reset when no view watches it.
 
 abstract class _$CurrentLevel extends $Notifier<Level> {
   Level build();
