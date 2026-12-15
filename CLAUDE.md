@@ -14,13 +14,13 @@ Plattformen: macOS, Windows, Linux, iPad, Android. Testgerät: VX1000 Pro.
 
 - Flutter ab 3.47.
 - UI mit [forui](https://forui.dev), Version fest gepinnt (noch vor 1.0; Updates bewusst einspielen).
-- State-Management mit Riverpod 3 (#45). Riverpod verbindet Logik und UI; Logik und Kommunikation sind reines Dart ohne Flutter, forui oder Riverpod.
+- State-Management mit Riverpod 3 (#45). Riverpod bildet den Gesamtzustand ab: die Logik (`core`) nutzt das reine Dart-Paket `riverpod`, die App `flutter_riverpod`. Codec und Transports (`protocol`) bleiben ohne Riverpod, weil sie im eigenen Isolate laufen; ihre Nachrichten speisen Provider der Logik. `core` und `protocol` sind frei von Flutter und forui.
 - Schreibbefehle laufen nur über ausdrückliche Methodenaufrufe nach Bestätigung und Backup, ohne automatische Wiederholung. Riverpod 3 wiederholt fehlgeschlagene Provider standardmäßig, daher ist Schreiben nie Teil eines Provider-Aufbaus.
-- Monitoring und Alarme laufen in der Logikschicht, unabhängig davon, ob eine Ansicht sichtbar ist (Riverpod 3 pausiert Listener nicht sichtbarer Widgets).
+- Monitoring- und Alarm-Provider in `core` bleiben dauerhaft aktiv, unabhängig davon, ob eine Ansicht sichtbar ist (Riverpod 3 pausiert Listener nicht sichtbarer Widgets).
 
 ## Architektur
 
-Drei Schichten, Abhängigkeiten nur nach unten: **UI → Logik → Kommunikation**. Die State-Schicht (Riverpod) liegt zwischen UI und Logik.
+Drei Schichten, Abhängigkeiten nur nach unten: **UI → Logik → Kommunikation**. Riverpod-Provider tragen den Zustand in Logik und UI.
 
 - **Logik** hält den Kommandokatalog. Jedes Kommando ist genau einmal beschrieben, als Daten ohne Bytes und ohne Verbindung. Zwei Bereiche: **Device** (Befehle ans Gerät) und **Software** (suchen, verbinden, Transport wählen, Panels aktualisieren, Stufe wechseln, Live aktivieren).
 - **Codec** ist die einzige Stelle, die Bytes, Seriennummer und Prüfsumme kennt.
