@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:supernova_core/supernova_core.dart';
 
@@ -38,6 +40,9 @@ Future<void> main() async {
       logSink = null;
     }
   }
+  final version = await PackageInfo.fromPlatform()
+      .then((info) => info.version)
+      .catchError((Object _) => '0.0.0');
   final crashes = Directory(
     '${(folder ?? Directory.systemTemp).path}${separator}crashes',
   );
@@ -47,6 +52,7 @@ Future<void> main() async {
       projectStoreProvider.overrideWithValue(store),
       logSinkProvider.overrideWithValue(logSink),
       crashReporterProvider.overrideWith((ref) => reporter),
+      appVersionProvider.overrideWithValue(version),
       secretStoreProvider.overrideWithValue(
         KeychainSecretStore(const FlutterSecureStorage()),
       ),
@@ -54,7 +60,11 @@ Future<void> main() async {
   );
   reporter = CrashReporter(crashes, container.read(logProvider.notifier))
     ..install();
-  container.read(logProvider.notifier).info('app', 'Started');
+  container.read(logProvider.notifier).info('app', 'Started $version');
+  // Opt-in: only if the user allowed the check at start.
+  if (container.read(projectProvider).settings.checkForUpdates) {
+    unawaited(container.read(updateCheckProvider.notifier).check());
+  }
   runApp(
     UncontrolledProviderScope(
       container: container,

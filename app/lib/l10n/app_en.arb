@@ -195,5 +195,32 @@
         "type": "int"
       }
     }
+  },
+  "settingsUpdates": "Updates",
+  "updatesAtStart": "Check for a new version at start (asks GitHub; off by default)",
+  "off": "Off",
+  "on": "On",
+  "checkNow": "Check now",
+  "checking": "Checking…",
+  "upToDate": "Supernova is up to date.",
+  "updateAvailable": "Supernova {version} is available: {url}",
+  "updateUnknown": "Could not check for updates.",
+  "updateShort": "Update {version}",
+  "@updateAvailable": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "@updateShort": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
   }
 }

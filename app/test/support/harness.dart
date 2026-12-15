@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,10 +8,15 @@ import 'package:supernova/theme/theme.dart';
 
 /// Pumps [child] with theme, English texts and a provider scope; returns the
 /// provider container.
-Future<ProviderContainer> pumpHarness(WidgetTester tester, Widget child) async {
+Future<ProviderContainer> pumpHarness(
+  WidgetTester tester,
+  Widget child, {
+  List<Override> overrides = const [],
+}) async {
   final theme = appTheme(dark: true);
   await tester.pumpWidget(
     ProviderScope(
+      overrides: overrides,
       child: MaterialApp(
         locale: const Locale('en'),
         localizationsDelegates: const [

@@ -22,10 +22,9 @@ class AppLanguage extends _$AppLanguage {
 
   void change(Locale locale) {
     final settings = ref.read(projectProvider).settings;
-    ref.read(projectProvider.notifier).changeSettings((
-      language: locale.languageCode,
-      darkTheme: settings.darkTheme,
-    ));
+    ref
+        .read(projectProvider.notifier)
+        .changeSettings(settings.copyWith(language: locale.languageCode));
   }
 }
 
@@ -38,9 +37,8 @@ class DarkMode extends _$DarkMode {
 
   void change({required bool dark}) {
     final settings = ref.read(projectProvider).settings;
-    ref.read(projectProvider.notifier).changeSettings((
-      language: settings.language,
-      darkTheme: dark,
-    ));
+    ref
+        .read(projectProvider.notifier)
+        .changeSettings(settings.copyWith(darkTheme: dark));
   }
 }

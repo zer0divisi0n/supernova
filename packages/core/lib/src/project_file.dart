@@ -12,8 +12,46 @@ import 'screen_layout.dart';
 const projectSchemaVersion = 1;
 
 /// App settings kept in the Project. The Level is not saved: the app always
-/// starts in Basic (#32).
-typedef ProjectSettings = ({String language, bool darkTheme});
+/// starts in Basic (#32). New optional settings need no schema version: older
+/// apps ignore them, newer ones read a missing one as its default.
+final class ProjectSettings {
+  const ProjectSettings({
+    this.language = 'en',
+    this.darkTheme = true,
+    this.checkForUpdates = false,
+  });
+
+  final String language;
+  final bool darkTheme;
+
+  /// Opt-in: the update check contacts GitHub (#55).
+  final bool checkForUpdates;
+
+  ProjectSettings copyWith({
+    String? language,
+    bool? darkTheme,
+    bool? checkForUpdates,
+  }) => ProjectSettings(
+    language: language ?? this.language,
+    darkTheme: darkTheme ?? this.darkTheme,
+    checkForUpdates: checkForUpdates ?? this.checkForUpdates,
+  );
+
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectSettings &&
+      other.language == language &&
+      other.darkTheme == darkTheme &&
+      other.checkForUpdates == checkForUpdates;
+
+  @override
+  int get hashCode => Object.hash(language, darkTheme, checkForUpdates);
+
+  @override
+  String toString() =>
+      'ProjectSettings($language, dark: $darkTheme, '
+      'updates: $checkForUpdates)';
+}
 
 /// What is saved: the LED Controllers added by the user (the demo is
 /// built in) and the settings.
@@ -22,10 +60,7 @@ typedef Project = ({
   ProjectSettings settings,
 });
 
-const Project emptyProject = (
-  ledControllers: [],
-  settings: (language: 'en', darkTheme: true),
-);
+const Project emptyProject = (ledControllers: [], settings: ProjectSettings());
 
 /// The file was written by a newer app version; it must not be overwritten.
 final class ProjectTooNew implements Exception {
@@ -47,6 +82,7 @@ String encodeProject(Project project) =>
       'settings': {
         'language': project.settings.language,
         'darkTheme': project.settings.darkTheme,
+        'checkForUpdates': project.settings.checkForUpdates,
       },
       'ledControllers': [
         for (final ledController in project.ledControllers)
@@ -79,9 +115,10 @@ Project decodeProject(String json) {
     }
     final settings = map['settings'] as Map<String, Object?>;
     return (
-      settings: (
+      settings: ProjectSettings(
         language: settings['language'] as String,
         darkTheme: settings['darkTheme'] as bool,
+        checkForUpdates: settings['checkForUpdates'] as bool? ?? false,
       ),
       ledControllers: [
         for (final entry in (map['ledControllers'] as List).cast<Map>())

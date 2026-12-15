@@ -109,5 +109,15 @@
   "exportCapture": "Mitschnitt exportieren",
   "noFrames": "Noch keine Frames; sie werden aufgezeichnet, solange diese Ansicht offen ist.",
   "noResponse": "keine Antwort",
-  "crashCount": "{count, plural, =0{Keine Absturzberichte} =1{1 Absturzbericht} other{{count} Absturzberichte}}"
+  "crashCount": "{count, plural, =0{Keine Absturzberichte} =1{1 Absturzbericht} other{{count} Absturzberichte}}",
+  "settingsUpdates": "Updates",
+  "updatesAtStart": "Beim Start nach einer neuen Version suchen (fragt GitHub; standardmäßig aus)",
+  "off": "Aus",
+  "on": "Ein",
+  "checkNow": "Jetzt prüfen",
+  "checking": "Wird geprüft …",
+  "upToDate": "Supernova ist aktuell.",
+  "updateAvailable": "Supernova {version} ist verfügbar: {url}",
+  "updateUnknown": "Updates konnten nicht geprüft werden.",
+  "updateShort": "Update {version}"
 }

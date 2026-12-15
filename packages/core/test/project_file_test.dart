@@ -9,7 +9,10 @@ void main() {
       File('test/fixtures/project_v1.json').readAsStringSync(),
     );
 
-    expect(project.settings, (language: 'de', darkTheme: false));
+    expect(
+      project.settings,
+      const ProjectSettings(language: 'de', darkTheme: false),
+    );
     expect(project.ledControllers.single.name, 'Stage left');
     expect(
       project.ledControllers.single.endpoint,
@@ -19,7 +22,7 @@ void main() {
 
   test('a Project survives encode and decode', () {
     final project = (
-      settings: (language: 'en', darkTheme: true),
+      settings: const ProjectSettings(language: 'en', darkTheme: true),
       ledControllers: [
         (
           id: 'tcp-vx.local-15200',
@@ -38,6 +41,21 @@ void main() {
       decoded.ledControllers.single.endpoint,
       project.ledControllers.single.endpoint,
     );
+  });
+
+  test('the update setting is saved; older files read it as off', () {
+    final project = decodeProject(
+      encodeProject((
+        ledControllers: const [],
+        settings: const ProjectSettings(checkForUpdates: true),
+      )),
+    );
+    expect(project.settings.checkForUpdates, isTrue);
+
+    final older = decodeProject(
+      File('test/fixtures/project_v1.json').readAsStringSync(),
+    );
+    expect(older.settings.checkForUpdates, isFalse);
   });
 
   test('a file from a newer app version is refused', () {

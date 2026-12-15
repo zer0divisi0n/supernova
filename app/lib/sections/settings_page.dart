@@ -10,6 +10,7 @@ import '../settings.dart';
 import '../shell/choice_buttons.dart';
 import '../widgets/diagnostics.dart';
 import '../widgets/level_gate.dart';
+import '../widgets/updates.dart';
 
 /// Language, theme, About (independence notice, licenses) and, at Expert,
 /// diagnostics.
@@ -51,6 +52,8 @@ class SettingsPage extends ConsumerWidget {
           onChange: (dark) =>
               ref.read(darkModeProvider.notifier).change(dark: dark),
         ),
+        const SizedBox(height: 24),
+        const UpdatesSection(),
         const SizedBox(height: 24),
         Text(l10n.settingsAbout, style: theme.typography.body.md),
         const SizedBox(height: 8),

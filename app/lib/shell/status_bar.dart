@@ -31,6 +31,15 @@ class StatusBar extends ConsumerWidget {
                   color: theme.colors.destructive,
                 ),
               ),
+            if (ref.watch(updateCheckProvider) case AsyncData(
+              value: UpdateAvailable(:final version),
+            ))
+              Text(
+                AppLocalizations.of(context).updateShort(version),
+                style: theme.typography.body.sm.copyWith(
+                  color: theme.colors.primary,
+                ),
+              ),
             for (final ledController in ref.watch(ledControllersProvider))
               _ConnectionStatus(ledController),
           ],

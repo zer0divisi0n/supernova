@@ -754,6 +754,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{No crash reports} =1{1 crash report} other{{count} crash reports}}'**
   String crashCount(int count);
+
+  /// No description provided for @settingsUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates'**
+  String get settingsUpdates;
+
+  /// No description provided for @updatesAtStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for a new version at start (asks GitHub; off by default)'**
+  String get updatesAtStart;
+
+  /// No description provided for @off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get off;
+
+  /// No description provided for @on.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get on;
+
+  /// No description provided for @checkNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Check now'**
+  String get checkNow;
+
+  /// No description provided for @checking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get checking;
+
+  /// No description provided for @upToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Supernova is up to date.'**
+  String get upToDate;
+
+  /// No description provided for @updateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Supernova {version} is available: {url}'**
+  String updateAvailable(String version, String url);
+
+  /// No description provided for @updateUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check for updates.'**
+  String get updateUnknown;
+
+  /// No description provided for @updateShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Update {version}'**
+  String updateShort(String version);
 }
 
 class _AppLocalizationsDelegate

@@ -31,3 +31,4 @@ export 'src/project_file.dart';
 export 'src/project_store.dart';
 export 'src/integrity.dart';
 export 'src/secrets.dart';
+export 'src/update_check.dart';

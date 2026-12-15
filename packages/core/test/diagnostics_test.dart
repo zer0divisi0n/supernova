@@ -88,10 +88,11 @@ void main() {
       final container = ProviderContainer.test(
         overrides: [projectStoreProvider.overrideWithValue(_FailingSave())],
       );
-      container.read(projectProvider.notifier).changeSettings((
-        language: 'de',
-        darkTheme: true,
-      ));
+      container
+          .read(projectProvider.notifier)
+          .changeSettings(
+            const ProjectSettings(language: 'de', darkTheme: true),
+          );
       await container.read(projectProvider.notifier).saved;
       await _settle();
 

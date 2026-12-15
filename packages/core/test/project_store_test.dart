@@ -44,16 +44,17 @@ void main() {
       final store = MemoryProjectStore();
       final container = _container(store);
 
-      container.read(projectProvider.notifier).changeSettings((
-        language: 'de',
-        darkTheme: false,
-      ));
+      container
+          .read(projectProvider.notifier)
+          .changeSettings(
+            const ProjectSettings(language: 'de', darkTheme: false),
+          );
       await container.read(projectProvider.notifier).saved;
 
-      expect(decodeProject(store.content!).settings, (
-        language: 'de',
-        darkTheme: false,
-      ));
+      expect(
+        decodeProject(store.content!).settings,
+        const ProjectSettings(language: 'de', darkTheme: false),
+      );
     });
 
     test('a file from a newer app version is never overwritten', () async {

@@ -388,4 +388,39 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get settingsUpdates => 'Updates';
+
+  @override
+  String get updatesAtStart =>
+      'Beim Start nach einer neuen Version suchen (fragt GitHub; standardmäßig aus)';
+
+  @override
+  String get off => 'Aus';
+
+  @override
+  String get on => 'Ein';
+
+  @override
+  String get checkNow => 'Jetzt prüfen';
+
+  @override
+  String get checking => 'Wird geprüft …';
+
+  @override
+  String get upToDate => 'Supernova ist aktuell.';
+
+  @override
+  String updateAvailable(String version, String url) {
+    return 'Supernova $version ist verfügbar: $url';
+  }
+
+  @override
+  String get updateUnknown => 'Updates konnten nicht geprüft werden.';
+
+  @override
+  String updateShort(String version) {
+    return 'Update $version';
+  }
 }
