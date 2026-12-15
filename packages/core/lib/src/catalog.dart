@@ -74,15 +74,15 @@ const catalog = <Command>[
     risk: Risk.ram,
     parameters: [
       ChoiceParameter('pattern', [
-        (label: 'testPattern.red', value: 0x02),
-        (label: 'testPattern.green', value: 0x03),
-        (label: 'testPattern.blue', value: 0x04),
-        (label: 'testPattern.white', value: 0x05),
-        (label: 'testPattern.horizontal', value: 0x06),
-        (label: 'testPattern.vertical', value: 0x07),
-        (label: 'testPattern.diagonal', value: 0x08),
-        (label: 'testPattern.grayscale', value: 0x09),
-        (label: 'testPattern.ageing', value: 0x0A),
+        (label: 'testPatternRed', value: 0x02),
+        (label: 'testPatternGreen', value: 0x03),
+        (label: 'testPatternBlue', value: 0x04),
+        (label: 'testPatternWhite', value: 0x05),
+        (label: 'testPatternHorizontal', value: 0x06),
+        (label: 'testPatternVertical', value: 0x07),
+        (label: 'testPatternDiagonal', value: 0x08),
+        (label: 'testPatternGrayscale', value: 0x09),
+        (label: 'testPatternAgeing', value: 0x0A),
       ]),
     ],
     steps: [
@@ -136,9 +136,9 @@ const catalog = <Command>[
     action: AppAction.chooseTransport,
     parameters: [
       ChoiceParameter('transport', [
-        (label: 'transport.tcp', value: 'tcp'),
-        (label: 'transport.serial', value: 'serial'),
-        (label: 'transport.web', value: 'web'),
+        (label: 'transportTcp', value: 'tcp'),
+        (label: 'transportSerial', value: 'serial'),
+        (label: 'transportWeb', value: 'web'),
       ]),
     ],
   ),
@@ -154,9 +154,9 @@ const catalog = <Command>[
     action: AppAction.changeLevel,
     parameters: [
       ChoiceParameter('level', [
-        (label: 'level.basic', value: Level.basic),
-        (label: 'level.advanced', value: Level.advanced),
-        (label: 'level.expert', value: Level.expert),
+        (label: 'levelBasic', value: Level.basic),
+        (label: 'levelAdvanced', value: Level.advanced),
+        (label: 'levelExpert', value: Level.expert),
       ]),
     ],
   ),

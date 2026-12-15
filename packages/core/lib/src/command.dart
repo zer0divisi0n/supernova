@@ -20,11 +20,19 @@ enum CommandPath {
   web,
 }
 
+/// Translation key: [prefix] followed by [name] with a capital first letter,
+/// e.g. `commandSetBrightness`. ARB keys must be identifiers.
+String translationKey(String prefix, String name) =>
+    '$prefix${name[0].toUpperCase()}${name.substring(1)}';
+
 /// An input the UI asks for before running a Command.
 sealed class Parameter {
   const Parameter(this.name);
 
   final String name;
+
+  /// Translation key of the shown name.
+  String get label => translationKey('parameter', name);
 
   /// Returns [value] if it is valid for this parameter, else throws
   /// [InvalidInput].
@@ -91,6 +99,9 @@ final class InvalidInput implements Exception {
   final String parameter;
   final Object? value;
   final String expected;
+
+  /// Translation key of the parameter's shown name.
+  String get label => translationKey('parameter', parameter);
 
   @override
   String toString() => 'InvalidInput: $parameter = $value, expected $expected';
@@ -184,7 +195,7 @@ sealed class Command {
   final String id;
 
   /// Translation key of the shown name.
-  String get label => 'command.$id';
+  String get label => translationKey('command', id);
 
   final Priority priority;
 

@@ -22,7 +22,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sectionGroups => 'Groups';
 
   @override
-  String get sectionCabinetLibrary => 'Cabinet-Bibliothek';
+  String get sectionCabinetLibrary => 'Cabinet Library';
 
   @override
   String get sectionJournal => 'Journal';
@@ -149,4 +149,140 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get copyright => '© 2026 Valentin Burkhardt. MIT-Lizenz.';
+
+  @override
+  String get commandSetBrightness => 'Helligkeit';
+
+  @override
+  String get commandLoadPreset => 'Preset laden';
+
+  @override
+  String get commandBlackScreen => 'Schwarzbild';
+
+  @override
+  String get commandFreeze => 'Standbild';
+
+  @override
+  String get commandTestPattern => 'Testbild';
+
+  @override
+  String get commandEndTestPattern => 'Testbild beenden';
+
+  @override
+  String get commandReadDeviceId => 'Geräte-ID lesen';
+
+  @override
+  String get commandDiscoverLedControllers => 'LED-Controller suchen';
+
+  @override
+  String get commandConnect => 'Verbinden';
+
+  @override
+  String get commandDisconnect => 'Trennen';
+
+  @override
+  String get commandChooseTransport => 'Übertragungsweg wählen';
+
+  @override
+  String get commandUpdateScreenLayout => 'Screen Layout aktualisieren';
+
+  @override
+  String get commandChangeLevel => 'Level wechseln';
+
+  @override
+  String get commandArm => 'Live-Modus scharf schalten';
+
+  @override
+  String get commandEndLive => 'Live-Modus beenden';
+
+  @override
+  String get commandUpdateCabinetLibrary => 'Cabinet Library aktualisieren';
+
+  @override
+  String get parameterPercent => 'Helligkeit';
+
+  @override
+  String get parameterNumber => 'Preset';
+
+  @override
+  String get parameterOn => 'Ein';
+
+  @override
+  String get parameterPattern => 'Muster';
+
+  @override
+  String get parameterEndpoint => 'Adresse';
+
+  @override
+  String get parameterTransport => 'Übertragungsweg';
+
+  @override
+  String get parameterLevel => 'Level';
+
+  @override
+  String get testPatternRed => 'Rot';
+
+  @override
+  String get testPatternGreen => 'Grün';
+
+  @override
+  String get testPatternBlue => 'Blau';
+
+  @override
+  String get testPatternWhite => 'Weiß';
+
+  @override
+  String get testPatternHorizontal => 'Horizontale Linien';
+
+  @override
+  String get testPatternVertical => 'Vertikale Linien';
+
+  @override
+  String get testPatternDiagonal => 'Diagonale Linien';
+
+  @override
+  String get testPatternGrayscale => 'Graustufen';
+
+  @override
+  String get testPatternAgeing => 'Alterungstest';
+
+  @override
+  String get transportTcp => 'Netzwerk (TCP)';
+
+  @override
+  String get transportSerial => 'USB seriell';
+
+  @override
+  String get transportWeb => 'Web-API';
+
+  @override
+  String get errorTimeout =>
+      'Der LED-Controller hat nicht rechtzeitig geantwortet.';
+
+  @override
+  String get errorConnectionClosed =>
+      'Die Verbindung zum LED-Controller ist getrennt.';
+
+  @override
+  String errorRejected(String ack) {
+    return 'Der LED-Controller hat die Anfrage abgelehnt (Code $ack).';
+  }
+
+  @override
+  String get errorNotConnected => 'Nicht mit dem LED-Controller verbunden.';
+
+  @override
+  String errorInvalidInput(String parameter) {
+    return 'Ungültiger Wert für $parameter.';
+  }
+
+  @override
+  String get errorInvalidResponse =>
+      'Der LED-Controller hat eine ungültige Antwort gesendet.';
+
+  @override
+  String get errorSuperseded => 'Durch einen neueren Wert ersetzt.';
+
+  @override
+  String get errorUnknown => 'Ein Fehler ist aufgetreten.';
 }

@@ -84,5 +84,62 @@
   "independenceNotice": "Supernova is an independent project. It is not affiliated with, endorsed by or sponsored by NovaStar. NovaStar is a trademark of its owner.",
   "attributionNovaMac": "Modelled on NovaMac by Mikhail Nosachev (MIT).",
   "licenses": "Licenses",
-  "copyright": "© 2026 Valentin Burkhardt. MIT License."
+  "copyright": "© 2026 Valentin Burkhardt. MIT License.",
+  "commandSetBrightness": "Brightness",
+  "commandLoadPreset": "Load Preset",
+  "commandBlackScreen": "Black screen",
+  "commandFreeze": "Freeze",
+  "commandTestPattern": "Test pattern",
+  "commandEndTestPattern": "End test pattern",
+  "commandReadDeviceId": "Read device ID",
+  "commandDiscoverLedControllers": "Discover LED Controllers",
+  "commandConnect": "Connect",
+  "commandDisconnect": "Disconnect",
+  "commandChooseTransport": "Choose transport",
+  "commandUpdateScreenLayout": "Update Screen Layout",
+  "commandChangeLevel": "Change Level",
+  "commandArm": "Arm Live Mode",
+  "commandEndLive": "End Live Mode",
+  "commandUpdateCabinetLibrary": "Update Cabinet Library",
+  "parameterPercent": "Brightness",
+  "parameterNumber": "Preset",
+  "parameterOn": "On",
+  "parameterPattern": "Pattern",
+  "parameterEndpoint": "Address",
+  "parameterTransport": "Transport",
+  "parameterLevel": "Level",
+  "testPatternRed": "Red",
+  "testPatternGreen": "Green",
+  "testPatternBlue": "Blue",
+  "testPatternWhite": "White",
+  "testPatternHorizontal": "Horizontal lines",
+  "testPatternVertical": "Vertical lines",
+  "testPatternDiagonal": "Diagonal lines",
+  "testPatternGrayscale": "Grayscale",
+  "testPatternAgeing": "Ageing",
+  "transportTcp": "Network (TCP)",
+  "transportSerial": "USB serial",
+  "transportWeb": "Web API",
+  "errorTimeout": "The LED Controller did not answer in time.",
+  "errorConnectionClosed": "The connection to the LED Controller is closed.",
+  "errorRejected": "The LED Controller rejected the request (code {ack}).",
+  "@errorRejected": {
+    "placeholders": {
+      "ack": {
+        "type": "String"
+      }
+    }
+  },
+  "errorNotConnected": "Not connected to the LED Controller.",
+  "errorInvalidInput": "Invalid value for {parameter}.",
+  "@errorInvalidInput": {
+    "placeholders": {
+      "parameter": {
+        "type": "String"
+      }
+    }
+  },
+  "errorInvalidResponse": "The LED Controller sent an invalid response.",
+  "errorSuperseded": "Replaced by a newer value.",
+  "errorUnknown": "Something went wrong."
 }

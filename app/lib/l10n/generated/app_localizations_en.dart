@@ -149,4 +149,139 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get copyright => '© 2026 Valentin Burkhardt. MIT License.';
+
+  @override
+  String get commandSetBrightness => 'Brightness';
+
+  @override
+  String get commandLoadPreset => 'Load Preset';
+
+  @override
+  String get commandBlackScreen => 'Black screen';
+
+  @override
+  String get commandFreeze => 'Freeze';
+
+  @override
+  String get commandTestPattern => 'Test pattern';
+
+  @override
+  String get commandEndTestPattern => 'End test pattern';
+
+  @override
+  String get commandReadDeviceId => 'Read device ID';
+
+  @override
+  String get commandDiscoverLedControllers => 'Discover LED Controllers';
+
+  @override
+  String get commandConnect => 'Connect';
+
+  @override
+  String get commandDisconnect => 'Disconnect';
+
+  @override
+  String get commandChooseTransport => 'Choose transport';
+
+  @override
+  String get commandUpdateScreenLayout => 'Update Screen Layout';
+
+  @override
+  String get commandChangeLevel => 'Change Level';
+
+  @override
+  String get commandArm => 'Arm Live Mode';
+
+  @override
+  String get commandEndLive => 'End Live Mode';
+
+  @override
+  String get commandUpdateCabinetLibrary => 'Update Cabinet Library';
+
+  @override
+  String get parameterPercent => 'Brightness';
+
+  @override
+  String get parameterNumber => 'Preset';
+
+  @override
+  String get parameterOn => 'On';
+
+  @override
+  String get parameterPattern => 'Pattern';
+
+  @override
+  String get parameterEndpoint => 'Address';
+
+  @override
+  String get parameterTransport => 'Transport';
+
+  @override
+  String get parameterLevel => 'Level';
+
+  @override
+  String get testPatternRed => 'Red';
+
+  @override
+  String get testPatternGreen => 'Green';
+
+  @override
+  String get testPatternBlue => 'Blue';
+
+  @override
+  String get testPatternWhite => 'White';
+
+  @override
+  String get testPatternHorizontal => 'Horizontal lines';
+
+  @override
+  String get testPatternVertical => 'Vertical lines';
+
+  @override
+  String get testPatternDiagonal => 'Diagonal lines';
+
+  @override
+  String get testPatternGrayscale => 'Grayscale';
+
+  @override
+  String get testPatternAgeing => 'Ageing';
+
+  @override
+  String get transportTcp => 'Network (TCP)';
+
+  @override
+  String get transportSerial => 'USB serial';
+
+  @override
+  String get transportWeb => 'Web API';
+
+  @override
+  String get errorTimeout => 'The LED Controller did not answer in time.';
+
+  @override
+  String get errorConnectionClosed =>
+      'The connection to the LED Controller is closed.';
+
+  @override
+  String errorRejected(String ack) {
+    return 'The LED Controller rejected the request (code $ack).';
+  }
+
+  @override
+  String get errorNotConnected => 'Not connected to the LED Controller.';
+
+  @override
+  String errorInvalidInput(String parameter) {
+    return 'Invalid value for $parameter.';
+  }
+
+  @override
+  String get errorInvalidResponse =>
+      'The LED Controller sent an invalid response.';
+
+  @override
+  String get errorSuperseded => 'Replaced by a newer value.';
+
+  @override
+  String get errorUnknown => 'Something went wrong.';
 }

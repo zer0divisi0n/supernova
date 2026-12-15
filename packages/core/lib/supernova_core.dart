@@ -2,6 +2,16 @@
 /// Flutter, no forui and no `flutter_riverpod` (#47).
 library;
 
+// Errors the UI shows; the app imports only core (#47).
+export 'package:supernova_protocol/supernova_protocol.dart'
+    show
+        FrameError,
+        FrameException,
+        RequestRejected,
+        Superseded,
+        TransportClosed,
+        TransportTimeout;
+
 export 'src/level.dart';
 export 'src/catalog.dart';
 export 'src/command.dart';

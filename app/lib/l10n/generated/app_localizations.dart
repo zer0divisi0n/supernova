@@ -334,6 +334,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'© 2026 Valentin Burkhardt. MIT License.'**
   String get copyright;
+
+  /// No description provided for @commandSetBrightness.
+  ///
+  /// In en, this message translates to:
+  /// **'Brightness'**
+  String get commandSetBrightness;
+
+  /// No description provided for @commandLoadPreset.
+  ///
+  /// In en, this message translates to:
+  /// **'Load Preset'**
+  String get commandLoadPreset;
+
+  /// No description provided for @commandBlackScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Black screen'**
+  String get commandBlackScreen;
+
+  /// No description provided for @commandFreeze.
+  ///
+  /// In en, this message translates to:
+  /// **'Freeze'**
+  String get commandFreeze;
+
+  /// No description provided for @commandTestPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Test pattern'**
+  String get commandTestPattern;
+
+  /// No description provided for @commandEndTestPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'End test pattern'**
+  String get commandEndTestPattern;
+
+  /// No description provided for @commandReadDeviceId.
+  ///
+  /// In en, this message translates to:
+  /// **'Read device ID'**
+  String get commandReadDeviceId;
+
+  /// No description provided for @commandDiscoverLedControllers.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover LED Controllers'**
+  String get commandDiscoverLedControllers;
+
+  /// No description provided for @commandConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get commandConnect;
+
+  /// No description provided for @commandDisconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get commandDisconnect;
+
+  /// No description provided for @commandChooseTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose transport'**
+  String get commandChooseTransport;
+
+  /// No description provided for @commandUpdateScreenLayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Screen Layout'**
+  String get commandUpdateScreenLayout;
+
+  /// No description provided for @commandChangeLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Level'**
+  String get commandChangeLevel;
+
+  /// No description provided for @commandArm.
+  ///
+  /// In en, this message translates to:
+  /// **'Arm Live Mode'**
+  String get commandArm;
+
+  /// No description provided for @commandEndLive.
+  ///
+  /// In en, this message translates to:
+  /// **'End Live Mode'**
+  String get commandEndLive;
+
+  /// No description provided for @commandUpdateCabinetLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Cabinet Library'**
+  String get commandUpdateCabinetLibrary;
+
+  /// No description provided for @parameterPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Brightness'**
+  String get parameterPercent;
+
+  /// No description provided for @parameterNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Preset'**
+  String get parameterNumber;
+
+  /// No description provided for @parameterOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get parameterOn;
+
+  /// No description provided for @parameterPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Pattern'**
+  String get parameterPattern;
+
+  /// No description provided for @parameterEndpoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get parameterEndpoint;
+
+  /// No description provided for @parameterTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport'**
+  String get parameterTransport;
+
+  /// No description provided for @parameterLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get parameterLevel;
+
+  /// No description provided for @testPatternRed.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get testPatternRed;
+
+  /// No description provided for @testPatternGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get testPatternGreen;
+
+  /// No description provided for @testPatternBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get testPatternBlue;
+
+  /// No description provided for @testPatternWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get testPatternWhite;
+
+  /// No description provided for @testPatternHorizontal.
+  ///
+  /// In en, this message translates to:
+  /// **'Horizontal lines'**
+  String get testPatternHorizontal;
+
+  /// No description provided for @testPatternVertical.
+  ///
+  /// In en, this message translates to:
+  /// **'Vertical lines'**
+  String get testPatternVertical;
+
+  /// No description provided for @testPatternDiagonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagonal lines'**
+  String get testPatternDiagonal;
+
+  /// No description provided for @testPatternGrayscale.
+  ///
+  /// In en, this message translates to:
+  /// **'Grayscale'**
+  String get testPatternGrayscale;
+
+  /// No description provided for @testPatternAgeing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ageing'**
+  String get testPatternAgeing;
+
+  /// No description provided for @transportTcp.
+  ///
+  /// In en, this message translates to:
+  /// **'Network (TCP)'**
+  String get transportTcp;
+
+  /// No description provided for @transportSerial.
+  ///
+  /// In en, this message translates to:
+  /// **'USB serial'**
+  String get transportSerial;
+
+  /// No description provided for @transportWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Web API'**
+  String get transportWeb;
+
+  /// No description provided for @errorTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The LED Controller did not answer in time.'**
+  String get errorTimeout;
+
+  /// No description provided for @errorConnectionClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection to the LED Controller is closed.'**
+  String get errorConnectionClosed;
+
+  /// No description provided for @errorRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The LED Controller rejected the request (code {ack}).'**
+  String errorRejected(String ack);
+
+  /// No description provided for @errorNotConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected to the LED Controller.'**
+  String get errorNotConnected;
+
+  /// No description provided for @errorInvalidInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid value for {parameter}.'**
+  String errorInvalidInput(String parameter);
+
+  /// No description provided for @errorInvalidResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'The LED Controller sent an invalid response.'**
+  String get errorInvalidResponse;
+
+  /// No description provided for @errorSuperseded.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaced by a newer value.'**
+  String get errorSuperseded;
+
+  /// No description provided for @errorUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong.'**
+  String get errorUnknown;
 }
 
 class _AppLocalizationsDelegate
