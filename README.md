@@ -32,7 +32,8 @@ dart test test && (cd packages/protocol && dart test) && (cd packages/core && da
 (cd app && flutter run)
 ```
 
-Structure, domain terms and decisions: `CLAUDE.md`, `CONTEXT.md`.
+Structure: [ARCHITECTURE.md](ARCHITECTURE.md). Domain terms: [CONTEXT.md](CONTEXT.md).
+Decisions and their reasons: [docs/adr](docs/adr).
 
 ## License
 
