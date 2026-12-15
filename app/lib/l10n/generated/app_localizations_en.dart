@@ -339,4 +339,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modelError => 'Model not read. Tap to try again.';
+
+  @override
+  String get projectReadOnly =>
+      'This Project was saved by a newer version of Supernova. Changes are not saved.';
 }

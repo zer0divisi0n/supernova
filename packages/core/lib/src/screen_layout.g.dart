@@ -8,21 +8,15 @@ part of 'screen_layout.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The LED Controllers of the Project.
-///
-/// shortcut: not saved yet; the Project store follows with #52.
+/// The LED Controllers: the built-in demo and those saved in the Project.
 
 @ProviderFor(LedControllers)
 final ledControllersProvider = LedControllersProvider._();
 
-/// The LED Controllers of the Project.
-///
-/// shortcut: not saved yet; the Project store follows with #52.
+/// The LED Controllers: the built-in demo and those saved in the Project.
 final class LedControllersProvider
     extends $NotifierProvider<LedControllers, List<LedController>> {
-  /// The LED Controllers of the Project.
-  ///
-  /// shortcut: not saved yet; the Project store follows with #52.
+  /// The LED Controllers: the built-in demo and those saved in the Project.
   LedControllersProvider._()
     : super(
         from: null,
@@ -50,11 +44,9 @@ final class LedControllersProvider
   }
 }
 
-String _$ledControllersHash() => r'5a632909301bd89d1a61d4bc139697f1e9164aca';
+String _$ledControllersHash() => r'f99b2f165938b6136b80bca28808c5b92f14bf2a';
 
-/// The LED Controllers of the Project.
-///
-/// shortcut: not saved yet; the Project store follows with #52.
+/// The LED Controllers: the built-in demo and those saved in the Project.
 
 abstract class _$LedControllers extends $Notifier<List<LedController>> {
   List<LedController> build();

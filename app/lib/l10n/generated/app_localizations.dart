@@ -682,6 +682,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Model not read. Tap to try again.'**
   String get modelError;
+
+  /// No description provided for @projectReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This Project was saved by a newer version of Supernova. Changes are not saved.'**
+  String get projectReadOnly;
 }
 
 class _AppLocalizationsDelegate

@@ -1,9 +1,11 @@
+import 'package:riverpod/riverpod.dart' show ProviderListenableSelect;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'connection.dart';
 import 'controller_model.dart';
 import 'demo.dart';
 import 'model.dart';
+import 'project_store.dart';
 
 part 'screen_layout.g.dart';
 
@@ -11,30 +13,36 @@ part 'screen_layout.g.dart';
 String ledControllerIdOf(TcpEndpoint endpoint) =>
     'tcp-${endpoint.host.toLowerCase()}-${endpoint.port}';
 
-/// The LED Controllers of the Project.
-///
-/// shortcut: not saved yet; the Project store follows with #52.
+/// The LED Controllers: the built-in demo and those saved in the Project.
 @Riverpod(keepAlive: true)
 class LedControllers extends _$LedControllers {
   @override
-  List<LedController> build() => const [demoLedController];
+  List<LedController> build() => [
+    demoLedController,
+    ...ref.watch(projectProvider.select((p) => p.ledControllers)),
+  ];
+
+  List<LedController> get _saved => ref.read(projectProvider).ledControllers;
 
   /// Adds an LED Controller and returns its id; an endpoint already in the
   /// list is not added again.
   String add({required String name, required TcpEndpoint endpoint}) {
     final id = ledControllerIdOf(endpoint);
     if (!state.any((c) => c.id == id)) {
-      state = [...state, (id: id, name: name, endpoint: endpoint)];
+      ref.read(projectProvider.notifier).changeLedControllers([
+        ..._saved,
+        (id: id, name: name, endpoint: endpoint),
+      ]);
     }
     return id;
   }
 
   /// Removes an LED Controller and closes its connection.
   void remove(String id) {
-    state = [
-      for (final c in state)
+    ref.read(projectProvider.notifier).changeLedControllers([
+      for (final c in _saved)
         if (c.id != id) c,
-    ];
+    ]);
     // Model first: it watches the connection and would recreate it.
     ref
       ..invalidate(ledControllerModelProvider(id))

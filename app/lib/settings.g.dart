@@ -8,20 +8,14 @@ part of 'settings.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The language chosen in settings.
-///
-/// shortcut: not persisted yet; the Project store follows with #52.
+/// The language chosen in settings, saved in the Project.
 
 @ProviderFor(AppLanguage)
 final appLanguageProvider = AppLanguageProvider._();
 
-/// The language chosen in settings.
-///
-/// shortcut: not persisted yet; the Project store follows with #52.
+/// The language chosen in settings, saved in the Project.
 final class AppLanguageProvider extends $NotifierProvider<AppLanguage, Locale> {
-  /// The language chosen in settings.
-  ///
-  /// shortcut: not persisted yet; the Project store follows with #52.
+  /// The language chosen in settings, saved in the Project.
   AppLanguageProvider._()
     : super(
         from: null,
@@ -49,11 +43,9 @@ final class AppLanguageProvider extends $NotifierProvider<AppLanguage, Locale> {
   }
 }
 
-String _$appLanguageHash() => r'7ed00f895bf9e7f7312774194be57e4de586aca2';
+String _$appLanguageHash() => r'39e7d96b1cf90d02a0617f8ba438d2d9ea5d8b44';
 
-/// The language chosen in settings.
-///
-/// shortcut: not persisted yet; the Project store follows with #52.
+/// The language chosen in settings, saved in the Project.
 
 abstract class _$AppLanguage extends $Notifier<Locale> {
   Locale build();
@@ -73,14 +65,14 @@ abstract class _$AppLanguage extends $Notifier<Locale> {
   }
 }
 
-/// Dark theme by default, light optional.
+/// Dark theme by default, light optional; saved in the Project.
 
 @ProviderFor(DarkMode)
 final darkModeProvider = DarkModeProvider._();
 
-/// Dark theme by default, light optional.
+/// Dark theme by default, light optional; saved in the Project.
 final class DarkModeProvider extends $NotifierProvider<DarkMode, bool> {
-  /// Dark theme by default, light optional.
+  /// Dark theme by default, light optional; saved in the Project.
   DarkModeProvider._()
     : super(
         from: null,
@@ -108,9 +100,9 @@ final class DarkModeProvider extends $NotifierProvider<DarkMode, bool> {
   }
 }
 
-String _$darkModeHash() => r'e946135dc51bc5450ce9185c4d03fe6b2f27eca3';
+String _$darkModeHash() => r'03723bad6f6d914faa1020ebc39401f7bbed26be';
 
-/// Dark theme by default, light optional.
+/// Dark theme by default, light optional; saved in the Project.
 
 abstract class _$DarkMode extends $Notifier<bool> {
   bool build();

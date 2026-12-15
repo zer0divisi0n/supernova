@@ -97,5 +97,6 @@
   "endpointDemo": "Demo im Speicher",
   "errorDuplicate": "Dieser LED-Controller ist schon in der Liste.",
   "modelUnknownIds": "Unbekanntes Modell ({hardware}-{family})",
-  "modelError": "Modell nicht gelesen. Zum erneuten Versuch tippen."
+  "modelError": "Modell nicht gelesen. Zum erneuten Versuch tippen.",
+  "projectReadOnly": "Dieses Projekt wurde mit einer neueren Version von Supernova gespeichert. Änderungen werden nicht gespeichert."
 }

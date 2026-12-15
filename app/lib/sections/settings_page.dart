@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart' show showLicensePage;
 
+import 'package:supernova_core/supernova_core.dart';
+
 import '../l10n/generated/app_localizations.dart';
 import '../settings.dart';
 import '../shell/choice_buttons.dart';
@@ -18,6 +20,15 @@ class SettingsPage extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        if (ref.read(projectProvider.notifier).readOnly) ...[
+          Text(
+            l10n.projectReadOnly,
+            style: theme.typography.body.sm.copyWith(
+              color: theme.colors.destructive,
+            ),
+          ),
+          const SizedBox(height: 16),
+        ],
         Text(l10n.settingsLanguage, style: theme.typography.body.md),
         const SizedBox(height: 8),
         ChoiceButtons(

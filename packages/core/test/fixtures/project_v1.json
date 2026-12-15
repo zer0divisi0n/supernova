@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "settings": {
+    "language": "de",
+    "darkTheme": false
+  },
+  "ledControllers": [
+    {
+      "name": "Stage left",
+      "endpoint": {
+        "kind": "tcp",
+        "host": "192.168.0.10",
+        "port": 5200
+      }
+    }
+  ]
+}

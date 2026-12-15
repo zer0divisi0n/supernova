@@ -23,3 +23,5 @@ export 'src/live.dart';
 export 'src/model.dart';
 export 'src/registers.dart';
 export 'src/screen_layout.dart';
+export 'src/project_file.dart';
+export 'src/project_store.dart';

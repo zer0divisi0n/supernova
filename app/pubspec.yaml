@@ -17,6 +17,7 @@ dependencies:
   go_router: ^18.2.1
   intl: any
   material_ui: ^1.1.0
+  path_provider: ^2.1.6
   riverpod_annotation: ^4.0.8
   supernova_core: any
 
