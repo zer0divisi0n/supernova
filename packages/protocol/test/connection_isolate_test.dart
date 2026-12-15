@@ -1,7 +1,6 @@
 import 'package:supernova_protocol/supernova_protocol.dart';
+import 'package:supernova_protocol/testing.dart';
 import 'package:test/test.dart';
-
-import 'support/hex.dart';
 
 void main() {
   test('runs transport and queue in their own isolate', () async {

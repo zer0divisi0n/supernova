@@ -1,8 +1,7 @@
 import 'package:fake_async/fake_async.dart';
 import 'package:supernova_protocol/supernova_protocol.dart';
+import 'package:supernova_protocol/testing.dart';
 import 'package:test/test.dart';
-
-import 'support/manual_transport.dart';
 
 const _cards = RegisterTarget.allReceivingCards;
 

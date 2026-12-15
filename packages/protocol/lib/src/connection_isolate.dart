@@ -4,11 +4,12 @@ import 'dart:isolate';
 import 'codec.dart';
 import 'queue.dart';
 import 'register.dart';
+import 'register_connection.dart';
 import 'transport.dart';
 
 /// One connection running in its own isolate: transport and [RequestQueue]
 /// live there, the logic talks to it through messages.
-final class ConnectionIsolate {
+final class ConnectionIsolate implements RegisterConnection {
   ConnectionIsolate._(this._isolate, this._commands, this._replies) {
     _replies.listen((message) {
       final (id, ok, value) = message as (int, bool, Object?);
@@ -41,10 +42,13 @@ final class ConnectionIsolate {
   final _open = <int, Completer<Object?>>{};
   var _nextId = 0;
 
+  @override
   Future<void> connect() => _call(const _Connect());
 
+  @override
   Future<void> disconnect() => _call(const _Disconnect());
 
+  @override
   Future<RegisterResponse> send(
     RegisterTarget target,
     RegisterAccess access, {
@@ -54,11 +58,14 @@ final class ConnectionIsolate {
       await _call(_Send(target, access, priority, replaceKey))
           as RegisterResponse;
 
+  @override
   void pauseMonitoring() => _commands.send((-1, const _PauseMonitoring()));
 
+  @override
   void resumeMonitoring() => _commands.send((-1, const _ResumeMonitoring()));
 
   /// Stops the isolate; open calls fail with [TransportClosed].
+  @override
   void close() {
     _isolate.kill();
     _replies.close();

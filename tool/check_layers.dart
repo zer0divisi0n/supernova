@@ -16,6 +16,7 @@ const _allowed = {
   'supernova_protocol': {..._lints, 'fake_async'},
   'supernova_core': {
     ..._lints,
+    'fake_async',
     'supernova_protocol',
     'riverpod',
     'riverpod_annotation',

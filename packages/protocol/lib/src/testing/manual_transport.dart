@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
-import 'package:supernova_protocol/supernova_protocol.dart';
+import '../transport.dart';
 
 /// A transport the test answers by hand: every request waits until the test
 /// calls [respond] or [fail].

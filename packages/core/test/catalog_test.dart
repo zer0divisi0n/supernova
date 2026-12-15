@@ -1,8 +1,7 @@
 import 'package:supernova_core/supernova_core.dart';
 import 'package:supernova_protocol/supernova_protocol.dart';
+import 'package:supernova_protocol/testing.dart';
 import 'package:test/test.dart';
-
-import 'support/hex.dart';
 
 /// Frames of a Device Command, each encoded with serial number 0.
 List<List<int>> frames(String id, [Map<String, Object> inputs = const {}]) => [

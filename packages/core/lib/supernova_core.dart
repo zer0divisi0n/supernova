@@ -5,3 +5,5 @@ library;
 export 'src/level.dart';
 export 'src/catalog.dart';
 export 'src/command.dart';
+export 'src/connection_state.dart';
+export 'src/connection.dart';
