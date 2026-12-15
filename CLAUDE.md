@@ -14,7 +14,8 @@ Platforms: macOS, Windows, Linux, iPad, Android. Test hardware: VX1000 Pro.
 
 ## Technical basis
 
-- Flutter 3.47 or later.
+- Flutter 3.47 or later. App ID `com.thedino.supernova`, display name Supernova.
+- Routing with `go_router`. Until the protocol exists, the app runs on an in-memory demo LED Controller behind the same Riverpod providers the real one will use (#56).
 - UI with [forui](https://forui.dev), version pinned (pre-1.0; upgrade deliberately).
 - State management with Riverpod 3 (#45). Riverpod represents the whole app state: the logic (`core`) uses the pure Dart package `riverpod`, the app uses `flutter_riverpod`. Codec and transports (`protocol`) stay free of Riverpod because they run in their own isolate; their messages feed providers in the logic. `core` and `protocol` are free of Flutter and forui.
 - Writes run only through explicit method calls after confirmation and Snapshot, never retried automatically. Riverpod 3 retries failed providers by default, so a write is never part of a provider build.
