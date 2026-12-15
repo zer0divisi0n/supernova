@@ -7,3 +7,6 @@ export 'src/catalog.dart';
 export 'src/command.dart';
 export 'src/connection_state.dart';
 export 'src/connection.dart';
+export 'src/demo.dart';
+export 'src/live.dart';
+export 'src/screen_layout.dart';

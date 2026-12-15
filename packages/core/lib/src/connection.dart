@@ -5,19 +5,27 @@ import 'package:supernova_protocol/supernova_protocol.dart';
 
 import 'catalog.dart';
 import 'connection_state.dart';
+import 'demo.dart';
 
 part 'connection.g.dart';
 
 /// How often a connected LED Controller is asked for its device ID.
 const heartbeatInterval = Duration(seconds: 5);
 
-/// The register connection to one LED Controller. Whoever builds it closes
-/// it on dispose. Tests override it with a Capture replay (#30), the demo LED
-/// Controller with its own (#56); the real one is built from the LED
-/// Controller's endpoint (#6).
+/// The register connection to one LED Controller, closed on dispose. Tests
+/// override it with a Capture replay (#30).
+///
+/// shortcut: only the demo LED Controller (#56); real ones are built from
+/// their endpoint with discovery (#6).
 @Riverpod(keepAlive: true)
-RegisterConnection registerConnection(Ref ref, String ledControllerId) =>
-    throw UnimplementedError('Endpoints follow with #3 and #6');
+RegisterConnection registerConnection(Ref ref, String ledControllerId) {
+  if (ledControllerId != demoLedController.id) {
+    throw UnimplementedError('Endpoints follow with #6');
+  }
+  final connection = LocalConnection(demoTransport());
+  ref.onDispose(connection.close);
+  return connection;
+}
 
 /// Riverpod must not retry connection providers: reconnecting is the state
 /// machine's job, and writes are never retried.
