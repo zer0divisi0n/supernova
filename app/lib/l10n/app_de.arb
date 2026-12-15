@@ -16,6 +16,7 @@
   "armConfirmTitle": "Live-Modus scharf schalten?",
   "armConfirmBody": "Live-Funktionen schreiben sofort auf die LED-Wand. Service-Schreibzugriffe sind gesperrt, solange der Live-Modus läuft.",
   "cancel": "Abbrechen",
+  "typeToConfirm": "Zum Bestätigen {word} eingeben",
   "arm": "Scharf schalten",
   "connect": "Verbinden",
   "disconnect": "Trennen",

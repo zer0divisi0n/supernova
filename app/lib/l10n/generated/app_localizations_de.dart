@@ -59,6 +59,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get cancel => 'Abbrechen';
 
   @override
+  String typeToConfirm(String word) {
+    return 'Zum Bestätigen $word eingeben';
+  }
+
+  @override
   String get arm => 'Scharf schalten';
 
   @override

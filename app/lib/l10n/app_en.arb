@@ -16,6 +16,8 @@
   "armConfirmTitle": "Arm Live Mode?",
   "armConfirmBody": "Live functions write to the LED wall immediately. Service writes are blocked while Live Mode runs.",
   "cancel": "Cancel",
+  "typeToConfirm": "Type {word} to confirm",
+  "@typeToConfirm": {"placeholders": {"word": {"type": "String"}}},
   "arm": "Arm",
   "connect": "Connect",
   "disconnect": "Disconnect",

@@ -4,6 +4,7 @@ import 'package:forui/forui.dart';
 import 'package:supernova_core/supernova_core.dart';
 
 import '../l10n/generated/app_localizations.dart';
+import '../widgets/confirmation.dart';
 import 'choice_buttons.dart';
 
 /// Title, Level switch and Arm button. [compact] puts the Level switch on
@@ -99,7 +100,13 @@ class ArmButton extends ConsumerWidget {
     // switches while the dialog is open.
     final liveMode = ref.read(liveModeProvider.notifier);
     Future<void> arm() async {
-      if (await _confirmArm(context)) liveMode.arm();
+      final confirmed = await confirm(
+        context,
+        title: l10n.armConfirmTitle,
+        body: l10n.armConfirmBody,
+        confirmLabel: l10n.arm,
+      );
+      if (confirmed) liveMode.arm();
     }
 
     if (compact) {
@@ -119,37 +126,5 @@ class ArmButton extends ConsumerWidget {
       onPress: arm,
       child: Text(l10n.armLiveMode),
     );
-  }
-
-  Future<bool> _confirmArm(BuildContext context) async {
-    final l10n = AppLocalizations.of(context);
-    final confirmed = await showFDialog<bool>(
-      context: context,
-      builder: (context, style, animation) => FDialog(
-        animation: animation,
-        builder: (context, style) => Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(l10n.armConfirmTitle, style: style.titleTextStyle),
-            const SizedBox(height: 8),
-            Text(l10n.armConfirmBody, style: style.bodyTextStyle),
-            const SizedBox(height: 16),
-            FButton(
-              variant: .destructive,
-              onPress: () => Navigator.of(context).pop(true),
-              child: Text(l10n.arm),
-            ),
-            const SizedBox(height: 8),
-            FButton(
-              variant: .outline,
-              onPress: () => Navigator.of(context).pop(false),
-              child: Text(l10n.cancel),
-            ),
-          ],
-        ),
-      ),
-    );
-    return confirmed ?? false;
   }
 }
