@@ -3,3 +3,5 @@
 library;
 
 export 'src/level.dart';
+export 'src/catalog.dart';
+export 'src/command.dart';
