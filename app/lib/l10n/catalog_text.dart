@@ -4,7 +4,9 @@ import 'generated/app_localizations.dart';
 /// parameter names, choices). Unknown keys come back unchanged, which a test
 /// catches for every catalog entry.
 ///
-/// shortcut: a switch until language packs are loaded at runtime (#38).
+/// shortcut: a switch over compiled getters. Downloadable language packs
+/// (#38) need a map-backed AppLocalizations with runtime ICU formatting for
+/// every text, not only these.
 String catalogText(AppLocalizations l10n, String key) => switch (key) {
   'commandSetBrightness' => l10n.commandSetBrightness,
   'commandLoadPreset' => l10n.commandLoadPreset,

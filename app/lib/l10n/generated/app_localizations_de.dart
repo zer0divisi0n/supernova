@@ -16,13 +16,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sectionLedControllers => 'LED-Controller';
 
   @override
-  String get sectionScreens => 'Screens';
+  String get sectionScreens => 'Bildschirme';
 
   @override
-  String get sectionGroups => 'Groups';
+  String get sectionGroups => 'Gruppen';
 
   @override
-  String get sectionCabinetLibrary => 'Cabinet Library';
+  String get sectionCabinetLibrary => 'Cabinet-Bibliothek';
 
   @override
   String get sectionJournal => 'Journal';
@@ -184,10 +184,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get commandChooseTransport => 'Übertragungsweg wählen';
 
   @override
-  String get commandUpdateScreenLayout => 'Screen Layout aktualisieren';
+  String get commandUpdateScreenLayout => 'Bildschirm-Layout aktualisieren';
 
   @override
-  String get commandChangeLevel => 'Level wechseln';
+  String get commandChangeLevel => 'Stufe wechseln';
 
   @override
   String get commandArm => 'Live-Modus scharf schalten';
@@ -196,7 +196,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get commandEndLive => 'Live-Modus beenden';
 
   @override
-  String get commandUpdateCabinetLibrary => 'Cabinet Library aktualisieren';
+  String get commandUpdateCabinetLibrary => 'Cabinet-Bibliothek aktualisieren';
 
   @override
   String get parameterPercent => 'Helligkeit';
@@ -211,13 +211,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get parameterPattern => 'Muster';
 
   @override
-  String get parameterEndpoint => 'Adresse';
+  String get parameterEndpoint => 'Endpunkt';
 
   @override
   String get parameterTransport => 'Übertragungsweg';
 
   @override
-  String get parameterLevel => 'Level';
+  String get parameterLevel => 'Stufe';
 
   @override
   String get testPatternRed => 'Rot';

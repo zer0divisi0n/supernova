@@ -22,8 +22,13 @@ enum CommandPath {
 
 /// Translation key: [prefix] followed by [name] with a capital first letter,
 /// e.g. `commandSetBrightness`. ARB keys must be identifiers.
-String translationKey(String prefix, String name) =>
-    '$prefix${name[0].toUpperCase()}${name.substring(1)}';
+String translationKey(String prefix, String name) {
+  assert(
+    RegExp(r'^[a-z][A-Za-z0-9]*$').hasMatch(name),
+    'Name "$name" does not give an identifier',
+  );
+  return '$prefix${name[0].toUpperCase()}${name.substring(1)}';
+}
 
 /// An input the UI asks for before running a Command.
 sealed class Parameter {

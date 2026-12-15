@@ -211,7 +211,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get parameterPattern => 'Pattern';
 
   @override
-  String get parameterEndpoint => 'Address';
+  String get parameterEndpoint => 'Endpoint';
 
   @override
   String get parameterTransport => 'Transport';

@@ -458,7 +458,7 @@ abstract class AppLocalizations {
   /// No description provided for @parameterEndpoint.
   ///
   /// In en, this message translates to:
-  /// **'Address'**
+  /// **'Endpoint'**
   String get parameterEndpoint;
 
   /// No description provided for @parameterTransport.
