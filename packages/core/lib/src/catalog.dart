@@ -1,5 +1,5 @@
 // Every Command of the app. Registers come from the official VX Pro docs or
-// from NovaMac (MIT); none is confirmed on an LED Controller yet (#2), so
+// from NovaMac (MIT, see THIRD_PARTY_NOTICES.md); none is confirmed on an LED Controller yet (#2), so
 // every DeviceCommand keeps `confirmed: false`.
 import 'package:supernova_protocol/supernova_protocol.dart';
 

@@ -304,6 +304,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Light'**
   String get themeLight;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAbout;
+
+  /// No description provided for @independenceNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Supernova is an independent project and not affiliated with NovaStar. NovaStar and its product names are trademarks of their respective owners.'**
+  String get independenceNotice;
+
+  /// No description provided for @attributionNovaMac.
+  ///
+  /// In en, this message translates to:
+  /// **'Modelled on NovaMac by Mikhail Nosachev (MIT).'**
+  String get attributionNovaMac;
+
+  /// No description provided for @licenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Licenses'**
+  String get licenses;
+
+  /// No description provided for @copyright.
+  ///
+  /// In en, this message translates to:
+  /// **'Copyright (c) 2026 Valentin Burkhardt. MIT License.'**
+  String get copyright;
 }
 
 class _AppLocalizationsDelegate

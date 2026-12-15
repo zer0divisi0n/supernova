@@ -34,5 +34,10 @@
   "languageGerman": "Deutsch",
   "settingsTheme": "Darstellung",
   "themeDark": "Dunkel",
-  "themeLight": "Hell"
+  "themeLight": "Hell",
+  "settingsAbout": "Über",
+  "independenceNotice": "Supernova ist ein unabhängiges Projekt und nicht mit NovaStar verbunden. NovaStar und seine Produktnamen sind Marken ihrer jeweiligen Inhaber.",
+  "attributionNovaMac": "Nach dem Vorbild von NovaMac von Mikhail Nosachev (MIT).",
+  "licenses": "Lizenzen",
+  "copyright": "Copyright (c) 2026 Valentin Burkhardt. MIT-Lizenz."
 }

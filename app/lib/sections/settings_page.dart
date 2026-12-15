@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart' show showLicensePage;
 
 import '../l10n/generated/app_localizations.dart';
 import '../settings.dart';
@@ -35,6 +36,27 @@ class SettingsPage extends ConsumerWidget {
           selected: ref.watch(darkModeProvider),
           onChange: (dark) =>
               ref.read(darkModeProvider.notifier).change(dark: dark),
+        ),
+        const SizedBox(height: 24),
+        Text(l10n.settingsAbout, style: theme.typography.body.md),
+        const SizedBox(height: 8),
+        Text(l10n.independenceNotice, style: theme.typography.body.sm),
+        const SizedBox(height: 8),
+        Text(l10n.attributionNovaMac, style: theme.typography.body.sm),
+        const SizedBox(height: 8),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: FButton(
+            size: .sm,
+            mainAxisSize: .min,
+            variant: .outline,
+            onPress: () => showLicensePage(
+              context: context,
+              applicationName: l10n.appTitle,
+              applicationLegalese: l10n.copyright,
+            ),
+            child: Text(l10n.licenses),
+          ),
         ),
       ],
     );
