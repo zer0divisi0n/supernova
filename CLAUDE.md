@@ -1,68 +1,68 @@
 # supernova
 
-Flutter-App zur Konfiguration und Steuerung von NovaStar-LED-Controllern, nach dem Vorbild von [NovaMac](https://github.com/maneak07/NovaMac) (MIT).
-Plattformen: macOS, Windows, Linux, iPad, Android. Testgerät: VX1000 Pro.
+Flutter app for configuring and controlling NovaStar LED Controllers, modelled on [NovaMac](https://github.com/maneak07/NovaMac) (MIT).
+Platforms: macOS, Windows, Linux, iPad, Android. Test hardware: VX1000 Pro.
 
-## Planung
+## Planning
 
-- Fachbegriffe stehen in `CONTEXT.md`; verwende sie in Code, Issues und Texten.
-- Bezeichner in Code, Daten, Dateinamen und Labels schreiben Umlaute aus (ae, oe, ue, ss), z. B. `geraet`; Fließtext behält Umlaute.
-- Aufgaben, Checklisten und Meilensteine stehen in den GitHub-Issues; lies das Issue vollständig, bevor du daran arbeitest. Board: https://github.com/users/zer0divisi0n/projects/3
-- Analyse, Datenmodell und alle Entscheidungen: https://claude.ai/artifact/29mBDG4JQkg4vgZyVmTVK1 (Analyse-Doc)
-- Reihenfolge: M0 Grundlagen → M1 Service lesen → M2 Service RAM → M3 Service Flash → M4 Live-Modus → M5 Release; später M6 Erweiterungen (USB, MCTRL, nachladbare Sprachpakete) und M7 NCP-Kabinettdateien.
-- Git-Ablauf: `dev` → `main` → `release`. Branch je Issue von `dev`, Pull Request zurück nach `dev`. Getesteter Stand geht per Pull Request von `dev` nach `main`, veröffentlichte Versionen von `main` nach `release`.
+- Everything in this project is written in English: code, issues, docs.
+- Domain terms are defined in `CONTEXT.md`; use them in code, issues and docs.
+- Tasks, checklists and milestones live in the GitHub issues; read the issue in full before working on it. Board: https://github.com/users/zer0divisi0n/projects/3
+- Analysis, data model and all decisions: https://claude.ai/artifact/29mBDG4JQkg4vgZyVmTVK1 (analysis doc)
+- Order: M0 Foundations → M1 Service read → M2 Service RAM → M3 Service Flash → M4 Live Mode → M5 Release; later M6 Extensions (USB, MCTRL, downloadable language packs) and M7 NCP Cabinet Files.
+- Git flow: `dev` → `main` → `release`. One branch per issue from `dev`, pull request back to `dev`. Tested state goes by pull request from `dev` to `main`, published versions from `main` to `release`.
 
-## Technische Basis
+## Technical basis
 
-- Flutter ab 3.47.
-- UI mit [forui](https://forui.dev), Version fest gepinnt (noch vor 1.0; Updates bewusst einspielen).
-- State-Management mit Riverpod 3 (#45). Riverpod bildet den Gesamtzustand ab: die Logik (`core`) nutzt das reine Dart-Paket `riverpod`, die App `flutter_riverpod`. Codec und Transports (`protocol`) bleiben ohne Riverpod, weil sie im eigenen Isolate laufen; ihre Nachrichten speisen Provider der Logik. `core` und `protocol` sind frei von Flutter und forui.
-- Schreibbefehle laufen nur über ausdrückliche Methodenaufrufe nach Bestätigung und Backup, ohne automatische Wiederholung. Riverpod 3 wiederholt fehlgeschlagene Provider standardmäßig, daher ist Schreiben nie Teil eines Provider-Aufbaus.
-- Monitoring- und Alarm-Provider in `core` bleiben dauerhaft aktiv, unabhängig davon, ob eine Ansicht sichtbar ist (Riverpod 3 pausiert Listener nicht sichtbarer Widgets).
+- Flutter 3.47 or later.
+- UI with [forui](https://forui.dev), version pinned (pre-1.0; upgrade deliberately).
+- State management with Riverpod 3 (#45). Riverpod represents the whole app state: the logic (`core`) uses the pure Dart package `riverpod`, the app uses `flutter_riverpod`. Codec and transports (`protocol`) stay free of Riverpod because they run in their own isolate; their messages feed providers in the logic. `core` and `protocol` are free of Flutter and forui.
+- Writes run only through explicit method calls after confirmation and Snapshot, never retried automatically. Riverpod 3 retries failed providers by default, so a write is never part of a provider build.
+- Monitoring and alarm providers in `core` stay alive regardless of whether a view is visible (Riverpod 3 pauses listeners of invisible widgets).
 
-## Architektur
+## Architecture
 
-Drei Schichten, Abhängigkeiten nur nach unten: **UI → Logik → Kommunikation**. Riverpod-Provider tragen den Zustand in Logik und UI.
+Three layers, dependencies only point down: **UI → logic → communication**. Riverpod providers carry the state in logic and UI.
 
-- **Logik** hält den Kommandokatalog. Jedes Kommando ist genau einmal beschrieben, als Daten ohne Bytes und ohne Verbindung. Zwei Bereiche: **Gerätekommandos** (an LED-Controller und Empfangskarten) und **Softwarekommandos** (LED-Controller suchen, verbinden, Transport wählen, Screen-Layout aktualisieren, Stufe wechseln, Scharfschalten).
-- **Codec** ist die einzige Stelle, die Bytes, Seriennummer und Prüfsumme kennt.
-- **Transports** (TCP, USB-Seriell, Web-API, Wiedergabe von Mitschnitten) schicken fertige Rahmen hinter einer gemeinsamen Schnittstelle. Jede Plattform bietet nur die Transports, die sie kann (iPad: kein USB-Seriell).
-- Die Kommunikation läuft in einem eigenen Isolate. Pro Verbindung genau eine offene Anfrage. Vorrang: Echtzeit → Bedienung → Monitoring. Ein wartender Echtzeit-Wert desselben Kommandos wird ersetzt, höchstens ~10 Sendungen/s.
-- UI-Texte kommen über Übersetzungsschlüssel aus ARB-Dateien (`de`, `en`); Englisch ist Rückfall. Auch `bezeichnung` im Kommandokatalog ist ein Schlüssel.
+- **Logic** holds the command catalog. Each Command is described exactly once, as data without bytes and without a connection. Two kinds: **Device Commands** (to LED Controllers and Receiving Cards) and **App Commands** (discover LED Controllers, connect, choose transport, update Screen Layout, change Level, Arm).
+- **Codec** is the only place that knows bytes, serial number and checksum.
+- **Transports** (TCP, USB serial, Web API, Capture replay) send finished frames behind one shared interface. Each platform offers only the transports it supports (iPad: no USB serial).
+- Communication runs in its own isolate. Exactly one open request per connection. Priority: real-time → operation → monitoring. A pending real-time value of the same Command is replaced; at most ~10 sends/s.
+- UI texts come from translation keys in ARB files (`de`, `en`); English is the fallback. The `label` in the command catalog is a key too.
 
-## Protokoll (Register-Rahmen, TCP und Seriell gleich)
+## Protocol (register frame, identical over TCP and serial)
 
-Anfrage `55 AA`, Antwort `AA 55`; auf jede Anfrage genau eine Antwort.
+Request `55 AA`, response `AA 55`; exactly one response per request.
 
-| Byte | Feld |
+| Byte | Field |
 | --- | --- |
 | 0–1 | Header |
-| 2 | Ack/Status |
-| 3 | Seriennummer |
-| 4 / 5 | Quelle (`FE`) / Ziel (`FF` Broadcast, `00` LED-Controller) |
-| 6 | Gerätetyp (`00` Sendekarte, `01` Empfangskarte) |
-| 7 | Ausgang (`FF` alle) |
-| 8–9 | Karte, LE (`FFFF` alle) |
-| 10 | `00` lesen, `01` schreiben |
-| 11 | reserviert |
+| 2 | Ack/status |
+| 3 | Serial number |
+| 4 / 5 | Source (`FE`) / destination (`FF` broadcast, `00` LED Controller) |
+| 6 | Device type (`00` Sending Card, `01` Receiving Card) |
+| 7 | Output (`FF` all) |
+| 8–9 | Card index, LE (`FFFF` all) |
+| 10 | `00` read, `01` write |
+| 11 | Reserved |
 | 12–15 | Register, LE |
-| 16–17 | Datenlänge, LE |
-| 18… | Daten, dann Prüfsumme LE |
+| 16–17 | Data length, LE |
+| 18… | Data, then checksum LE |
 
-Prüfsumme = Summe der Bytes ab Byte 2 bis zum letzten Datenbyte + `0x5555`, 16 Bit.
-Diesen Aufbau haben wir aus den offiziellen Beispielen rekonstruiert, am LED-Controller ist er noch nicht bestätigt (#2). TCP-Port 5200 (NovaMac) vs. 15200 (offizielle Doku) ist offen.
+Checksum = sum of bytes from byte 2 through the last data byte + `0x5555`, 16 bit.
+This layout was reconstructed from the official examples and is not yet confirmed on an LED Controller (#2). TCP port 5200 (NovaMac) vs. 15200 (official docs) is open.
 
-Testvektoren aus dem offiziellen „VX Pro Series Control Protocol“:
+Test vectors from the official "VX Pro Series Control Protocol":
 
-- Helligkeit 100 %: `55 aa 00 00 fe ff 01 ff ff ff 01 00 01 00 00 02 01 00 ff 54 5b` (Wert = Prozent × 255 / 100, abgerundet)
-- Preset 1 laden: `55 aa 00 00 fe 00 00 00 00 00 01 00 00 01 51 13 01 00 00 ba 56`
-- Geräte-ID lesen (TCP): `55 aa 00 00 fe 00 00 00 00 00 00 00 02 00 00 00 02 00 57 56`
-- Antwort Helligkeit OK: `aa 55 00 00 ff fe 01 ff ff ff 01 00 01 00 00 02 00 00 54 5a`
+- Brightness 100 %: `55 aa 00 00 fe ff 01 ff ff ff 01 00 01 00 00 02 01 00 ff 54 5b` (value = percent × 255 / 100, rounded down)
+- Load preset 1: `55 aa 00 00 fe 00 00 00 00 00 01 00 00 01 51 13 01 00 00 ba 56`
+- Read device ID (TCP): `55 aa 00 00 fe 00 00 00 00 00 00 00 02 00 00 00 02 00 57 56`
+- Brightness response OK: `aa 55 00 00 ff fe 01 ff ff ff 01 00 01 00 00 02 00 00 54 5a`
 
-Bekannte Register: Helligkeit `0x02000001`, Preset `0x13510100`, Schwarzbild `0x02000100`, Testbild `0x02000101`, Freeze `0x02000102`, Mapping `0x01000088`. Kennzeichne jedes Register, das noch nicht am LED-Controller bestätigt ist.
+Known registers: brightness `0x02000001`, preset `0x13510100`, black screen `0x02000100`, test pattern `0x02000101`, freeze `0x02000102`, mapping `0x01000088`. Mark every register that is not yet confirmed on an LED Controller.
 
-## Sicherheitsregeln
+## Safety rules
 
-- Jedes Schreiben auf LED-Controller oder Empfangskarten läuft erst nach Bestätigung durch den Nutzer, und vor jedem Schreiben wird ein Backup angelegt. Flash-Kommandos gibt es nur in der Stufe Expert, mit abgetipptem Bestätigungswort.
-- Automatische Tests laufen gegen den Wiedergabe-Transport mit Mitschnitten. Schreibende Gerätekommandos gehen nur an den echten VX1000 Pro, wenn der Nutzer es in der Sitzung ausdrücklich freigibt.
-- Code aus NovaMac übernimmst du mit Namensnennung (MIT). Das Projekt ist unabhängig und nicht mit NovaStar verbunden.
+- Every write to LED Controllers or Receiving Cards runs only after user confirmation, and a Snapshot is taken before every write. Flash commands exist only at Level Expert, with a typed confirmation word.
+- Automated tests run against the Capture replay transport. Writing Device Commands go to the real VX1000 Pro only when the user explicitly allows it in the session.
+- Code taken from NovaMac keeps its attribution (MIT). The project is independent and not affiliated with NovaStar.

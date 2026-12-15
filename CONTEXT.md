@@ -1,122 +1,126 @@
 # supernova
 
-App zur Konfiguration, Überwachung und Steuerung von LED-Wänden über NovaStar-LED-Controller.
+App for configuring, monitoring and controlling LED walls through NovaStar LED Controllers.
 
 ## Language
 
 ### Hardware
 
-**LED-Controller**:
-Die Hardware-Box, mit der sich die App verbindet und die die LED-Wand ansteuert, z. B. VX1000 Pro oder MCTRL300.
-_Avoid_: Controller, Gerät, Prozessor
+**LED Controller**:
+The hardware box the app connects to and that drives the LED wall, e.g. VX1000 Pro or MCTRL300.
+_Avoid_: Controller (alone), Device, Processor
 
-**Sendekarte**:
-Die Sendeeinheit innerhalb eines LED-Controllers; im Protokoll ein Zieltyp.
+**Sending Card**:
+The sending unit inside an LED Controller; a target type in the protocol.
 _Avoid_: Sender
 
-**Ausgang**:
-Ein Ethernet-Ausgang des LED-Controllers, an dem eine Kette von Kabinetten hängt.
+**Output**:
+An Ethernet output of the LED Controller that feeds a Chain of Cabinets.
 _Avoid_: Port
 
-**Kette**:
-Die Kabinette, die an einem Ausgang hintereinander verkabelt sind.
-_Avoid_: Strang, Daisy-Chain
+**Chain**:
+The Cabinets wired one after another on one Output.
+_Avoid_: Daisy chain, String
 
-**Kabinett**:
-Eine physische Einheit der LED-Wand, aufgebaut aus Panels, mit einer aktiven Empfangskarte und optional einer Reservekarte; ein Exemplar eines Kabinetttyps.
-_Avoid_: Cabinet, Modul
+**Cabinet**:
+A physical unit of the LED wall, built from Panels, with one active Receiving Card and optionally a Backup Card; an instance of a Cabinet Type.
+_Avoid_: Module, Tile
 
-**Kabinetttyp**:
-Das Modell eines Kabinetts: Hersteller, Maße, Pixel und Empfangskarten-Modell.
-_Avoid_: Cabinet-Modell
+**Cabinet Type**:
+The model of a Cabinet: manufacturer, dimensions, pixels and Receiving Card model.
+_Avoid_: Cabinet model
 
 **Panel**:
-Ein einzelnes LED-Modul innerhalb eines Kabinetts.
-_Avoid_: Modul (für das Kabinett), Wand
+A single LED module inside a Cabinet.
+_Avoid_: Module (for the Cabinet), Wall
 
-**Empfangskarte**:
-Die Karte im Kabinett, die Bilddaten vom Ausgang empfängt und die Panels ansteuert.
-_Avoid_: Receiving Card, Karte
+**Receiving Card**:
+The card in a Cabinet that receives image data from the Output and drives the Panels.
+_Avoid_: Card (alone), Receiver
+
+**Backup Card**:
+An optional second Receiving Card in a Cabinet that takes over if the active one fails.
+_Avoid_: Spare card
 
 **Screen**:
-Ein auf einem LED-Controller konfigurierter Anzeigebereich aus Kabinetten.
-_Avoid_: Wand, Bildschirm, Panel
+A display area configured on an LED Controller, made of Cabinets.
+_Avoid_: Wall, Display, Panel
 
-**Screen-Layout**:
-Die Anordnung der Kabinette eines Screens: Ausgang, Position in der Kette, Lage und Größe.
-_Avoid_: Panel-Definition
+**Screen Layout**:
+The arrangement of a Screen's Cabinets: Output, position in the Chain, placement and size.
+_Avoid_: Panel definition
 
 **Preset**:
-Ein auf dem LED-Controller gespeicherter Zustand (Speicherplatz 1–10), der per Kommando geladen wird.
-_Avoid_: Szene
+A state stored on the LED Controller (slots 1–10) that is loaded by a Command.
+_Avoid_: Scene
 
-**Gruppe**:
-Eine vom Nutzer zusammengestellte Menge von Screens, auch über mehrere LED-Controller hinweg; die feste Gruppe „Alle“ umfasst alle Screens aller verbundenen LED-Controller.
+**Group**:
+A user-defined set of Screens, possibly across several LED Controllers; the fixed Group "All" contains every Screen of every connected LED Controller.
 _Avoid_: Zone
 
-### Kommandos
+### Commands
 
-**Ziel**:
-Das, worauf ein Gerätekommando wirkt: LED-Controller, Screen, Ausgang, Empfangskarte oder Gruppe.
-_Avoid_: Target, Adresse
+**Target**:
+What a Device Command acts on: LED Controller, Screen, Output, Receiving Card or Group.
+_Avoid_: Address
 
-**Kommando**:
-Eine im Kommandokatalog beschriebene Aktion der App.
-_Avoid_: Befehl
+**Command**:
+An action of the app described in the command catalog.
+_Avoid_: Instruction
 
-**Gerätekommando**:
-Ein Kommando, das an einen LED-Controller oder an Empfangskarten geht.
-_Avoid_: Device-Kommando
+**Device Command**:
+A Command sent to an LED Controller or to Receiving Cards.
 
-**Softwarekommando**:
-Ein Kommando, das nur in der App wirkt, z. B. suchen, verbinden, Stufe wechseln.
-_Avoid_: Software-Befehl
+**App Command**:
+A Command that only acts inside the app, e.g. discover, connect, change Level.
+_Avoid_: Software command
 
-### Bedienung
+### Operation
 
-**Modus**:
-Was der Nutzer gerade tut: Service-Modus oder Live-Modus.
-_Avoid_: Ansicht
+**Mode**:
+What the user is doing: Service Mode or Live Mode.
+_Avoid_: View
 
-**Stufe**:
-Wie viel die Oberfläche zeigt: Basic, Advanced oder Expert.
-_Avoid_: Anzeigemodus, Level, Ansicht
+**Level**:
+How much the interface shows: Basic, Advanced or Expert.
+_Avoid_: Display mode, View
 
-**Scharfschalten**:
-Das Freigeben des Live-Modus für ein Ziel nach PIN und Bestätigung.
-_Avoid_: Live aktivieren, Armen
+**Arm**:
+To release Live Mode for a Target after PIN and confirmation.
+_Avoid_: Activate live
 
-**Projekt**:
-Der lokal gespeicherte und exportierbare Stand der App für einen Einsatz: LED-Controller, Screens, Gruppen, Einstellungen. Maßgeblich für das Screen-Layout bleibt der LED-Controller; das Projekt hält den zuletzt bekannten Stand.
-_Avoid_: Show, Setup, Konfiguration
+**Project**:
+The locally saved and exportable state of the app for one job: LED Controllers, Screens, Groups, settings. The LED Controller stays authoritative for the Screen Layout; the Project holds the last known state.
+_Avoid_: Show, Setup, Configuration
 
-### Hinweis zur Mehrdeutigkeit
+### Files and sources
 
-„Port“ meint nur Netzwerk-Ports (z. B. TCP 5200); Ethernet-Anschlüsse zu den Kabinetten heißen Ausgang. „Gerät“ ist kein Fachbegriff: gemeint ist LED-Controller, Empfangskarte oder Kabinett.
+**Cabinet File**:
+An RCFGX or NCP file for a Cabinet Type in a specific version.
+_Avoid_: Config file
 
-### Dateien und Quellen
+**Cabinet Library**:
+All Cabinet Files available locally.
+_Avoid_: RCFGX library
 
-**Kabinettdatei**:
-Eine RCFGX- oder NCP-Datei für einen Kabinetttyp in einer bestimmten Version.
-_Avoid_: Konfigurationsdatei
+**Update Source**:
+The remote directory from which Cabinet Files and language packs are downloaded.
+_Avoid_: Remote directory
 
-**Kabinett-Bibliothek**:
-Alle lokal verfügbaren Kabinettdateien.
-_Avoid_: RCFGX-Bibliothek
+### Safety and diagnostics
 
-**Update-Quelle**:
-Das entfernte Verzeichnis, aus dem Kabinettdateien und Sprachpakete geladen werden.
-_Avoid_: Remote-Verzeichnis
-
-### Sicherheit und Diagnose
-
-**Backup**:
-Der vor einem Schreibvorgang gelesene Zustand, der sich zurückspielen lässt.
+**Snapshot**:
+The state read before a write, which can be restored.
+_Avoid_: Backup (reserved for Backup Card)
 
 **Journal**:
-Die Liste aller Schreibvorgänge, jeweils mit Verweis auf ihr Backup.
-_Avoid_: Log, Verlauf
+The list of all writes, each referring to its Snapshot.
+_Avoid_: Log, History
 
-**Mitschnitt**:
-Die rohe Folge von Anfrage- und Antwort-Rahmen einer Verbindung.
-_Avoid_: Aufnahme, Trace
+**Capture**:
+The raw sequence of request and response frames of a connection.
+_Avoid_: Recording, Trace
+
+### Ambiguity notes
+
+"Port" only means network ports (e.g. TCP 5200); Ethernet connections to Cabinets are Outputs. "Device" alone is not a domain term: say LED Controller, Receiving Card or Cabinet.
