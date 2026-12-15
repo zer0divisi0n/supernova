@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import '../codec.dart';
 import '../transport.dart';
 
 /// A transport the test answers by hand: every request waits until the test
@@ -27,31 +28,23 @@ final class ManualTransport implements Transport {
   }
 
   /// Answers the oldest open request with a response mirroring it.
-  void respond({int ack = 0x00}) {
+  void respond({int ack = 0x00, int? serial}) {
     final request = sent[sent.length - open];
-    _pending.removeAt(0).complete(okResponse(request, ack: ack));
+    _pending
+        .removeAt(0)
+        .complete(okResponse(request, ack: ack, serial: serial));
   }
 
   void fail(Object error) => _pending.removeAt(0).completeError(error);
 }
 
-/// A response (`AA 55`, ack 00 unless given) to [request], with no data.
-Uint8List okResponse(Uint8List request, {int ack = 0x00}) {
-  final frame = Uint8List(20)
-    ..setRange(0, 18, request)
-    ..[0] = 0xAA
-    ..[1] = 0x55
-    ..[2] = ack
-    ..[4] = request[5]
-    ..[5] = request[4]
-    ..[16] = 0
-    ..[17] = 0;
-  var sum = 0x5555;
-  for (var i = 2; i < 18; i++) {
-    sum += frame[i];
-  }
-  frame
-    ..[18] = sum & 0xFF
-    ..[19] = sum >> 8 & 0xFF;
-  return frame;
+/// A response (`AA 55`) to [request] without data; ack 00 and the request's
+/// serial number unless given.
+Uint8List okResponse(Uint8List request, {int ack = 0x00, int? serial}) {
+  final decoded = decodeRequest(request);
+  return encodeResponse((
+    serial: serial ?? decoded.serial,
+    target: decoded.target,
+    access: decoded.access,
+  ), ack: ack);
 }

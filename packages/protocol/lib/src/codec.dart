@@ -155,3 +155,74 @@ final class ResponseReader {
         : _buffer.length;
   }
 }
+
+/// A decoded request frame; what an LED Controller sees. Used by the demo
+/// LED Controller.
+typedef DecodedRequest = ({
+  int serial,
+  RegisterTarget target,
+  RegisterAccess access,
+});
+
+/// Decodes and checks one complete request frame (`55 AA …`).
+DecodedRequest decodeRequest(Uint8List frame) {
+  if (frame.length < _headerLength + _checksumLength ||
+      frame[0] != 0x55 ||
+      frame[1] != 0xAA) {
+    throw const FrameException(FrameError.badHeader);
+  }
+  final view = ByteData.sublistView(frame);
+  final register = view.getUint32(12, Endian.little);
+  final length = view.getUint16(16, Endian.little);
+  final write = frame[10] == 0x01;
+  final dataLength = write ? length : 0;
+  if (frame.length != _headerLength + dataLength + _checksumLength) {
+    throw const FrameException(FrameError.badLength);
+  }
+  final end = _headerLength + dataLength;
+  if (view.getUint16(end, Endian.little) != checksum(frame, end)) {
+    throw const FrameException(FrameError.badChecksum);
+  }
+  return (
+    serial: frame[3],
+    target: RegisterTarget(
+      destination: frame[5],
+      deviceType: frame[6],
+      output: frame[7],
+      card: view.getUint16(8, Endian.little),
+    ),
+    access: write
+        ? RegisterWrite(register, frame.sublist(_headerLength, end))
+        : RegisterRead(register, length),
+  );
+}
+
+/// Encodes the response (`AA 55 …`) to [request]: source and destination
+/// swapped, [data] for reads, none for writes.
+Uint8List encodeResponse(
+  DecodedRequest request, {
+  List<int> data = const [],
+  int ack = 0x00,
+}) {
+  final (:serial, :target, :access) = request;
+  final frame = Uint8List(_headerLength + data.length + _checksumLength);
+  final view = ByteData.sublistView(frame);
+  frame
+    ..[0] = 0xAA
+    ..[1] = 0x55
+    ..[2] = ack
+    ..[3] = serial
+    ..[4] = target.destination
+    ..[5] = _source
+    ..[6] = target.deviceType
+    ..[7] = target.output
+    ..[10] = access is RegisterWrite ? 0x01 : 0x00
+    ..setAll(_headerLength, data);
+  view
+    ..setUint16(8, target.card, Endian.little)
+    ..setUint32(12, access.register, Endian.little)
+    ..setUint16(16, data.length, Endian.little);
+  final end = _headerLength + data.length;
+  view.setUint16(end, checksum(frame, end), Endian.little);
+  return frame;
+}

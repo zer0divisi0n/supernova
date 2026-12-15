@@ -181,8 +181,7 @@ void main() {
           .send(_cards, _write(1))
           .then<void>((_) {}, onError: (Object e) => error = e);
       async.flushMicrotasks();
-      transport.sent.last[3] = 7;
-      transport.respond();
+      transport.respond(serial: 7);
       async.flushMicrotasks();
 
       expect(

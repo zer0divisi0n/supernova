@@ -9,7 +9,10 @@ export 'src/codec.dart'
         FrameException,
         RegisterResponse,
         ResponseReader,
+        DecodedRequest,
+        decodeRequest,
         decodeResponse,
+        encodeResponse,
         encodeRequest;
 export 'src/register.dart';
 export 'src/transport.dart';
@@ -18,3 +21,4 @@ export 'src/queue.dart';
 export 'src/connection_isolate.dart';
 export 'src/register_connection.dart';
 export 'src/tcp_transport.dart';
+export 'src/demo_transport.dart';
