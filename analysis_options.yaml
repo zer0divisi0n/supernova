@@ -1,0 +1,14 @@
+include: package:lints/recommended.yaml
+
+analyzer:
+  errors:
+    # Layer boundaries (#47): a package may only import what its own
+    # pubspec declares; tool/check_layers.dart decides what it may declare.
+    depend_on_referenced_packages: error
+  exclude:
+    - "**/*.g.dart"
+
+linter:
+  rules:
+    - depend_on_referenced_packages
+    - avoid_relative_lib_imports

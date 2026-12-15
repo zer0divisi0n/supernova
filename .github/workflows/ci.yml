@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [dev, main, release]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Layer boundaries
+        run: dart run tool/check_layers.dart
+      - name: Analyze (forbidden imports are errors)
+        run: flutter analyze
+      - name: Generated code is up to date
+        run: |
+          cd packages/core
+          dart run build_runner build
+          git diff --exit-code
+      - name: Tests
+        run: |
+          dart test test
+          (cd packages/core && dart test)
