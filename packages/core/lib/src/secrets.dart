@@ -67,24 +67,40 @@ Uint8List pbkdf2Sha256(
 }
 
 const _pinFormat = 'pbkdf2-sha256';
+const _hashLength = 32;
+const _minSalt = 16;
+
+/// Iterations accepted from a stored hash: enough to slow guessing, few
+/// enough that a manipulated value cannot freeze the app.
+const _minIterations = 10000;
+const _maxIterations = 10000000;
 
 /// A salted hash of [pin] to store instead of the PIN:
 /// `pbkdf2-sha256$<iterations>$<salt>$<hash>`. A 4–6 digit PIN stays
 /// guessable from its hash; the keychain keeps the hash itself private.
 String hashPin(String pin, {int iterations = 100000, Random? random}) {
+  if (iterations < _minIterations || iterations > _maxIterations) {
+    throw RangeError.range(iterations, _minIterations, _maxIterations);
+  }
   final source = random ?? Random.secure();
   final salt = List<int>.generate(16, (_) => source.nextInt(256));
-  final hash = pbkdf2Sha256(utf8.encode(pin), salt, iterations, 32);
+  final hash = pbkdf2Sha256(utf8.encode(pin), salt, iterations, _hashLength);
   return '$_pinFormat\$$iterations\$${base64.encode(salt)}\$'
       '${base64.encode(hash)}';
 }
 
-/// Whether [pin] matches [stored]; unknown formats never match.
+/// Whether [pin] matches [stored]. Fails closed: unknown formats, short
+/// salts or hashes and iteration counts out of range never match. Takes
+/// about 0.2 s; call it off the UI isolate (e.g. `Isolate.run`).
 bool verifyPin(String pin, String stored) {
   final parts = stored.split(r'$');
   if (parts.length != 4 || parts[0] != _pinFormat) return false;
   final iterations = int.tryParse(parts[1]);
-  if (iterations == null || iterations < 1) return false;
+  if (iterations == null ||
+      iterations < _minIterations ||
+      iterations > _maxIterations) {
+    return false;
+  }
   final List<int> salt;
   final List<int> expected;
   try {
@@ -93,6 +109,7 @@ bool verifyPin(String pin, String stored) {
   } on FormatException {
     return false;
   }
+  if (salt.length < _minSalt || expected.length != _hashLength) return false;
   final actual = pbkdf2Sha256(
     utf8.encode(pin),
     salt,

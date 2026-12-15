@@ -103,18 +103,18 @@ void main() {
     });
 
     test('the right PIN verifies, a wrong one does not', () {
-      final stored = hashPin('2468', iterations: 1000);
+      final stored = hashPin('2468', iterations: 10000);
 
       expect(verifyPin('2468', stored), isTrue);
       expect(verifyPin('2469', stored), isFalse);
     });
 
     test('salted, versioned, and the PIN never appears', () {
-      final a = hashPin('2468', iterations: 1000);
-      final b = hashPin('2468', iterations: 1000);
+      final a = hashPin('2468', iterations: 10000);
+      final b = hashPin('2468', iterations: 10000);
 
       expect(a, isNot(b));
-      expect(a, startsWith('pbkdf2-sha256\$1000\$'));
+      expect(a, startsWith('pbkdf2-sha256\$10000\$'));
       expect(a, isNot(contains('2468')));
     });
 
@@ -135,4 +135,77 @@ void main() {
       expect(await store.read('vx.password'), isNull);
     },
   );
+
+  group('fail closed', () {
+    test('empty, short or truncated hashes never verify', () {
+      final salt = base64.encode(List.filled(16, 1));
+      for (final stored in [
+        'pbkdf2-sha256\$10000\$\$',
+        'pbkdf2-sha256\$10000\$$salt\$',
+        'pbkdf2-sha256\$10000\$$salt\$${base64.encode([1, 2, 3])}',
+        'pbkdf2-sha256\$10000\$${base64.encode([1])}\$${base64.encode(List.filled(32, 0))}',
+      ]) {
+        expect(verifyPin('2468', stored), isFalse, reason: stored);
+      }
+    });
+
+    test('absurd iteration counts are refused without work', () {
+      final hash = hashPin('2468', iterations: 10000);
+      final parts = hash.split(r'$');
+      final huge = [parts[0], '2000000000', parts[2], parts[3]].join(r'$');
+      final tiny = [parts[0], '1', parts[2], parts[3]].join(r'$');
+
+      expect(verifyPin('2468', huge), isFalse);
+      expect(verifyPin('2468', tiny), isFalse);
+    });
+
+    test('manifest paths stay inside the library', () {
+      String manifest(String path, {int size = 3}) => jsonEncode({
+        'schemaVersion': 1,
+        'files': [
+          {'path': path, 'size': size, 'sha256': 'a' * 64},
+        ],
+      });
+      for (final path in [
+        '../x',
+        'a/../../x',
+        '/etc/x',
+        r'C:\x',
+        r'a\b',
+        'C:x',
+        'a//b',
+        '',
+        'a/\u0000b',
+      ]) {
+        expect(
+          () => Manifest.decode(manifest(path)),
+          throwsFormatException,
+          reason: path,
+        );
+      }
+      expect(
+        () => Manifest.decode(manifest('a', size: -1)),
+        throwsFormatException,
+      );
+    });
+
+    test('duplicate manifest paths are refused, also by case', () {
+      final json = jsonEncode({
+        'schemaVersion': 1,
+        'files': [
+          {'path': 'a/B.rcfgx', 'size': 1, 'sha256': 'a' * 64},
+          {'path': 'a/b.rcfgx', 'size': 1, 'sha256': 'b' * 64},
+        ],
+      });
+      expect(() => Manifest.decode(json), throwsFormatException);
+    });
+
+    test('sources with credentials or without host are refused', () {
+      expect(
+        isEncryptedSource(Uri.parse('https://user:pw@x.org/lib')),
+        isFalse,
+      );
+      expect(isEncryptedSource(Uri.parse('https:lib')), isFalse);
+    });
+  });
 }

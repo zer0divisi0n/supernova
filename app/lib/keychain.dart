@@ -1,9 +1,12 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:supernova_core/supernova_core.dart';
 
-/// Secrets in the operating system's keychain (#51): Keychain on macOS and
-/// iPad, Credential Manager on Windows, Keystore on Android, libsecret on
-/// Linux. Keys are prefixed with the app ID.
+/// Secrets in the operating system's secure storage (#51): Keychain on
+/// macOS and iPad, a DPAPI-encrypted file on Windows, Keystore on Android,
+/// libsecret on Linux. Keys are prefixed with the app ID.
+///
+/// shortcut: verified on Windows only; macOS may need keychain entitlements
+/// when signing (#23).
 class KeychainSecretStore implements SecretStore {
   KeychainSecretStore(this._storage);
 
