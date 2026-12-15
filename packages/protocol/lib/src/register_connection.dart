@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'capture.dart';
 import 'codec.dart';
 import 'queue.dart';
 import 'register.dart';
@@ -23,16 +24,26 @@ abstract interface class RegisterConnection {
 
   void resumeMonitoring();
 
+  /// Every request frame with its response (null on a timeout), for the
+  /// debug view and Captures (#53).
+  Stream<CaptureEntry> get frames;
+
   /// Releases the connection for good.
   void close();
 }
 
 /// Transport and queue in the current isolate; for tests and replay.
 final class LocalConnection implements RegisterConnection {
-  LocalConnection(this._transport) : _queue = RequestQueue(_transport);
+  LocalConnection(Transport transport) : _transport = transport {
+    _queue = RequestQueue(TappedTransport(transport, _frames.add));
+  }
 
   final Transport _transport;
-  final RequestQueue _queue;
+  late final RequestQueue _queue;
+  final _frames = StreamController<CaptureEntry>.broadcast();
+
+  @override
+  Stream<CaptureEntry> get frames => _frames.stream;
 
   @override
   Future<void> connect() => _transport.connect();
@@ -55,5 +66,8 @@ final class LocalConnection implements RegisterConnection {
   void resumeMonitoring() => _queue.resumeMonitoring();
 
   @override
-  void close() => unawaited(_transport.disconnect().catchError((_) {}));
+  void close() {
+    unawaited(_transport.disconnect().catchError((_) {}));
+    unawaited(_frames.close());
+  }
 }

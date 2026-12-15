@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:isolate';
 
+import 'capture.dart';
 import 'codec.dart';
 import 'queue.dart';
 import 'register.dart';
@@ -18,6 +19,10 @@ final class ConnectionIsolate implements RegisterConnection {
   ) {
     _replies.listen((message) {
       final (id, ok, value) = message as (int, bool, Object?);
+      if (id == _frameEvent) {
+        _frames.add(value! as CaptureEntry);
+        return;
+      }
       final completer = _open.remove(id)!;
       ok ? completer.complete(value) : completer.completeError(value!);
     });
@@ -71,6 +76,10 @@ final class ConnectionIsolate implements RegisterConnection {
   final ReceivePort _replies;
   final ReceivePort _exits;
   final _open = <int, Completer<Object?>>{};
+  final _frames = StreamController<CaptureEntry>.broadcast();
+
+  @override
+  Stream<CaptureEntry> get frames => _frames.stream;
   var _dead = false;
 
   /// Whether the isolate has exited or was closed; calls then fail at once.
@@ -114,6 +123,7 @@ final class ConnectionIsolate implements RegisterConnection {
 
   void _died(TransportClosed error) {
     _dead = true;
+    unawaited(_frames.close());
     for (final completer in _open.values) {
       completer.completeError(error);
     }
@@ -128,6 +138,9 @@ final class ConnectionIsolate implements RegisterConnection {
     return completer.future;
   }
 }
+
+/// Reply id of a frame event; calls count up from 0.
+const _frameEvent = -1;
 
 sealed class _Message {
   const _Message();
@@ -161,7 +174,12 @@ final class _Send extends _Message {
 void _main((SendPort, SendPort, Transport Function()) args) {
   final (setup, replies, createTransport) = args;
   final transport = createTransport();
-  final queue = RequestQueue(transport);
+  final queue = RequestQueue(
+    TappedTransport(
+      transport,
+      (entry) => replies.send((_frameEvent, true, entry)),
+    ),
+  );
   final commands = ReceivePort();
   setup.send(commands.sendPort);
 

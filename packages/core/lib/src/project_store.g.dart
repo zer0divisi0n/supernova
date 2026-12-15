@@ -55,20 +55,23 @@ final class ProjectStoreProvider
 String _$projectStoreHash() => r'87464a549c4705de31530848600d4943e5f471c1';
 
 /// The Project: loaded from the store, saved after every change. A file
-/// from a newer app version makes the Project [readOnly]; a broken file is
-/// set aside and the app starts with an empty Project.
+/// from a newer app version, an unavailable store or a broken file that
+/// cannot be set aside make the Project [readOnly]: nothing is written. A
+/// broken file is set aside before anything is saved.
 
 @ProviderFor(ProjectNotifier)
 final projectProvider = ProjectNotifierProvider._();
 
 /// The Project: loaded from the store, saved after every change. A file
-/// from a newer app version makes the Project [readOnly]; a broken file is
-/// set aside and the app starts with an empty Project.
+/// from a newer app version, an unavailable store or a broken file that
+/// cannot be set aside make the Project [readOnly]: nothing is written. A
+/// broken file is set aside before anything is saved.
 final class ProjectNotifierProvider
     extends $NotifierProvider<ProjectNotifier, Project> {
   /// The Project: loaded from the store, saved after every change. A file
-  /// from a newer app version makes the Project [readOnly]; a broken file is
-  /// set aside and the app starts with an empty Project.
+  /// from a newer app version, an unavailable store or a broken file that
+  /// cannot be set aside make the Project [readOnly]: nothing is written. A
+  /// broken file is set aside before anything is saved.
   ProjectNotifierProvider._()
     : super(
         from: null,
@@ -96,11 +99,12 @@ final class ProjectNotifierProvider
   }
 }
 
-String _$projectNotifierHash() => r'a3023409921afe5bd37310594516db4152e3f2e3';
+String _$projectNotifierHash() => r'e8998d03e873e178a137915e5322a6bcd74716d4';
 
 /// The Project: loaded from the store, saved after every change. A file
-/// from a newer app version makes the Project [readOnly]; a broken file is
-/// set aside and the app starts with an empty Project.
+/// from a newer app version, an unavailable store or a broken file that
+/// cannot be set aside make the Project [readOnly]: nothing is written. A
+/// broken file is set aside before anything is saved.
 
 abstract class _$ProjectNotifier extends $Notifier<Project> {
   Project build();

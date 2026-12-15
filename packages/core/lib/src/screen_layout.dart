@@ -3,6 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'connection.dart';
 import 'controller_model.dart';
+import 'frames.dart';
 import 'demo.dart';
 import 'model.dart';
 import 'project_store.dart';
@@ -46,6 +47,7 @@ class LedControllers extends _$LedControllers {
     // Model first: it watches the connection and would recreate it.
     ref
       ..invalidate(ledControllerModelProvider(id))
+      ..invalidate(framesProvider(id))
       ..invalidate(ledControllerConnectionProvider(id))
       ..invalidate(registerConnectionProvider(id));
   }

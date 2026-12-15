@@ -44,7 +44,7 @@ final class LedControllersProvider
   }
 }
 
-String _$ledControllersHash() => r'f99b2f165938b6136b80bca28808c5b92f14bf2a';
+String _$ledControllersHash() => r'77dd52cac025178a6e9906bf48555380a2eb9a25';
 
 /// The LED Controllers: the built-in demo and those saved in the Project.
 

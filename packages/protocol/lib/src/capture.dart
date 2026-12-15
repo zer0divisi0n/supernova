@@ -111,16 +111,15 @@ final class ReplayTransport implements Transport {
   }
 }
 
-/// Wraps a transport and captures every request and response.
-final class CapturingTransport implements Transport {
-  CapturingTransport(this._inner, {DateTime Function()? clock})
+/// Wraps a transport and reports every request with its response (null on
+/// a timeout) to [onFrame].
+final class TappedTransport implements Transport {
+  TappedTransport(this._inner, this._onFrame, {DateTime Function()? clock})
     : _clock = clock ?? DateTime.now;
 
   final Transport _inner;
+  final void Function(CaptureEntry) _onFrame;
   final DateTime Function() _clock;
-  final _entries = <CaptureEntry>[];
-
-  Capture get capture => Capture(List.unmodifiable(_entries));
 
   @override
   Future<void> connect() => _inner.connect();
@@ -136,15 +135,37 @@ final class CapturingTransport implements Transport {
     final timestamp = _clock();
     try {
       final response = await _inner.request(frame, timeout: timeout);
-      _entries.add(
+      _onFrame(
         CaptureEntry(timestamp: timestamp, request: frame, response: response),
       );
       return response;
     } on TransportTimeout {
-      _entries.add(
+      _onFrame(
         CaptureEntry(timestamp: timestamp, request: frame, response: null),
       );
       rethrow;
     }
   }
+}
+
+/// Wraps a transport and captures every request and response.
+final class CapturingTransport implements Transport {
+  CapturingTransport(Transport inner, {DateTime Function()? clock}) {
+    _tapped = TappedTransport(inner, _entries.add, clock: clock);
+  }
+
+  late final TappedTransport _tapped;
+  final _entries = <CaptureEntry>[];
+
+  Capture get capture => Capture(List.unmodifiable(_entries));
+
+  @override
+  Future<void> connect() => _tapped.connect();
+
+  @override
+  Future<void> disconnect() => _tapped.disconnect();
+
+  @override
+  Future<Uint8List> request(Uint8List frame, {required Duration timeout}) =>
+      _tapped.request(frame, timeout: timeout);
 }

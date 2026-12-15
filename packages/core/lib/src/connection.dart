@@ -6,6 +6,7 @@ import 'package:supernova_protocol/supernova_protocol.dart';
 import 'catalog.dart';
 import 'connection_state.dart';
 import 'demo.dart';
+import 'log.dart';
 import 'model.dart';
 import 'screen_layout.dart';
 
@@ -60,6 +61,8 @@ class LedControllerConnection extends _$LedControllerConnection {
     return const Disconnected();
   }
 
+  Log get _log => ref.read(logProvider.notifier);
+
   RegisterConnection get _link =>
       ref.read(registerConnectionProvider(ledControllerId));
 
@@ -102,13 +105,16 @@ class LedControllerConnection extends _$LedControllerConnection {
       );
       _apply(ConnectionEvent.requestAnswered);
       return response;
-    } on RequestRejected {
+    } on RequestRejected catch (e) {
+      _log.warning(ledControllerId, 'Request rejected', error: e);
       _apply(ConnectionEvent.requestAnswered);
       rethrow;
-    } on TransportTimeout {
+    } on TransportTimeout catch (e) {
+      _log.warning(ledControllerId, 'Request timed out', error: e);
       _apply(ConnectionEvent.requestTimedOut);
       rethrow;
-    } on TransportClosed {
+    } on TransportClosed catch (e) {
+      _log.warning(ledControllerId, 'Connection dropped', error: e);
       _apply(ConnectionEvent.dropped);
       rethrow;
     }
@@ -122,7 +128,10 @@ class LedControllerConnection extends _$LedControllerConnection {
     try {
       await link.connect();
       result = ConnectionEvent.connectSucceeded;
-    } on Object {
+    } on Object catch (e) {
+      if (ref.mounted) {
+        _log.warning(ledControllerId, 'Connect failed', error: e);
+      }
       result = ConnectionEvent.connectFailed;
     }
     if (session != _session || !ref.mounted) {
@@ -140,6 +149,7 @@ class LedControllerConnection extends _$LedControllerConnection {
     final next = transition(state, event);
     if (next == state) return;
     state = next;
+    _log.info(ledControllerId, '$next');
     _retry?.cancel();
     _retry = null;
     switch (next) {

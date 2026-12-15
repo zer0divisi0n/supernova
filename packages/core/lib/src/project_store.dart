@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import 'log.dart';
 import 'model.dart';
 import 'project_file.dart';
 
@@ -106,6 +107,8 @@ class ProjectNotifier extends _$ProjectNotifier {
   var _readOnly = false;
   Future<void> _saving = Future.value();
 
+  Log get _log => ref.read(logProvider.notifier);
+
   /// True if changes are not saved.
   bool get readOnly => _readOnly;
 
@@ -115,18 +118,37 @@ class ProjectNotifier extends _$ProjectNotifier {
   @override
   Project build() {
     final store = ref.watch(projectStoreProvider);
-    if (store is UnavailableProjectStore) _readOnly = true;
+    if (store is UnavailableProjectStore) {
+      _readOnly = true;
+      _log.warning(
+        'project',
+        'Project folder unavailable; changes are not saved',
+      );
+    }
     final content = store.content;
     if (content == null) return emptyProject;
     try {
       return decodeProject(content);
-    } on ProjectTooNew {
+    } on ProjectTooNew catch (e) {
       _readOnly = true;
+      _log.warning(
+        'project',
+        'Project file is newer; changes are not saved',
+        error: e,
+      );
       return emptyProject;
-    } on FormatException {
+    } on FormatException catch (e) {
+      _log.warning('project', 'Broken Project file set aside', error: e);
       // Saves queue behind this; if the file cannot be set aside it must
       // not be overwritten.
-      _saving = store.setAside().catchError((Object _) => _readOnly = true);
+      _saving = store.setAside().catchError((Object error) {
+        _readOnly = true;
+        _log.error(
+          'project',
+          'Broken Project file not set aside',
+          error: error,
+        );
+      });
       return emptyProject;
     }
   }
@@ -142,10 +164,11 @@ class ProjectNotifier extends _$ProjectNotifier {
     if (_readOnly) return;
     final store = ref.read(projectStoreProvider);
     final json = encodeProject(project);
-    // One write at a time, in order.
-    // shortcut: a failed save is dropped until diagnostics exist (#53).
+    // One write at a time, in order; a failed save is logged.
     _saving = _saving
         .then((_) => _readOnly ? null : store.save(json))
-        .catchError((Object _) {});
+        .catchError((Object error) {
+          _log.error('project', 'Project not saved', error: error);
+        });
   }
 }

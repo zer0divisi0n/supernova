@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'capture.dart';
 import 'codec.dart';
 import 'connection_isolate.dart';
 import 'queue.dart';
@@ -18,6 +21,10 @@ final class IsolateConnection implements RegisterConnection {
   Future<ConnectionIsolate>? _spawning;
   ConnectionIsolate? _isolate;
   var _closed = false;
+  final _frames = StreamController<CaptureEntry>.broadcast();
+
+  @override
+  Stream<CaptureEntry> get frames => _frames.stream;
 
   ConnectionIsolate? get _live {
     final isolate = _isolate;
@@ -42,7 +49,12 @@ final class IsolateConnection implements RegisterConnection {
       isolate.close();
       throw const TransportClosed('connection closed');
     }
-    _isolate = isolate;
+    if (!identical(_isolate, isolate)) {
+      _isolate = isolate;
+      isolate.frames.listen((frame) {
+        if (!_frames.isClosed) _frames.add(frame);
+      });
+    }
     await isolate.connect();
   }
 
@@ -78,6 +90,7 @@ final class IsolateConnection implements RegisterConnection {
   @override
   void close() {
     _closed = true;
+    unawaited(_frames.close());
     _isolate?.close();
     _spawning?.then((isolate) => isolate.close(), onError: (Object _) {});
   }

@@ -7,6 +7,7 @@ import 'package:supernova_protocol/supernova_protocol.dart';
 
 import 'connection.dart';
 import 'connection_state.dart';
+import 'log.dart';
 import 'registers.dart';
 
 part 'controller_model.g.dart';
@@ -72,7 +73,15 @@ Future<ControllerModel?> ledControllerModel(
     return data[0] | data[1] << 8;
   }
 
-  final family = await readId(familyIdRegister);
+  final int family;
+  try {
+    family = await readId(familyIdRegister);
+  } on Object catch (e) {
+    ref
+        .read(logProvider.notifier)
+        .warning(ledControllerId, 'Model not read', error: e);
+    rethrow;
+  }
   // The hardware ID is only needed when the family is unknown (MCTRL300);
   // not every LED Controller answers it, and a timeout would count as a
   // missed answer.
