@@ -1,12 +1,7 @@
-import 'dart:typed_data';
-
 import 'package:supernova_protocol/supernova_protocol.dart';
 import 'package:test/test.dart';
 
-/// Parses "55 aa 00 …" into bytes.
-Uint8List hex(String s) => Uint8List.fromList([
-  for (final b in s.trim().split(RegExp(r'\s+'))) int.parse(b, radix: 16),
-]);
+import 'support/hex.dart';
 
 void main() {
   group('encodeRequest matches the official VX Pro examples', () {

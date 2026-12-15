@@ -13,3 +13,4 @@ export 'src/codec.dart'
         encodeRequest;
 export 'src/register.dart';
 export 'src/transport.dart';
+export 'src/capture.dart';

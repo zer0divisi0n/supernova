@@ -1,3 +1,5 @@
+import 'bytes.dart';
+
 /// Where a register frame goes: frame bytes 5–9.
 final class RegisterTarget {
   const RegisterTarget({
@@ -86,7 +88,7 @@ final class RegisterWrite extends RegisterAccess {
   bool operator ==(Object other) =>
       other is RegisterWrite &&
       other.register == register &&
-      _sameBytes(other.data, data);
+      sameBytes(other.data, data);
 
   @override
   int get hashCode => Object.hash(register, Object.hashAll(data));
@@ -94,12 +96,4 @@ final class RegisterWrite extends RegisterAccess {
   @override
   String toString() =>
       'RegisterWrite(0x${register.toRadixString(16).padLeft(8, '0')}, $data)';
-}
-
-bool _sameBytes(List<int> a, List<int> b) {
-  if (a.length != b.length) return false;
-  for (var i = 0; i < a.length; i++) {
-    if (a[i] != b[i]) return false;
-  }
-  return true;
 }
