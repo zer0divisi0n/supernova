@@ -1,4 +1,6 @@
 import 'dart:io';
+import 'dart:isolate';
+import 'dart:typed_data';
 
 import 'package:supernova_protocol/supernova_protocol.dart';
 import 'package:supernova_protocol/testing.dart';
@@ -75,4 +77,53 @@ void main() {
     );
     expect(connection.connect(), throwsA(isA<TransportClosed>()));
   });
+
+  test('a crashed isolate fails calls and is replaced on connect', () async {
+    final port = await _mock();
+    // Isolates share no statics; a file marks that the crash happened.
+    final marker = '${Directory.systemTemp.createTempSync().path}/crashed';
+    final connection = IsolateConnection(() => _CrashOnce(port, marker));
+    addTearDown(connection.close);
+    await connection.connect();
+
+    await expectLater(
+      connection.send(RegisterTarget.ledController, _read),
+      throwsA(isA<TransportClosed>()),
+    );
+    await expectLater(
+      connection
+          .send(RegisterTarget.ledController, _read)
+          .timeout(const Duration(seconds: 5)),
+      throwsA(isA<TransportClosed>()),
+    );
+
+    await connection.connect();
+    final response = await connection.send(RegisterTarget.ledController, _read);
+    expect(response.data, [0x01, 0x27]);
+  });
+}
+
+/// Kills its isolate on the first request, once across all isolates.
+final class _CrashOnce implements Transport {
+  _CrashOnce(int port, this._marker)
+    : _inner = TcpTransport(host: '127.0.0.1', port: port);
+
+  final TcpTransport _inner;
+  final String _marker;
+
+  @override
+  Future<void> connect() => _inner.connect();
+
+  @override
+  Future<void> disconnect() => _inner.disconnect();
+
+  @override
+  Future<Uint8List> request(Uint8List frame, {required Duration timeout}) {
+    final marker = File(_marker);
+    if (!marker.existsSync()) {
+      marker.createSync();
+      Isolate.current.kill(priority: Isolate.immediate);
+    }
+    return _inner.request(frame, timeout: timeout);
+  }
 }

@@ -1,10 +1,15 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'connection.dart';
+import 'controller_model.dart';
 import 'demo.dart';
 import 'model.dart';
 
 part 'screen_layout.g.dart';
+
+/// The id of the LED Controller at [endpoint]; host names ignore case.
+String ledControllerIdOf(TcpEndpoint endpoint) =>
+    'tcp-${endpoint.host.toLowerCase()}-${endpoint.port}';
 
 /// The LED Controllers of the Project.
 ///
@@ -17,7 +22,7 @@ class LedControllers extends _$LedControllers {
   /// Adds an LED Controller and returns its id; an endpoint already in the
   /// list is not added again.
   String add({required String name, required TcpEndpoint endpoint}) {
-    final id = 'tcp-${endpoint.host}-${endpoint.port}';
+    final id = ledControllerIdOf(endpoint);
     if (!state.any((c) => c.id == id)) {
       state = [...state, (id: id, name: name, endpoint: endpoint)];
     }
@@ -30,7 +35,9 @@ class LedControllers extends _$LedControllers {
       for (final c in state)
         if (c.id != id) c,
     ];
+    // Model first: it watches the connection and would recreate it.
     ref
+      ..invalidate(ledControllerModelProvider(id))
       ..invalidate(ledControllerConnectionProvider(id))
       ..invalidate(registerConnectionProvider(id));
   }

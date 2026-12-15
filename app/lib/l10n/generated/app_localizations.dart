@@ -664,6 +664,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'in-memory demo'**
   String get endpointDemo;
+
+  /// No description provided for @errorDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'This LED Controller is already listed.'**
+  String get errorDuplicate;
+
+  /// No description provided for @modelUnknownIds.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown model ({hardware}-{family})'**
+  String modelUnknownIds(String hardware, String family);
+
+  /// No description provided for @modelError.
+  ///
+  /// In en, this message translates to:
+  /// **'Model not read. Tap to try again.'**
+  String get modelError;
 }
 
 class _AppLocalizationsDelegate

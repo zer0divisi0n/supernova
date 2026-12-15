@@ -72,7 +72,7 @@ final class LedControllerModelProvider
 }
 
 String _$ledControllerModelHash() =>
-    r'f3fb379eb115a888019d4a8bce4bbc0ea9c75ce2';
+    r'c23ab4fcb847922cc7d95b3ff72a664843f82147';
 
 /// The model of a connected LED Controller; null while not connected.
 /// Read only; Riverpod does not retry it.

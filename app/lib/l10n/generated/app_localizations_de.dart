@@ -329,4 +329,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get endpointDemo => 'Demo im Speicher';
+
+  @override
+  String get errorDuplicate => 'Dieser LED-Controller ist schon in der Liste.';
+
+  @override
+  String modelUnknownIds(String hardware, String family) {
+    return 'Unbekanntes Modell ($hardware-$family)';
+  }
+
+  @override
+  String get modelError => 'Modell nicht gelesen. Zum erneuten Versuch tippen.';
 }

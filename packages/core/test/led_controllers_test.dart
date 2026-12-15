@@ -95,24 +95,57 @@ void main() {
 
   group('identifyModel', () {
     test('VX1000 Pro by family', () {
-      expect(identifyModel(family: 0x622B, hardware: 0), (
-        name: 'VX1000 Pro',
-        outputs: 10,
-      ));
+      expect(identifyModel(family: 0x622B, hardware: 0).name, 'VX1000 Pro');
+      expect(identifyModel(family: 0x622B, hardware: 0).outputs, 10);
     });
 
     test('MCTRL300 by hardware', () {
-      expect(identifyModel(family: 0x0001, hardware: 0xF639), (
-        name: 'MCTRL300',
-        outputs: 2,
-      ));
+      final model = identifyModel(family: 0x0001, hardware: 0xF639);
+      expect(model.name, 'MCTRL300');
+      expect(model.outputs, 2);
     });
 
     test('unknown models keep their IDs', () {
       expect(identifyModel(family: 0x1234, hardware: 0x5678), (
-        name: 'Unknown 5678-1234',
+        name: null,
         outputs: null,
+        family: 0x1234,
+        hardware: 0x5678,
       ));
     });
+  });
+
+  test('removing while connecting closes cleanly', () async {
+    final port = await _mockVx1000Pro();
+    final container = ProviderContainer.test();
+    final ledControllers = container.read(ledControllersProvider.notifier);
+    final id = ledControllers.add(
+      name: 'Stage left',
+      endpoint: TcpEndpoint('127.0.0.1', port),
+    );
+
+    final connecting = container
+        .read(ledControllerConnectionProvider(id).notifier)
+        .connect();
+    ledControllers.remove(id);
+    await connecting;
+
+    expect(container.read(ledControllerModelProvider(id).exists), isFalse);
+  });
+
+  test('hosts are matched without case', () {
+    final container = ProviderContainer.test();
+    final ledControllers = container.read(ledControllersProvider.notifier);
+
+    final first = ledControllers.add(
+      name: 'A',
+      endpoint: const TcpEndpoint('VX.local', 5200),
+    );
+    final second = ledControllers.add(
+      name: 'B',
+      endpoint: const TcpEndpoint('vx.local', 5200),
+    );
+
+    expect(second, first);
   });
 }

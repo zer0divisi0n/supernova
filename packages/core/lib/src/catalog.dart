@@ -106,6 +106,8 @@ const catalog = <Command>[
       WriteStep(_receivingCards, blackScreenRegister, FixedData([0x00])),
     ],
   ),
+  // The official docs call 0x00000002 the device ID; it holds the family
+  // ID that identifies the model (controller_model.dart).
   DeviceCommand(
     id: 'readDeviceId',
     priority: Priority.normal,

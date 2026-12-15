@@ -94,5 +94,8 @@
   "errorPort": "Port von 1 bis 65535 eingeben.",
   "modelUnknown": "Modell nach dem Verbinden bekannt",
   "modelOutputs": "{model}, {outputs, plural, =1{1 Ausgang} other{{outputs} Ausgänge}}",
-  "endpointDemo": "Demo im Speicher"
+  "endpointDemo": "Demo im Speicher",
+  "errorDuplicate": "Dieser LED-Controller ist schon in der Liste.",
+  "modelUnknownIds": "Unbekanntes Modell ({hardware}-{family})",
+  "modelError": "Modell nicht gelesen. Zum erneuten Versuch tippen."
 }

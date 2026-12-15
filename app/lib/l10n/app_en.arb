@@ -163,5 +163,18 @@
       }
     }
   },
-  "endpointDemo": "in-memory demo"
+  "endpointDemo": "in-memory demo",
+  "errorDuplicate": "This LED Controller is already listed.",
+  "modelUnknownIds": "Unknown model ({hardware}-{family})",
+  "modelError": "Model not read. Tap to try again.",
+  "@modelUnknownIds": {
+    "placeholders": {
+      "hardware": {
+        "type": "String"
+      },
+      "family": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -11,8 +11,14 @@ import 'registers.dart';
 
 part 'controller_model.g.dart';
 
-/// Model name and number of Outputs; [outputs] is null when unknown.
-typedef ControllerModel = ({String name, int? outputs});
+/// Model name and number of Outputs, null when unknown; the IDs identify
+/// unknown models.
+typedef ControllerModel = ({
+  String? name,
+  int? outputs,
+  int family,
+  int hardware,
+});
 
 const _byHardware = {0xF639: 'MCTRL300'};
 
@@ -24,7 +30,7 @@ const _byFamily = {
   0x9620: 'TB30',
 };
 
-/// Outputs per model from NovaStar's specifications.
+/// Outputs per model: NovaMac's table, taken from NovaStar's specifications.
 const _outputs = {
   'VX1000 Pro': 10,
   'VX2000 Pro': 20,
@@ -35,14 +41,14 @@ const _outputs = {
 };
 
 ControllerModel identifyModel({required int family, required int hardware}) {
-  final name =
-      _byHardware[hardware] ??
-      _byFamily[family] ??
-      'Unknown ${_hex(hardware)}-${_hex(family)}';
-  return (name: name, outputs: _outputs[name]);
+  final name = _byHardware[hardware] ?? _byFamily[family];
+  return (
+    name: name,
+    outputs: _outputs[name],
+    family: family,
+    hardware: hardware,
+  );
 }
-
-String _hex(int id) => id.toRadixString(16).toUpperCase().padLeft(4, '0');
 
 /// The model of a connected LED Controller; null while not connected.
 /// Read only; Riverpod does not retry it.
@@ -67,12 +73,16 @@ Future<ControllerModel?> ledControllerModel(
   }
 
   final family = await readId(familyIdRegister);
-  // The hardware ID is optional; not every LED Controller answers it.
+  // The hardware ID is only needed when the family is unknown (MCTRL300);
+  // not every LED Controller answers it, and a timeout would count as a
+  // missed answer.
   var hardware = 0;
-  try {
-    hardware = await readId(hardwareIdRegister);
-  } on Object {
-    hardware = 0;
+  if (!_byFamily.containsKey(family)) {
+    try {
+      hardware = await readId(hardwareIdRegister);
+    } on Object {
+      hardware = 0;
+    }
   }
   return identifyModel(family: family, hardware: hardware);
 }

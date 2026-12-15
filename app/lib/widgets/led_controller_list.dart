@@ -32,20 +32,33 @@ class LedControllerList extends ConsumerWidget {
     final state = ref.watch(provider);
     final connection = ref.read(provider.notifier);
     final disconnected = state is Disconnected;
-    final model = ref.watch(ledControllerModelProvider(ledController.id));
-    final modelText = switch (model.value) {
-      (:final name, outputs: final int outputs) => l10n.modelOutputs(
-        name,
-        outputs,
-      ),
-      (:final name, outputs: null) => name,
-      null => l10n.modelUnknown,
+    final modelProvider = ledControllerModelProvider(ledController.id);
+    final model = ref.watch(modelProvider);
+    final modelText = switch (model) {
+      AsyncError() => l10n.modelError,
+      AsyncData(:final value?) => switch (value) {
+        (
+          name: final String name,
+          outputs: final int outputs,
+          family: _,
+          hardware: _,
+        ) =>
+          l10n.modelOutputs(name, outputs),
+        (name: final String name, outputs: null, family: _, hardware: _) =>
+          name,
+        (name: null, outputs: _, :final family, :final hardware) =>
+          l10n.modelUnknownIds(_hex(hardware), _hex(family)),
+      },
+      _ => l10n.modelUnknown,
     };
     final endpoint = switch (ledController.endpoint) {
       DemoEndpoint() => l10n.endpointDemo,
+      TcpEndpoint(:final host, :final port) when host.contains(':') =>
+        '[$host]:$port',
       TcpEndpoint(:final host, :final port) => '$host:$port',
     };
     return FTile(
+      onPress: model.hasError ? () => ref.invalidate(modelProvider) : null,
       prefix: const Icon(FLucideIcons.radioTower),
       title: Text(ledController.name),
       subtitle: Column(
@@ -83,3 +96,5 @@ class LedControllerList extends ConsumerWidget {
     );
   }
 }
+
+String _hex(int id) => id.toRadixString(16).toUpperCase().padLeft(4, '0');

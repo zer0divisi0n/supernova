@@ -328,4 +328,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get endpointDemo => 'in-memory demo';
+
+  @override
+  String get errorDuplicate => 'This LED Controller is already listed.';
+
+  @override
+  String modelUnknownIds(String hardware, String family) {
+    return 'Unknown model ($hardware-$family)';
+  }
+
+  @override
+  String get modelError => 'Model not read. Tap to try again.';
 }

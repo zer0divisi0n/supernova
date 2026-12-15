@@ -7,14 +7,16 @@ import 'package:supernova_core/supernova_core.dart';
 import '../l10n/generated/app_localizations.dart';
 
 /// Asks for name, host and port of an LED Controller on the network; returns
-/// what was entered, or null if cancelled.
+/// what was entered, or null if cancelled. [isListed] rejects duplicates.
 Future<({String name, TcpEndpoint endpoint})?> askForLedController(
-  BuildContext context,
-) => showFDialog<({String name, TcpEndpoint endpoint})>(
+  BuildContext context, {
+  required bool Function(TcpEndpoint) isListed,
+}) => showFDialog<({String name, TcpEndpoint endpoint})>(
   context: context,
   builder: (context, style, animation) => FDialog(
     animation: animation,
-    builder: (context, style) => _AddLedController(style: style),
+    builder: (context, style) =>
+        _AddLedController(style: style, isListed: isListed),
   ),
 );
 
@@ -26,13 +28,23 @@ final _hostName = RegExp(
   r'(\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*$',
 );
 
-bool _validHost(String host) =>
-    InternetAddress.tryParse(host) != null || _hostName.hasMatch(host);
+/// The host as entered, without IPv6 brackets; null if it is neither an IP
+/// address nor a host name. Digits-only names (e.g. 192.168.1.300) are
+/// mistyped IPv4 addresses.
+String? _parseHost(String input) {
+  final host = input.startsWith('[') && input.endsWith(']')
+      ? input.substring(1, input.length - 1)
+      : input;
+  if (InternetAddress.tryParse(host) != null) return host;
+  if (RegExp(r'^[0-9.]+$').hasMatch(host)) return null;
+  return _hostName.hasMatch(host) ? host : null;
+}
 
 class _AddLedController extends StatefulWidget {
-  const _AddLedController({required this.style});
+  const _AddLedController({required this.style, required this.isListed});
 
   final FDialogStyle style;
+  final bool Function(TcpEndpoint) isListed;
 
   @override
   State<_AddLedController> createState() => _AddLedControllerState();
@@ -45,12 +57,14 @@ class _AddLedControllerState extends State<_AddLedController> {
   String? _error;
 
   void _submit(AppLocalizations l10n) {
-    final host = _host.trim();
+    final host = _parseHost(_host.trim());
     final port = int.tryParse(_port.trim());
-    if (!_validHost(host)) {
+    if (host == null) {
       setState(() => _error = l10n.errorHost);
     } else if (port == null || port < 1 || port > 65535) {
       setState(() => _error = l10n.errorPort);
+    } else if (widget.isListed(TcpEndpoint(host, port))) {
+      setState(() => _error = l10n.errorDuplicate);
     } else {
       final name = _name.trim();
       Navigator.of(context).pop((

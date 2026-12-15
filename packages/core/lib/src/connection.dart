@@ -17,11 +17,15 @@ const heartbeatInterval = Duration(seconds: 5);
 /// The register connection to one LED Controller, built from its Endpoint
 /// and closed on dispose. TCP runs in its own isolate; the in-memory demo
 /// stays in the current one. Tests override it with a Capture replay (#30).
-@Riverpod(keepAlive: true)
+@Riverpod(keepAlive: true, retry: noRetry)
 RegisterConnection registerConnection(Ref ref, String ledControllerId) {
   final ledController = ref
       .read(ledControllersProvider)
-      .firstWhere((c) => c.id == ledControllerId);
+      .firstWhere(
+        (c) => c.id == ledControllerId,
+        orElse: () =>
+            throw StateError('Unknown LED Controller $ledControllerId'),
+      );
   final RegisterConnection connection = switch (ledController.endpoint) {
     DemoEndpoint() => LocalConnection(demoTransport()),
     TcpEndpoint(:final host, :final port) => IsolateConnection(
@@ -112,9 +116,11 @@ class LedControllerConnection extends _$LedControllerConnection {
 
   Future<void> _tryConnect() async {
     final session = _session;
+    // Kept, so the connect can be undone even after this notifier is gone.
+    final link = _link;
     ConnectionEvent result;
     try {
-      await _link.connect();
+      await link.connect();
       result = ConnectionEvent.connectSucceeded;
     } on Object {
       result = ConnectionEvent.connectFailed;
@@ -122,7 +128,7 @@ class LedControllerConnection extends _$LedControllerConnection {
     if (session != _session || !ref.mounted) {
       // Disconnected (or disposed) while connecting: undo the connect.
       if (result == ConnectionEvent.connectSucceeded) {
-        await _link.disconnect();
+        await link.disconnect();
       }
       return;
     }

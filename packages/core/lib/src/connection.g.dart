@@ -34,7 +34,7 @@ final class RegisterConnectionProvider
     required RegisterConnectionFamily super.from,
     required String super.argument,
   }) : super(
-         retry: null,
+         retry: noRetry,
          name: r'registerConnectionProvider',
          isAutoDispose: false,
          dependencies: null,
@@ -83,7 +83,7 @@ final class RegisterConnectionProvider
 }
 
 String _$registerConnectionHash() =>
-    r'5887258be633ff63df3ef8da3478960ec4448041';
+    r'641d9a06a172007fa61bc7e9a495db7636893208';
 
 /// The register connection to one LED Controller, built from its Endpoint
 /// and closed on dispose. TCP runs in its own isolate; the in-memory demo
@@ -93,7 +93,7 @@ final class RegisterConnectionFamily extends $Family
     with $FunctionalFamilyOverride<RegisterConnection, String> {
   RegisterConnectionFamily._()
     : super(
-        retry: null,
+        retry: noRetry,
         name: r'registerConnectionProvider',
         dependencies: null,
         $allTransitiveDependencies: null,
@@ -169,7 +169,7 @@ final class LedControllerConnectionProvider
 }
 
 String _$ledControllerConnectionHash() =>
-    r'93818141351b9585be33004bdbc96b9c56c99910';
+    r'4222a2ae2854debb45e14f8e5af0abdd7caea4d4';
 
 /// Connection state of one LED Controller, driven by [transition]. Kept
 /// alive so monitoring runs whether or not a view watches it.

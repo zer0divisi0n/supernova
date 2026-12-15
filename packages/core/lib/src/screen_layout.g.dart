@@ -50,7 +50,7 @@ final class LedControllersProvider
   }
 }
 
-String _$ledControllersHash() => r'1eb75a4fc238a86bdde77330bacba74b49574388';
+String _$ledControllersHash() => r'5a632909301bd89d1a61d4bc139697f1e9164aca';
 
 /// The LED Controllers of the Project.
 ///

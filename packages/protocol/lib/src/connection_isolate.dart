@@ -39,7 +39,7 @@ final class ConnectionIsolate implements RegisterConnection {
       // Before ready: spawn fails. After: every open call fails instead of
       // waiting forever.
       if (!ready.isCompleted) ready.completeError(closed);
-      connection?._failOpen(closed);
+      connection?._died(closed);
     });
     final isolate = await Isolate.spawn(
       _main,
@@ -71,6 +71,10 @@ final class ConnectionIsolate implements RegisterConnection {
   final ReceivePort _replies;
   final ReceivePort _exits;
   final _open = <int, Completer<Object?>>{};
+  var _dead = false;
+
+  /// Whether the isolate has exited or was closed; calls then fail at once.
+  bool get isDead => _dead;
   var _nextId = 0;
 
   @override
@@ -90,10 +94,14 @@ final class ConnectionIsolate implements RegisterConnection {
           as RegisterResponse;
 
   @override
-  void pauseMonitoring() => _commands.send((-1, const _PauseMonitoring()));
+  void pauseMonitoring() {
+    if (!_dead) _commands.send((-1, const _PauseMonitoring()));
+  }
 
   @override
-  void resumeMonitoring() => _commands.send((-1, const _ResumeMonitoring()));
+  void resumeMonitoring() {
+    if (!_dead) _commands.send((-1, const _ResumeMonitoring()));
+  }
 
   /// Stops the isolate; open calls fail with [TransportClosed].
   @override
@@ -101,10 +109,11 @@ final class ConnectionIsolate implements RegisterConnection {
     _isolate.kill();
     _replies.close();
     _exits.close();
-    _failOpen(const TransportClosed('isolate closed'));
+    _died(const TransportClosed('isolate closed'));
   }
 
-  void _failOpen(TransportClosed error) {
+  void _died(TransportClosed error) {
+    _dead = true;
     for (final completer in _open.values) {
       completer.completeError(error);
     }
@@ -112,6 +121,7 @@ final class ConnectionIsolate implements RegisterConnection {
   }
 
   Future<Object?> _call(_Message message) {
+    if (_dead) return Future.error(const TransportClosed('isolate exited'));
     final id = _nextId++;
     final completer = _open[id] = Completer<Object?>();
     _commands.send((id, message));

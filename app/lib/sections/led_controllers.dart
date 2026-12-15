@@ -17,7 +17,12 @@ class LedControllersPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     Future<void> add() async {
-      final entered = await askForLedController(context);
+      final entered = await askForLedController(
+        context,
+        isListed: (endpoint) => ref
+            .read(ledControllersProvider)
+            .any((c) => c.id == ledControllerIdOf(endpoint)),
+      );
       if (entered == null) return;
       ref
           .read(ledControllersProvider.notifier)
