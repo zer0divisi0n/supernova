@@ -5,13 +5,19 @@ on:
     branches: [dev, main, release]
   pull_request:
 
+env:
+  # Pinned like forui; upgrade deliberately (ADR 0002).
+  FLUTTER_VERSION: 3.50.3
+
 jobs:
   check:
+    name: Lints, layers and tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
       - run: flutter pub get
@@ -30,3 +36,65 @@ jobs:
           (cd packages/protocol && dart test)
           (cd packages/core && dart test)
           (cd app && flutter test)
+
+  build:
+    name: Build ${{ matrix.name }}
+    needs: check
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux
+            os: ubuntu-latest
+            build: flutter build linux --debug
+          - name: Android
+            os: ubuntu-latest
+            build: flutter build apk --debug
+          - name: Windows
+            os: windows-latest
+            build: flutter build windows --debug
+          - name: macOS
+            os: macos-latest
+            build: flutter build macos --debug
+          - name: iPad
+            os: macos-latest
+            build: flutter build ios --debug --simulator --no-codesign
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux build tools
+        if: matrix.name == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev
+      - name: Java for Android
+        if: matrix.name == 'Android'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Build
+        working-directory: app
+        run: ${{ matrix.build }}
+
+  integration:
+    name: Integration tests (Windows)
+    needs: check
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Project file and keychain on the real Windows app
+        working-directory: app
+        run: flutter test integration_test -d windows
