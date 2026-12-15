@@ -28,6 +28,8 @@ dev_dependencies:
   riverpod_generator: ^4.0.10
   build_runner: ^2.17.1
   forui_cli: ^0.28.0
+  integration_test:
+    sdk: flutter
 
 flutter:
   generate: true

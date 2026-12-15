@@ -1,6 +1,8 @@
 // The Project file (#52): versioned JSON. Each schema version has a sample
 // file in test/fixtures; a newer version gets a migration from the one
-// before and its own sample.
+// before and its own sample. A new kind of entry (e.g. a USB endpoint)
+// needs a new schema version: older apps then refuse the file instead of
+// treating it as broken.
 import 'dart:convert';
 
 import 'model.dart';
@@ -48,11 +50,19 @@ String encodeProject(Project project) =>
       },
       'ledControllers': [
         for (final ledController in project.ledControllers)
-          if (ledController.endpoint case TcpEndpoint(:final host, :final port))
-            {
-              'name': ledController.name,
-              'endpoint': {'kind': 'tcp', 'host': host, 'port': port},
+          {
+            'name': ledController.name,
+            'endpoint': switch (ledController.endpoint) {
+              TcpEndpoint(:final host, :final port) => {
+                'kind': 'tcp',
+                'host': host,
+                'port': port,
+              },
+              DemoEndpoint() => throw ArgumentError(
+                'The demo LED Controller is built in, not saved',
+              ),
             },
+          },
       ],
     });
 
@@ -63,6 +73,7 @@ Project decodeProject(String json) {
     var map = jsonDecode(json) as Map<String, Object?>;
     final version = map['schemaVersion'] as int;
     if (version > projectSchemaVersion) throw ProjectTooNew(version);
+    if (version < 1) throw FormatException('Schema version $version');
     for (var v = version; v < projectSchemaVersion; v++) {
       map = _migrations[v]!(map);
     }

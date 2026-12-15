@@ -98,5 +98,6 @@
   "errorDuplicate": "Dieser LED-Controller ist schon in der Liste.",
   "modelUnknownIds": "Unbekanntes Modell ({hardware}-{family})",
   "modelError": "Modell nicht gelesen. Zum erneuten Versuch tippen.",
-  "projectReadOnly": "Dieses Projekt wurde mit einer neueren Version von Supernova gespeichert. Änderungen werden nicht gespeichert."
+  "projectReadOnly": "Änderungen an diesem Projekt werden nicht gespeichert: Es stammt von einer neueren Version von Supernova, oder seine Datei ließ sich nicht öffnen.",
+  "projectNotSaved": "Nicht gespeichert"
 }

@@ -342,5 +342,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectReadOnly =>
-      'This Project was saved by a newer version of Supernova. Changes are not saved.';
+      'Changes to this Project are not saved: it was saved by a newer version of Supernova, or its file could not be opened.';
+
+  @override
+  String get projectNotSaved => 'Not saved';
 }

@@ -24,6 +24,13 @@ class StatusBar extends ConsumerWidget {
           spacing: 16,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
+            if (ref.read(projectProvider.notifier).readOnly)
+              Text(
+                AppLocalizations.of(context).projectNotSaved,
+                style: theme.typography.body.sm.copyWith(
+                  color: theme.colors.destructive,
+                ),
+              ),
             for (final ledController in ref.watch(ledControllersProvider))
               _ConnectionStatus(ledController),
           ],

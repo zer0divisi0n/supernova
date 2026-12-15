@@ -43,10 +43,16 @@ final class MemoryProjectStore implements ProjectStore {
 final class FileProjectStore implements ProjectStore {
   FileProjectStore._(this._file, this.content);
 
-  static Future<FileProjectStore> open(File file) async => FileProjectStore._(
-    file,
-    await file.exists() ? await file.readAsString() : null,
-  );
+  static Future<FileProjectStore> open(File file) async {
+    if (!await file.exists()) return FileProjectStore._(file, null);
+    try {
+      return FileProjectStore._(file, await file.readAsString());
+    } on FileSystemException {
+      // Unreadable (e.g. not UTF-8): an empty content counts as a broken
+      // file, which is then set aside.
+      return FileProjectStore._(file, '');
+    }
+  }
 
   final File _file;
 
@@ -72,19 +78,35 @@ final class FileProjectStore implements ProjectStore {
   }
 }
 
+/// Used when the Project folder cannot be opened: nothing is saved, and the
+/// Project is read only so the user is warned.
+final class UnavailableProjectStore implements ProjectStore {
+  const UnavailableProjectStore();
+
+  @override
+  String? get content => null;
+
+  @override
+  Future<void> save(String json) async {}
+
+  @override
+  Future<void> setAside() async {}
+}
+
 /// The app overrides this with its [FileProjectStore].
 @Riverpod(keepAlive: true)
 ProjectStore projectStore(Ref ref) => MemoryProjectStore();
 
 /// The Project: loaded from the store, saved after every change. A file
-/// from a newer app version makes the Project [readOnly]; a broken file is
-/// set aside and the app starts with an empty Project.
+/// from a newer app version, an unavailable store or a broken file that
+/// cannot be set aside make the Project [readOnly]: nothing is written. A
+/// broken file is set aside before anything is saved.
 @Riverpod(keepAlive: true, name: 'projectProvider')
 class ProjectNotifier extends _$ProjectNotifier {
   var _readOnly = false;
   Future<void> _saving = Future.value();
 
-  /// True if the file must not be overwritten (newer schema version).
+  /// True if changes are not saved.
   bool get readOnly => _readOnly;
 
   /// Completes when every change so far is saved.
@@ -93,6 +115,7 @@ class ProjectNotifier extends _$ProjectNotifier {
   @override
   Project build() {
     final store = ref.watch(projectStoreProvider);
+    if (store is UnavailableProjectStore) _readOnly = true;
     final content = store.content;
     if (content == null) return emptyProject;
     try {
@@ -101,7 +124,9 @@ class ProjectNotifier extends _$ProjectNotifier {
       _readOnly = true;
       return emptyProject;
     } on FormatException {
-      unawaited(store.setAside());
+      // Saves queue behind this; if the file cannot be set aside it must
+      // not be overwritten.
+      _saving = store.setAside().catchError((Object _) => _readOnly = true);
       return emptyProject;
     }
   }
@@ -119,6 +144,8 @@ class ProjectNotifier extends _$ProjectNotifier {
     final json = encodeProject(project);
     // One write at a time, in order.
     // shortcut: a failed save is dropped until diagnostics exist (#53).
-    _saving = _saving.then((_) => store.save(json)).catchError((Object _) {});
+    _saving = _saving
+        .then((_) => _readOnly ? null : store.save(json))
+        .catchError((Object _) {});
   }
 }

@@ -686,8 +686,14 @@ abstract class AppLocalizations {
   /// No description provided for @projectReadOnly.
   ///
   /// In en, this message translates to:
-  /// **'This Project was saved by a newer version of Supernova. Changes are not saved.'**
+  /// **'Changes to this Project are not saved: it was saved by a newer version of Supernova, or its file could not be opened.'**
   String get projectReadOnly;
+
+  /// No description provided for @projectNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved'**
+  String get projectNotSaved;
 }
 
 class _AppLocalizationsDelegate

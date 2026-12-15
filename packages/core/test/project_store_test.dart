@@ -114,4 +114,52 @@ void main() {
       expect(names.single, startsWith('p.json.broken-'));
     });
   });
+
+  group('robustness', () {
+    test('a set-aside that fails makes the Project read only', () async {
+      final store = _FailingSetAside('{ broken');
+      final container = _container(store);
+
+      container
+          .read(ledControllersProvider.notifier)
+          .add(name: 'Stage left', endpoint: _stage);
+      await container.read(projectProvider.notifier).saved;
+
+      expect(store.saves, 0);
+      expect(container.read(projectProvider.notifier).readOnly, isTrue);
+    });
+
+    test('an unreadable file is set aside like a broken one', () async {
+      final dir = Directory.systemTemp.createTempSync('project');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final file = File('${dir.path}/p.json')
+        ..writeAsBytesSync([0xFF, 0xFE, 0x00, 0xC3]);
+
+      final store = await FileProjectStore.open(file);
+      final container = _container(store);
+
+      expect(container.read(ledControllersProvider), [demoLedController]);
+      await container.read(projectProvider.notifier).saved;
+      expect(
+        dir.listSync().map((e) => e.uri.pathSegments.last).single,
+        startsWith('p.json.broken-'),
+      );
+    });
+  });
+}
+
+/// Keeps its content, but setting it aside fails.
+final class _FailingSetAside implements ProjectStore {
+  _FailingSetAside(this.content);
+
+  @override
+  String? content;
+
+  var saves = 0;
+
+  @override
+  Future<void> save(String json) async => saves++;
+
+  @override
+  Future<void> setAside() async => throw const FileSystemException('locked');
 }

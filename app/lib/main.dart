@@ -11,11 +11,17 @@ import 'licenses.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   registerLicenses();
-  final folder = await getApplicationSupportDirectory();
-  await folder.create(recursive: true);
-  final store = await FileProjectStore.open(
-    File('${folder.path}${Platform.pathSeparator}project.json'),
-  );
+  ProjectStore store;
+  try {
+    final folder = await getApplicationSupportDirectory();
+    await folder.create(recursive: true);
+    store = await FileProjectStore.open(
+      File('${folder.path}${Platform.pathSeparator}project.json'),
+    );
+  } on Object {
+    // The app still starts; the Project is read only and the user is warned.
+    store = const UnavailableProjectStore();
+  }
   runApp(
     ProviderScope(
       overrides: [projectStoreProvider.overrideWithValue(store)],

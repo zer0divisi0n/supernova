@@ -57,4 +57,8 @@ void main() {
       expect(() => decodeProject(json), throwsFormatException, reason: json);
     }
   });
+
+  test('schema versions start at 1', () {
+    expect(() => decodeProject('{"schemaVersion": 0}'), throwsFormatException);
+  });
 }

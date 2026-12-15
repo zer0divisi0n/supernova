@@ -343,5 +343,8 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectReadOnly =>
-      'Dieses Projekt wurde mit einer neueren Version von Supernova gespeichert. Änderungen werden nicht gespeichert.';
+      'Änderungen an diesem Projekt werden nicht gespeichert: Es stammt von einer neueren Version von Supernova, oder seine Datei ließ sich nicht öffnen.';
+
+  @override
+  String get projectNotSaved => 'Nicht gespeichert';
 }
