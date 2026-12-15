@@ -133,7 +133,7 @@ class _Heading extends StatelessWidget {
 /// Asks where to save and writes [content] there.
 ///
 /// shortcut: the save dialog exists on desktop only; iPad and Android get a
-/// share sheet later.
+/// share sheet (#57).
 Future<void> _export(WidgetRef ref, String name, String content) async {
   try {
     final location = await getSaveLocation(suggestedName: name);
