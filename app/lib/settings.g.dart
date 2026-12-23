@@ -43,7 +43,7 @@ final class AppLanguageProvider extends $NotifierProvider<AppLanguage, Locale> {
   }
 }
 
-String _$appLanguageHash() => r'39e7d96b1cf90d02a0617f8ba438d2d9ea5d8b44';
+String _$appLanguageHash() => r'e868cdea36b1b38a7a4353c19d519b65e3be354b';
 
 /// The language chosen in settings, saved in the Project.
 
@@ -100,7 +100,7 @@ final class DarkModeProvider extends $NotifierProvider<DarkMode, bool> {
   }
 }
 
-String _$darkModeHash() => r'03723bad6f6d914faa1020ebc39401f7bbed26be';
+String _$darkModeHash() => r'6ad10bdcfe2d1776a667f56c2812b42b4a1ccdf0';
 
 /// Dark theme by default, light optional; saved in the Project.
 
