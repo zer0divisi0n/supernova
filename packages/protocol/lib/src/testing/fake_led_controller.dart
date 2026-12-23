@@ -2,10 +2,10 @@ import 'dart:io';
 import 'dart:typed_data';
 
 /// Serves a fake LED Controller over TCP (loopback and a free port unless
-/// given): every request frame is answered by [respond]. Close the returned
-/// server when done.
+/// given): every request frame is answered by [respond]; null means no
+/// answer. Close the returned server when done.
 Future<ServerSocket> serveLedController(
-  Future<Uint8List> Function(Uint8List request) respond, {
+  Future<Uint8List?> Function(Uint8List request) respond, {
   InternetAddress? address,
   int port = 0,
 }) async {
@@ -18,7 +18,7 @@ Future<ServerSocket> serveLedController(
     client.listen((bytes) async {
       buffer.addAll(bytes);
       for (final frame in _cutRequests(buffer)) {
-        client.add(await respond(frame));
+        if (await respond(frame) case final response?) client.add(response);
       }
     });
   });

@@ -147,8 +147,10 @@ From [CLAUDE.md](CLAUDE.md), with their state today:
   Captures come from the hardware check and the debug view.
 - **In-memory demo** (`DemoTransport`): the demo LED Controller in the app
   and in tests.
-- **Loopback fake** (`serveLedController`) and the **mock LED Controller**
-  (`dart run supernova_protocol:mock_led_controller`) for real TCP.
+- **Loopback fake** (`serveLedController`) and the **mock LED Controllers**
+  (`dart run supernova_protocol:mock_led_controller`) for real TCP; with
+  `--config` a JSON file describes several, with model, Receiving Cards per
+  Output and faults (`packages/protocol/mocks/example.json`).
 - **Hardware check** (`dart run supernova_core:hardware_check`): the bridge
   to the VX1000 Pro (#2).
 

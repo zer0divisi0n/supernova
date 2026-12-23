@@ -32,6 +32,59 @@ dart test test && (cd packages/protocol && dart test) && (cd packages/core && da
 (cd app && flutter run)
 ```
 
+### Mock LED Controllers
+
+Without hardware, the app connects to mock LED Controllers over TCP. They
+answer the way we assume a VX1000 Pro does; the hardware check (#2) stays the
+reference.
+
+```sh
+# One VX1000 Pro on 127.0.0.1:5200
+dart run supernova_protocol:mock_led_controller
+
+# Several LED Controllers from a file, each on its own port
+dart run supernova_protocol:mock_led_controller --config packages/protocol/mocks/example.json
+
+# Reachable from other devices (phone, iPad) on the network
+dart run supernova_protocol:mock_led_controller --config packages/protocol/mocks/example.json --address 0.0.0.0
+```
+
+In the app, add an LED Controller with host `127.0.0.1` (Android emulator:
+`10.0.2.2`, other devices: this computer's IP) and the mock's port. The
+example file starts a VX1000 Pro on 5200, a VX2000 Pro on 5201 and a faulty
+MCTRL300 on 5202.
+
+A configuration lists LED Controllers; everything but `name` and `port` is
+optional:
+
+```json
+{
+  "ledControllers": [
+    {
+      "name": "Stage VX1000 Pro",
+      "port": 5200,
+      "familyId": "622B",
+      "hardwareId": "0000",
+      "receivingCards": [4, 4, 2],
+      "registers": {"02000001": "FF"},
+      "faults": {"delayMs": 300, "noAnswer": 0.1, "rejectWrites": true}
+    }
+  ]
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `familyId`, `hardwareId` | Model as 16-bit hex IDs (default VX1000 Pro: `622B`) |
+| `receivingCards` | Receiving Cards per Output; reads to other cards get no answer |
+| `registers` | Register values in hex, e.g. brightness `02000001` = `FF` |
+| `faults.delayMs` | Delay before every answer |
+| `faults.noAnswer` | Share of requests (0–1) that get no answer |
+| `faults.rejectWrites` | Writes are answered with a non-zero ack |
+
+The hardware check runs against a mock the same way:
+`dart run supernova_core:hardware_check --host 127.0.0.1`.
+
 Structure: [ARCHITECTURE.md](ARCHITECTURE.md). Domain terms: [CONTEXT.md](CONTEXT.md).
 Decisions and their reasons: [docs/adr](docs/adr).
 

@@ -1,0 +1,25 @@
+{
+  "ledControllers": [
+    {
+      "name": "Stage VX1000 Pro",
+      "port": 5200,
+      "familyId": "622B",
+      "receivingCards": [4, 4, 2]
+    },
+    {
+      "name": "Side VX2000 Pro",
+      "port": 5201,
+      "familyId": "622C",
+      "receivingCards": [6, 6],
+      "registers": {"02000001": "7F"}
+    },
+    {
+      "name": "Faulty MCTRL300",
+      "port": 5202,
+      "familyId": "0001",
+      "hardwareId": "F639",
+      "receivingCards": [3],
+      "faults": {"delayMs": 300, "noAnswer": 0.1, "rejectWrites": true}
+    }
+  ]
+}
