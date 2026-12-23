@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supernova/licenses.dart';
 import 'package:supernova/sections/settings_page.dart';
@@ -7,7 +8,14 @@ import 'support/harness.dart';
 
 void main() {
   testWidgets('Settings shows the independence notice', (tester) async {
-    await pumpHarness(tester, const SettingsPage());
+    tester.view
+      ..physicalSize = const Size(1000, 2400)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pumpHarness(
+      tester,
+      const SizedBox(width: 800, height: 2200, child: SettingsPage()),
+    );
 
     expect(find.textContaining('not affiliated with'), findsOneWidget);
     expect(find.textContaining('NovaMac'), findsOneWidget);

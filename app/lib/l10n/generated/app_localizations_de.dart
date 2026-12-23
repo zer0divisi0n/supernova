@@ -423,4 +423,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String updateShort(String version) {
     return 'Update $version';
   }
+
+  @override
+  String get settingsLevel => 'Stufe';
 }

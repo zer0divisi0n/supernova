@@ -110,10 +110,13 @@ void main() {
     expect(find.text('Language'), findsOneWidget);
   });
 
-  testWidgets('the Level switch changes the Level', (tester) async {
+  testWidgets('the Level switch in Settings changes the Level', (tester) async {
     final container = await _pumpApp(tester, _desktop);
     expect(container.read(currentLevelProvider), Level.basic);
+    expect(find.text('Expert'), findsNothing, reason: 'not in the header');
 
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Expert'));
     await tester.pumpAndSettle();
 
