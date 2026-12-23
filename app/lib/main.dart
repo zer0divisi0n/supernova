@@ -54,7 +54,13 @@ Future<void> main() async {
       crashReporterProvider.overrideWith((ref) => reporter),
       appVersionProvider.overrideWithValue(version),
       secretStoreProvider.overrideWithValue(
-        KeychainSecretStore(const FlutterSecureStorage()),
+        // The data-protection keychain needs a provisioning profile under
+        // Developer ID; the login keychain works without one.
+        KeychainSecretStore(
+          const FlutterSecureStorage(
+            mOptions: MacOsOptions(usesDataProtectionKeychain: false),
+          ),
+        ),
       ),
     ],
   );
