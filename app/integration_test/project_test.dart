@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:supernova/app.dart';
+import 'package:supernova/widgets/led_controller_list.dart';
 import 'package:supernova_core/supernova_core.dart';
 
 /// Starts the real app on [file], like main() does with the support folder.
@@ -57,7 +58,14 @@ void main() {
     expect(find.text('Einstellungen'), findsWidgets);
     await tester.tap(find.text('LED-Controller').first);
     await tester.pumpAndSettle();
-    expect(find.text('Stage left'), findsOneWidget);
+    // The status bar shows the name too; check the list.
+    expect(
+      find.descendant(
+        of: find.byType(LedControllerList),
+        matching: find.text('Stage left'),
+      ),
+      findsOneWidget,
+    );
     expect(find.textContaining('127.0.0.1:5200'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
