@@ -1,0 +1,7 @@
+# English is the template. A key missing in another language falls back to
+# English (gen-l10n fills it in); l10n_test.dart keeps German complete.
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-dir: lib/l10n/generated
+output-localization-file: app_localizations.dart
+nullable-getter: false

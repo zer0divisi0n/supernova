@@ -1,0 +1,208 @@
+name: Release
+
+# A tag v1.2.3 on the release branch builds, signs (when the secrets exist)
+# and attaches the builds to a draft GitHub Release. Publishing the draft is
+# a manual step. iPad goes through the App Store or TestFlight later (#23).
+on:
+  push:
+    tags: ['v*']
+
+env:
+  FLUTTER_VERSION: 3.50.3
+
+permissions:
+  contents: write
+
+jobs:
+  # Published versions come from the release branch (git flow in CLAUDE.md).
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tag is on the release branch
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/release
+
+  windows:
+    needs: gate
+    runs-on: windows-latest
+    env:
+      CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
+      CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+      - run: flutter pub get
+      - name: Build
+        working-directory: app
+        shell: bash
+        run: flutter build windows --release --build-name "${GITHUB_REF_NAME#v}" --build-number "$GITHUB_RUN_NUMBER"
+      - name: Sign
+        if: env.CERTIFICATE != ''
+        working-directory: app
+        shell: pwsh
+        run: |
+          [IO.File]::WriteAllBytes("$env:RUNNER_TEMP\cert.pfx", [Convert]::FromBase64String($env:CERTIFICATE))
+          $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" | Select-Object -Last 1
+          $files = Get-ChildItem build\windows\x64\runner\Release -Include *.exe, *.dll -Recurse | ForEach-Object FullName
+          & $signtool.FullName sign /f "$env:RUNNER_TEMP\cert.pfx" /p $env:CERTIFICATE_PASSWORD /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 @files
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Remove-Item "$env:RUNNER_TEMP\cert.pfx"
+      - name: Package
+        working-directory: app
+        shell: pwsh
+        run: Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath "$env:GITHUB_WORKSPACE\supernova-windows-$env:GITHUB_REF_NAME.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: supernova-windows-*.zip
+
+  macos:
+    needs: gate
+    runs-on: macos-latest
+    env:
+      CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+      CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+      SIGNING_IDENTITY: ${{ secrets.MACOS_SIGNING_IDENTITY }}
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+      - run: flutter pub get
+      - name: Build
+        working-directory: app
+        run: flutter build macos --release --build-name "${GITHUB_REF_NAME#v}" --build-number "$GITHUB_RUN_NUMBER"
+      - name: Sign and notarise
+        if: env.CERTIFICATE != ''
+        working-directory: app/build/macos/Build/Products/Release
+        run: |
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          echo "$CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p ci "$keychain"
+          security set-keychain-settings -lut 3600 "$keychain"
+          security unlock-keychain -p ci "$keychain"
+          security import "$RUNNER_TEMP/cert.p12" -k "$keychain" -P "$CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k ci "$keychain"
+          security list-keychains -d user -s "$keychain"
+          # Nested code first and without the app's entitlements, then the app.
+          find Supernova.app/Contents/Frameworks -maxdepth 1 \( -name '*.framework' -o -name '*.dylib' \) \
+            -exec codesign --force --options runtime --timestamp --sign "$SIGNING_IDENTITY" {} \;
+          codesign --force --options runtime --timestamp \
+            --entitlements "$GITHUB_WORKSPACE/app/macos/Runner/Release.entitlements" \
+            --sign "$SIGNING_IDENTITY" Supernova.app
+          ditto -c -k --keepParent Supernova.app notarise.zip
+          result=$(xcrun notarytool submit notarise.zip --apple-id "$APPLE_ID" \
+            --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" --wait --output-format json)
+          echo "$result"
+          if [ "$(echo "$result" | jq -r .status)" != "Accepted" ]; then
+            xcrun notarytool log "$(echo "$result" | jq -r .id)" --apple-id "$APPLE_ID" \
+              --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD"
+            exit 1
+          fi
+          xcrun stapler staple Supernova.app
+          rm notarise.zip "$RUNNER_TEMP/cert.p12"
+      - name: Package
+        working-directory: app/build/macos/Build/Products/Release
+        run: ditto -c -k --keepParent Supernova.app "$GITHUB_WORKSPACE/supernova-macos-$GITHUB_REF_NAME.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: supernova-macos-*.zip
+
+  linux:
+    needs: gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+      - run: flutter pub get
+      - name: Build
+        working-directory: app
+        run: flutter build linux --release --build-name "${GITHUB_REF_NAME#v}" --build-number "$GITHUB_RUN_NUMBER"
+      - name: Package
+        run: tar -czf "supernova-linux-$GITHUB_REF_NAME.tar.gz" -C app/build/linux/x64/release/bundle .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: supernova-linux-*.tar.gz
+
+  android:
+    needs: gate
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+      KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+      - run: flutter pub get
+      - name: Release key
+        # Without it the APK carries the debug key and is not published.
+        if: env.KEYSTORE != ''
+        working-directory: app/android
+        run: |
+          echo "$KEYSTORE" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          # Java properties treat backslashes as escapes.
+          esc() { printf '%s' "$1" | sed 's/\\/\\\\/g'; }
+          {
+            echo "storeFile=$RUNNER_TEMP/release.jks"
+            echo "storePassword=$(esc "$KEYSTORE_PASSWORD")"
+            echo "keyAlias=$(esc "$KEY_ALIAS")"
+            echo "keyPassword=$(esc "$KEY_PASSWORD")"
+          } > key.properties
+      - name: Build
+        if: env.KEYSTORE != ''
+        working-directory: app
+        run: |
+          flutter build apk --release --build-name "${GITHUB_REF_NAME#v}" --build-number "$GITHUB_RUN_NUMBER"
+          cp build/app/outputs/flutter-apk/app-release.apk "$GITHUB_WORKSPACE/supernova-android-$GITHUB_REF_NAME.apk"
+      - uses: actions/upload-artifact@v4
+        if: env.KEYSTORE != ''
+        with:
+          name: android
+          path: supernova-android-*.apk
+
+  publish:
+    needs: [windows, macos, linux, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A re-run replaces the assets of the existing draft.
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" \
+              --draft --title "Supernova ${GITHUB_REF_NAME#v}" --generate-notes
+          fi

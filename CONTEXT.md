@@ -64,6 +64,10 @@ _Avoid_: Zone
 What a Device Command acts on: LED Controller, Screen, Output, Receiving Card or Group.
 _Avoid_: Address
 
+**Endpoint**:
+How the app reaches an LED Controller: transport plus host and port, or a serial device path.
+_Avoid_: Address, Connection string
+
 **Command**:
 An action of the app described in the command catalog.
 _Avoid_: Instruction
@@ -120,6 +124,39 @@ _Avoid_: Log, History
 **Capture**:
 The raw sequence of request and response frames of a connection.
 _Avoid_: Recording, Trace
+
+### German UI terms
+
+German UI texts use these fixed equivalents; code, issues and docs stay English.
+
+| Term | German |
+| --- | --- |
+| LED Controller | LED-Controller |
+| Sending Card | Sendekarte |
+| Output | Ausgang |
+| Chain | Kette |
+| Cabinet | Cabinet |
+| Cabinet Type | Cabinet-Typ |
+| Panel | Panel |
+| Receiving Card | Empfangskarte |
+| Backup Card | Backup-Karte |
+| Screen | Bildschirm |
+| Screen Layout | Bildschirm-Layout |
+| Preset | Preset |
+| Group (All) | Gruppe (Alle) |
+| Target | Ziel |
+| Command | Befehl |
+| Mode / Service Mode / Live Mode | Modus / Service-Modus / Live-Modus |
+| Level: Basic, Advanced, Expert | Stufe: Basis, Erweitert, Experte |
+| Arm | Scharf schalten |
+| Project | Projekt |
+| Endpoint | Endpunkt |
+| Cabinet File | Cabinet-Datei |
+| Cabinet Library | Cabinet-Bibliothek |
+| Update Source | Update-Quelle |
+| Snapshot | Snapshot |
+| Journal | Journal |
+| Capture | Mitschnitt |
 
 ### Ambiguity notes
 

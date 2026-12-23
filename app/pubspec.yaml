@@ -1,0 +1,39 @@
+name: supernova
+description: Configure and control NovaStar LED Controllers.
+publish_to: 'none'
+version: 0.1.0+1
+resolution: workspace
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  file_selector: ^1.1.0
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  flutter_secure_storage: ^11.2.0
+  forui: 0.28.1 # pre-1.0: upgrade deliberately
+  go_router: ^18.2.1
+  intl: any
+  material_ui: ^1.1.0
+  package_info_plus: ^10.2.2
+  path_provider: ^2.1.6
+  riverpod_annotation: ^4.0.8
+  supernova_core: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  riverpod_generator: ^4.0.10
+  build_runner: ^2.17.1
+  forui_cli: ^0.28.0
+  integration_test:
+    sdk: flutter
+
+flutter:
+  generate: true
+  uses-material-design: true

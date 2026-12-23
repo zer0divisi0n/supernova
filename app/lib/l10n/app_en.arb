@@ -1,0 +1,226 @@
+{
+  "@@locale": "en",
+  "appTitle": "Supernova",
+  "sectionLedControllers": "LED Controllers",
+  "sectionScreens": "Screens",
+  "sectionGroups": "Groups",
+  "sectionCabinetLibrary": "Cabinet Library",
+  "sectionJournal": "Journal",
+  "sectionSettings": "Settings",
+  "levelBasic": "Basic",
+  "levelAdvanced": "Advanced",
+  "levelExpert": "Expert",
+  "armLiveMode": "Arm Live Mode",
+  "endLiveMode": "End Live Mode",
+  "liveArmed": "Live",
+  "armConfirmTitle": "Arm Live Mode?",
+  "armConfirmBody": "Live functions write to the LED wall immediately. Service writes are blocked while Live Mode runs.",
+  "cancel": "Cancel",
+  "typeToConfirm": "Type {word} to confirm",
+  "@typeToConfirm": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "arm": "Arm",
+  "connect": "Connect",
+  "disconnect": "Disconnect",
+  "connectionDisconnected": "Disconnected",
+  "connectionConnecting": "Connecting (attempt {attempt})",
+  "@connectionConnecting": {
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      }
+    }
+  },
+  "connectionConnected": "Connected",
+  "connectionDegraded": "Unstable: {missed} responses missed",
+  "@connectionDegraded": {
+    "placeholders": {
+      "missed": {
+        "type": "int"
+      }
+    }
+  },
+  "connectionLost": "Lost: retrying in {seconds} s",
+  "@connectionLost": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "noLedControllers": "No LED Controllers",
+  "connectionStatus": "{ledController}: {state}",
+  "@connectionStatus": {
+    "placeholders": {
+      "ledController": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "screenCabinets": "{count, plural, =1{1 Cabinet} other{{count} Cabinets}}",
+  "@screenCabinets": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comingSoon": "Coming soon",
+  "settingsLanguage": "Language",
+  "languageEnglish": "English",
+  "languageGerman": "German",
+  "settingsTheme": "Theme",
+  "themeDark": "Dark",
+  "themeLight": "Light",
+  "settingsAbout": "About Supernova",
+  "independenceNotice": "Supernova is an independent project. It is not affiliated with, endorsed by or sponsored by NovaStar. NovaStar is a trademark of its owner.",
+  "attributionNovaMac": "Modelled on NovaMac by Mikhail Nosachev (MIT).",
+  "licenses": "Licenses",
+  "copyright": "© 2026 Valentin Burkhardt. MIT License.",
+  "commandSetBrightness": "Brightness",
+  "commandLoadPreset": "Load Preset",
+  "commandBlackScreen": "Black screen",
+  "commandFreeze": "Freeze",
+  "commandTestPattern": "Test pattern",
+  "commandEndTestPattern": "End test pattern",
+  "commandReadDeviceId": "Read device ID",
+  "commandDiscoverLedControllers": "Discover LED Controllers",
+  "commandConnect": "Connect",
+  "commandDisconnect": "Disconnect",
+  "commandChooseTransport": "Choose transport",
+  "commandUpdateScreenLayout": "Update Screen Layout",
+  "commandChangeLevel": "Change Level",
+  "commandArm": "Arm Live Mode",
+  "commandEndLive": "End Live Mode",
+  "commandUpdateCabinetLibrary": "Update Cabinet Library",
+  "parameterPercent": "Brightness",
+  "parameterNumber": "Preset",
+  "parameterOn": "On",
+  "parameterPattern": "Pattern",
+  "parameterEndpoint": "Endpoint",
+  "parameterTransport": "Transport",
+  "parameterLevel": "Level",
+  "testPatternRed": "Red",
+  "testPatternGreen": "Green",
+  "testPatternBlue": "Blue",
+  "testPatternWhite": "White",
+  "testPatternHorizontal": "Horizontal lines",
+  "testPatternVertical": "Vertical lines",
+  "testPatternDiagonal": "Diagonal lines",
+  "testPatternGrayscale": "Grayscale",
+  "testPatternAgeing": "Ageing",
+  "transportTcp": "Network (TCP)",
+  "transportSerial": "USB serial",
+  "transportWeb": "Web API",
+  "errorTimeout": "The LED Controller did not answer in time.",
+  "errorConnectionClosed": "The connection to the LED Controller is closed.",
+  "errorRejected": "The LED Controller rejected the request (code {ack}).",
+  "@errorRejected": {
+    "placeholders": {
+      "ack": {
+        "type": "String"
+      }
+    }
+  },
+  "errorNotConnected": "Not connected to the LED Controller.",
+  "errorInvalidInput": "Invalid value for {parameter}.",
+  "@errorInvalidInput": {
+    "placeholders": {
+      "parameter": {
+        "type": "String"
+      }
+    }
+  },
+  "errorInvalidResponse": "The LED Controller sent an invalid response.",
+  "errorSuperseded": "Replaced by a newer value.",
+  "errorUnknown": "Something went wrong.",
+  "addLedController": "Add LED Controller",
+  "fieldName": "Name",
+  "fieldHost": "IP address or host name",
+  "fieldPort": "TCP port",
+  "fieldPortHint": "5200 (NovaMac) or 15200 (official docs)",
+  "add": "Add",
+  "remove": "Remove",
+  "errorHost": "Enter an IP address or host name.",
+  "errorPort": "Enter a port from 1 to 65535.",
+  "modelUnknown": "Model known after connecting",
+  "modelOutputs": "{model}, {outputs, plural, =1{1 Output} other{{outputs} Outputs}}",
+  "@modelOutputs": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      },
+      "outputs": {
+        "type": "int"
+      }
+    }
+  },
+  "endpointDemo": "in-memory demo",
+  "errorDuplicate": "This LED Controller is already listed.",
+  "modelUnknownIds": "Unknown model ({hardware}-{family})",
+  "modelError": "Model not read. Tap to try again.",
+  "@modelUnknownIds": {
+    "placeholders": {
+      "hardware": {
+        "type": "String"
+      },
+      "family": {
+        "type": "String"
+      }
+    }
+  },
+  "projectReadOnly": "Changes to this Project are not saved: it was saved by a newer version of Supernova, or its file could not be opened.",
+  "projectNotSaved": "Not saved",
+  "diagnostics": "Diagnostics",
+  "crashLocalOnly": "Crash reports stay on this device; nothing is sent.",
+  "log": "Log",
+  "exportLog": "Export log",
+  "noLogEntries": "No log entries yet.",
+  "capture": "Capture",
+  "exportCapture": "Export Capture",
+  "noFrames": "No frames yet; they are recorded while this view is open.",
+  "noResponse": "no response",
+  "crashCount": "{count, plural, =0{No crash reports} =1{1 crash report} other{{count} crash reports}}",
+  "@crashCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsUpdates": "Updates",
+  "updatesAtStart": "Check for a new version at start (asks GitHub; off by default)",
+  "off": "Off",
+  "on": "On",
+  "checkNow": "Check now",
+  "checking": "Checking…",
+  "upToDate": "Supernova is up to date.",
+  "updateAvailable": "Supernova {version} is available: {url}",
+  "updateUnknown": "Could not check for updates.",
+  "updateShort": "Update {version}",
+  "@updateAvailable": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "@updateShort": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  }
+}
