@@ -8,15 +8,24 @@ import '../widgets/confirmation.dart';
 import 'choice_buttons.dart';
 
 /// Title, Level switch and Arm button. [compact] puts the Level switch on
-/// its own row for phones.
+/// its own row for phones. On phones the [title] is the current section and
+/// [onSettings] adds the Settings gear.
 class AppHeader extends StatelessWidget {
-  const AppHeader({required this.compact, super.key});
+  const AppHeader({
+    required this.compact,
+    this.title,
+    this.onSettings,
+    super.key,
+  });
 
   final bool compact;
+  final String? title;
+  final VoidCallback? onSettings;
 
   @override
   Widget build(BuildContext context) {
-    final title = Text(AppLocalizations.of(context).appTitle);
+    final l10n = AppLocalizations.of(context);
+    final title = Text(this.title ?? l10n.appTitle);
     if (!compact) {
       return FHeader(
         title: title,
@@ -31,7 +40,22 @@ class AppHeader extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        FHeader(title: title, suffixes: const [ArmButton(compact: true)]),
+        FHeader(
+          title: title,
+          suffixes: [
+            const ArmButton(compact: true),
+            if (onSettings case final onSettings?) ...[
+              const SizedBox(width: 4),
+              FButton.icon(
+                size: .sm,
+                variant: .ghost,
+                semanticsLabel: l10n.sectionSettings,
+                onPress: onSettings,
+                child: const Icon(FLucideIcons.settings),
+              ),
+            ],
+          ],
+        ),
         const Padding(
           padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
           child: LevelSwitch(),
