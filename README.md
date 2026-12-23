@@ -30,6 +30,7 @@ flutter analyze
 dart test test && (cd packages/protocol && dart test) && (cd packages/core && dart test)
 (cd app && flutter test)
 (cd app && flutter run)
+dart run supernova_protocol:mock_led_controller --config packages/protocol/mocks/example.json
 ```
 
 Structure: [ARCHITECTURE.md](ARCHITECTURE.md). Domain terms: [CONTEXT.md](CONTEXT.md).
