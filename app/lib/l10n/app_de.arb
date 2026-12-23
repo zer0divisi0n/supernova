@@ -119,5 +119,6 @@
   "upToDate": "Supernova ist aktuell.",
   "updateAvailable": "Supernova {version} ist verfügbar: {url}",
   "updateUnknown": "Updates konnten nicht geprüft werden.",
-  "updateShort": "Update {version}"
+  "updateShort": "Update {version}",
+  "settingsLevel": "Stufe"
 }

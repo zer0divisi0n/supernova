@@ -5,59 +5,44 @@ import 'package:supernova_core/supernova_core.dart';
 
 import '../l10n/generated/app_localizations.dart';
 import '../widgets/confirmation.dart';
-import 'choice_buttons.dart';
 
-/// Title, Level switch and Arm button. [compact] puts the Level switch on
-/// its own row for phones.
+/// Title and Arm button; the Level is chosen in Settings. [compact] shows
+/// icons only. On phones the [title] is the current section and [onSettings]
+/// adds the Settings gear.
 class AppHeader extends StatelessWidget {
-  const AppHeader({required this.compact, super.key});
+  const AppHeader({
+    required this.compact,
+    this.title,
+    this.onSettings,
+    super.key,
+  });
 
   final bool compact;
+  final String? title;
+  final VoidCallback? onSettings;
 
   @override
   Widget build(BuildContext context) {
-    final title = Text(AppLocalizations.of(context).appTitle);
-    if (!compact) {
-      return FHeader(
-        title: title,
-        suffixes: const [
-          LevelSwitch(),
-          SizedBox(width: 16),
-          ArmButton(compact: false),
-        ],
-      );
-    }
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        FHeader(title: title, suffixes: const [ArmButton(compact: true)]),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
-          child: LevelSwitch(),
-        ),
-      ],
-    );
-  }
-}
-
-/// Basic, Advanced, Expert.
-///
-/// shortcut: no PIN prompt yet; PINs are off by default and follow with #32.
-class LevelSwitch extends ConsumerWidget {
-  const LevelSwitch({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    return ChoiceButtons(
-      choices: [
-        (Level.basic, l10n.levelBasic),
-        (Level.advanced, l10n.levelAdvanced),
-        (Level.expert, l10n.levelExpert),
+    final title = Text(this.title ?? l10n.appTitle);
+    if (!compact) {
+      return FHeader(title: title, suffixes: const [ArmButton(compact: false)]);
+    }
+    return FHeader(
+      title: title,
+      suffixes: [
+        const ArmButton(compact: true),
+        if (onSettings case final onSettings?) ...[
+          const SizedBox(width: 4),
+          FButton.icon(
+            size: .sm,
+            variant: .ghost,
+            semanticsLabel: l10n.sectionSettings,
+            onPress: onSettings,
+            child: const Icon(FLucideIcons.settings),
+          ),
+        ],
       ],
-      selected: ref.watch(currentLevelProvider),
-      onChange: ref.read(currentLevelProvider.notifier).change,
     );
   }
 }

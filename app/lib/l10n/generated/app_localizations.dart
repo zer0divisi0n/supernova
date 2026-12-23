@@ -814,6 +814,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Update {version}'**
   String updateShort(String version);
+
+  /// No description provided for @settingsLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get settingsLevel;
 }
 
 class _AppLocalizationsDelegate

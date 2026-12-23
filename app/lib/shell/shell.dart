@@ -47,21 +47,34 @@ class Shell extends StatelessWidget {
         child: navigation,
       );
     }
+    // Phones: icons only, the section name in the header, Settings behind
+    // the gear; six labels do not fit a phone's width.
+    const phoneSections = [
+      Section.ledControllers,
+      Section.screens,
+      Section.groups,
+      Section.cabinetLibrary,
+      Section.journal,
+    ];
     return FScaffold(
-      header: const AppHeader(compact: true),
+      header: AppHeader(
+        compact: true,
+        title: current.label(l10n),
+        onSettings: () => navigation.goBranch(Section.settings.index),
+      ),
       footer: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           const StatusBar(),
           FBottomNavigationBar(
-            index: navigation.currentIndex,
-            onChange: navigation.goBranch,
+            index: phoneSections.indexOf(current),
+            onChange: (i) => navigation.goBranch(phoneSections[i].index),
             safeAreaBottom: true,
             children: [
-              for (final section in Section.values)
+              for (final section in phoneSections)
                 FBottomNavigationBarItem(
                   icon: Icon(section.icon),
-                  label: Text(section.label(l10n)),
+                  semanticsLabel: section.label(l10n),
                 ),
             ],
           ),

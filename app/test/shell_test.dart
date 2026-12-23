@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
 import 'package:supernova/app.dart';
 import 'package:supernova/settings.dart';
+import 'package:supernova/shell/status_bar.dart';
+import 'package:supernova/widgets/connection_badge.dart';
 import 'package:supernova_core/supernova_core.dart';
 
 const _desktop = Size(1280, 800);
@@ -50,20 +52,30 @@ void main() {
     }
   });
 
-  testWidgets('phone shows a bottom bar with every section', (tester) async {
+  testWidgets('phone shows section icons and a Settings gear', (tester) async {
     await _pumpApp(tester, _phone);
 
-    expect(find.byType(FBottomNavigationBar), findsOneWidget);
+    final bar = find.byType(FBottomNavigationBar);
+    expect(bar, findsOneWidget);
     expect(find.byType(FSidebar), findsNothing);
-    for (final section in _sections) {
+    expect(find.descendant(of: bar, matching: find.byType(Text)), findsNothing);
+    for (final section in _sections.take(5)) {
       expect(
         find.descendant(
-          of: find.byType(FBottomNavigationBar),
-          matching: find.text(section),
+          of: bar,
+          matching: find.bySemanticsLabel(RegExp('^$section')),
         ),
         findsOneWidget,
+        reason: section,
       );
     }
+    expect(find.text('LED Controllers'), findsWidgets, reason: 'header title');
+
+    await tester.tap(find.bySemanticsLabel('Settings'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Language'), findsOneWidget);
+    expect(find.text('Settings'), findsOneWidget, reason: 'header title');
   });
 
   testWidgets('an iPad mini in portrait shows the sidebar', (tester) async {
@@ -85,7 +97,8 @@ void main() {
     container.read(appLanguageProvider.notifier).change(const Locale('de'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Einstellungen'), findsOneWidget);
+    // The phone header shows the section name.
+    expect(find.text('LED-Controller'), findsWidgets);
   });
 
   testWidgets('navigates to a section', (tester) async {
@@ -97,10 +110,13 @@ void main() {
     expect(find.text('Language'), findsOneWidget);
   });
 
-  testWidgets('the Level switch changes the Level', (tester) async {
+  testWidgets('the Level switch in Settings changes the Level', (tester) async {
     final container = await _pumpApp(tester, _desktop);
     expect(container.read(currentLevelProvider), Level.basic);
+    expect(find.text('Expert'), findsNothing, reason: 'not in the header');
 
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Expert'));
     await tester.pumpAndSettle();
 
@@ -155,5 +171,26 @@ void main() {
 
     expect(find.text('Einstellungen'), findsOneWidget);
     expect(find.text('Live-Modus scharf schalten'), findsOneWidget);
+  });
+
+  testWidgets('the status bar shows a dot per LED Controller, no buttons', (
+    tester,
+  ) async {
+    await _pumpApp(tester, _desktop);
+    final statusBar = find.byType(StatusBar);
+    expect(
+      find.descendant(of: statusBar, matching: find.byType(FButton)),
+      findsNothing,
+    );
+
+    await tester.tap(find.text('Connect').first);
+    await tester.pumpAndSettle();
+
+    final dot = tester.widget<ConnectionDot>(
+      find.descendant(of: statusBar, matching: find.byType(ConnectionDot)),
+    );
+    expect(dot.state, const Connected());
+    expect(connectionColor(const Connected()), connectedGreen);
+    expect(find.bySemanticsLabel('Demo: Connected'), findsOneWidget);
   });
 }

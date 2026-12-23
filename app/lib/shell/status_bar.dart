@@ -5,8 +5,10 @@ import 'package:supernova_core/supernova_core.dart';
 
 import '../l10n/connection_text.dart';
 import '../l10n/generated/app_localizations.dart';
+import '../widgets/connection_badge.dart';
 
-/// Connection state of every LED Controller, with connect and disconnect.
+/// Connection state of every LED Controller as a dot; connecting happens in
+/// the LED Controller list.
 class StatusBar extends ConsumerWidget {
   const StatusBar({super.key});
 
@@ -57,45 +59,28 @@ class _ConnectionStatus extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final theme = context.theme;
-    final provider = ledControllerConnectionProvider(ledController.id);
-    final state = ref.watch(provider);
-    final connection = ref.read(provider.notifier);
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(
-          FLucideIcons.circle,
-          size: 10,
-          color: switch (state) {
-            Connected() => theme.colors.primary,
-            Degraded() || Connecting() => theme.colors.mutedForeground,
-            Lost() => theme.colors.destructive,
-            Disconnected() => theme.colors.border,
-          },
-        ),
-        const SizedBox(width: 6),
-        Flexible(
-          child: Text(
-            l10n.connectionStatus(
+    final state = ref.watch(ledControllerConnectionProvider(ledController.id));
+    // The dot carries the state; screen readers get it as text.
+    return Semantics(
+      label: l10n.connectionStatus(
+        ledController.name,
+        connectionText(l10n, state),
+      ),
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ConnectionDot(state),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(
               ledController.name,
-              connectionText(l10n, state),
+              style: context.theme.typography.body.sm,
+              overflow: TextOverflow.ellipsis,
             ),
-            style: theme.typography.body.sm,
-            overflow: TextOverflow.ellipsis,
           ),
-        ),
-        const SizedBox(width: 6),
-        FButton(
-          size: .xs,
-          mainAxisSize: .min,
-          variant: .ghost,
-          onPress: state is Disconnected
-              ? connection.connect
-              : connection.disconnect,
-          child: Text(state is Disconnected ? l10n.connect : l10n.disconnect),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

@@ -10,9 +10,10 @@ import '../settings.dart';
 import '../shell/choice_buttons.dart';
 import '../widgets/diagnostics.dart';
 import '../widgets/level_gate.dart';
+import '../widgets/level_switch.dart';
 import '../widgets/updates.dart';
 
-/// Language, theme, About (independence notice, licenses) and, at Expert,
+/// Level, language, theme, About (independence notice, licenses) and, at Expert,
 /// diagnostics.
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
@@ -33,6 +34,10 @@ class SettingsPage extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
         ],
+        Text(l10n.settingsLevel, style: theme.typography.body.md),
+        const SizedBox(height: 8),
+        const LevelSwitch(),
+        const SizedBox(height: 24),
         Text(l10n.settingsLanguage, style: theme.typography.body.md),
         const SizedBox(height: 8),
         ChoiceButtons(
