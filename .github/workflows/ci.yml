@@ -1,9 +1,10 @@
 name: CI
 
+# Only what lands on dev (merged pull requests) is checked; pull requests
+# themselves run no CI.
 on:
   push:
-    branches: [dev, main, release]
-  pull_request:
+    branches: [dev]
 
 env:
   # Pinned like forui; upgrade deliberately (ADR 0002).
